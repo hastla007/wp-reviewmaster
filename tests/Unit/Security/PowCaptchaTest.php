@@ -231,8 +231,13 @@ final class PowCaptchaTest extends M7TestCase {
 		$this->assertTrue( $ok['ok'] );
 		$this->assertSame( $before + 1, $this->rows( 'reviews' ) );
 
+		// Double click / back button: same form, same content → answered like the first time (P2-16).
 		$replay = $this->form()->process( $this->form_post( array( '_rc_pow' => $payload ) ) );
-		$this->assertSame( array( 'pow_replayed' ), $replay['errors'] );
+		$this->assertTrue( $replay['ok'] );
+		$this->assertSame( $before + 1, $this->rows( 'reviews' ) );
+		// A used solution with other content stores nothing.
+		$other = $this->form()->process( $this->form_post( array( '_rc_pow' => $payload, 'rc_body' => 'Ein ganz anderer Text, der auch lang genug ist.' ) ) );
+		$this->assertSame( array( 'pow_replayed' ), $other['errors'] );
 		$this->assertSame( $before + 1, $this->rows( 'reviews' ) );
 		$this->assertSame( FormHandler::error_message( 'pow_invalid' ), FormHandler::error_message( 'pow_replayed' ) );
 	}
@@ -328,5 +333,26 @@ final class PowCaptchaTest extends M7TestCase {
 		$this->assertSame( array( 'pow_invalid' ), $fail['errors'] );
 		$this->assertArrayHasKey( 'pow_invalid', QuestionHandler::error_messages() );
 		$this->assertTrue( $handler->process( $post + array( '_rc_pow' => $this->solved( 'question|product|42' ) ) )['ok'] );
+	}
+
+	public function test_cheap_checks_run_before_the_single_use_store(): void {
+		$this->pow_on();
+		$this->enable( array( 'submissions' => array( 'reports_enabled' => true ) ) );
+		$handler = new ReportHandler( Plugin::instance() );
+		$junk    = '00000000-0000-0000-0000-000000000000';
+		$payload = $this->solved( 'report|' . $junk );
+		$post    = array(
+			'_rc_report_nonce' => wp_create_nonce( ReportHandler::NONCE_ACTION ),
+			'rc_review'        => $junk,
+			'rc_reason'        => 'spam',
+			'rc_return'        => 'https://example.test/bewertungen/',
+			'_rc_pow'          => $payload,
+		);
+		$this->assertSame( 'invalid', $handler->process( $post )['error'] );
+		// The solution was not consumed: an unknown review leaves no single-use entry (P4-9).
+		$this->assertTrue( PowCaptcha::consume( json_decode( (string) base64_decode( $payload ), true )['challenge'] ?? 'x', time() + 600 ) );
+
+		$bad_context = $this->form()->process( $this->form_post( array( 'rc_context_sig' => 'forged', '_rc_pow' => $this->solved( 'review|x|y' ) ) ) );
+		$this->assertSame( array( 'context' ), $bad_context['errors'], 'context is checked before the proof of work' );
 	}
 }

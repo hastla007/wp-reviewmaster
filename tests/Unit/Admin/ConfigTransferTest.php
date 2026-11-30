@@ -147,7 +147,7 @@ final class ConfigTransferTest extends AdminTestCase {
 		$this->assertSame( array( 'submissions.photo_max_kb' ), array_map( static fn( $row ) => $row['tab'] . '.' . $row['key'], $preview['diff'] ) );
 		$this->assertCount( 3, $preview['kept'] );
 		$this->assertSame( array( 'min_text_length', 'max_text_length' ), $preview['kept'][1]['fields'] );
-		$this->assertSame( 'Die Mindestlänge muss kleiner als die Höchstlänge sein.', $preview['kept'][1]['message'] );
+		$this->assertSame( 'The minimum length must be smaller than the maximum length.', $preview['kept'][1]['message'] );
 		( new SettingsPage( $this->plugin() ) )->apply_import( $preview['values'], $preview['tabs'] );
 		$s = new Settings();
 		$this->assertSame( 20, $s->get( 'submissions', 'min_text_length' ) );
@@ -192,7 +192,7 @@ final class ConfigTransferTest extends AdminTestCase {
 		$page->render();
 		$html = (string) ob_get_clean();
 		$this->assertStringContainsString( 'rc-admin-diff', $html );
-		$this->assertStringContainsString( 'Profilbild anzeigen', $html );
+		$this->assertStringContainsString( 'Show profile picture', $html );
 
 		$this->post( 'import_apply', array( 'decision' => 'apply' ) );
 		$this->assertStringContainsString( 'import_applied', $this->run_handler( array( $page, 'handle_import_apply' ) ) );
@@ -205,6 +205,42 @@ final class ConfigTransferTest extends AdminTestCase {
 		$this->assertStringContainsString( 'rollback_done', $this->run_handler( array( $page, 'handle_rollback' ) ) );
 		$this->plugin()->settings()->flush();
 		$this->assertFalse( $this->plugin()->settings()->get( 'display', 'show_avatar' ) );
+	}
+
+	public function test_rollback_never_switches_on_data_deletion(): void {
+		$on = array(
+			'delete_data_on_uninstall' => true,
+			'delete_data_confirmed_at' => '2026-11-01 10:00:00',
+		);
+		update_option( Settings::OPTION, array( 'privacy' => $on ) );
+		$transfer = new ConfigTransfer( new Settings() );
+		$transfer->apply( array( 'privacy' => $on, 'general' => array( 'date_format' => 'd.m.Y' ) ) );
+		// Operator switches deletion off after the backup was taken.
+		update_option( Settings::OPTION, array( 'privacy' => array( 'delete_data_on_uninstall' => false ) ) );
+
+		$transfer->rollback();
+		$stored = get_option( Settings::OPTION );
+		$this->assertFalse( $stored['privacy']['delete_data_on_uninstall'], 'a backup never switches deletion back on' );
+		$this->assertSame( '', $stored['privacy']['delete_data_confirmed_at'] );
+
+		// The undo of that rollback (deletion was off before) keeps it off as well.
+		$transfer->rollback();
+		$stored = get_option( Settings::OPTION );
+		$this->assertFalse( $stored['privacy']['delete_data_on_uninstall'] );
+	}
+
+	public function test_rollback_keeps_confirmed_deletion_that_is_still_on(): void {
+		$on = array(
+			'delete_data_on_uninstall' => true,
+			'delete_data_confirmed_at' => '2026-11-01 10:00:00',
+		);
+		update_option( Settings::OPTION, array( 'privacy' => $on ) );
+		$transfer = new ConfigTransfer( new Settings() );
+		$transfer->apply( array( 'privacy' => $on ) );
+		$transfer->rollback();
+		$stored = get_option( Settings::OPTION );
+		$this->assertTrue( $stored['privacy']['delete_data_on_uninstall'] );
+		$this->assertSame( '2026-11-01 10:00:00', $stored['privacy']['delete_data_confirmed_at'] );
 	}
 
 	public function test_import_rejects_invalid_document_and_discard_changes_nothing(): void {
@@ -288,6 +324,6 @@ final class ConfigTransferTest extends AdminTestCase {
 		$html = (string) ob_get_clean();
 		$this->assertStringContainsString( 'name="with_contacts" value="1"', $html );
 		$this->assertStringNotContainsString( 'name="with_contacts" value="1" checked', $html );
-		$this->assertStringContainsString( 'Mit Kontaktangaben exportieren', $html );
+		$this->assertStringContainsString( 'Export with contact details', $html );
 	}
 }

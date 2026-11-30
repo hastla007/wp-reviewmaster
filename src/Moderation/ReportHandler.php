@@ -70,11 +70,6 @@ class ReportHandler {
 		if ( ! wp_verify_nonce( (string) ( $post[ self::NONCE_FIELD ] ?? '' ), self::NONCE_ACTION ) ) {
 			return $result( false, 'nonce' );
 		}
-		// SET-RC-11: proof-of-work check and external spam checks (neutral error, nothing stored).
-		$spam = PowCaptcha::check( 'report', $post );
-		if ( null !== $spam ) {
-			return $result( false, PowCaptcha::public_code( $spam ) );
-		}
 		$uuid   = strtolower( (string) ( $post['rc_review'] ?? '' ) );
 		$reason = sanitize_key( (string) ( $post['rc_reason'] ?? '' ) );
 		if ( ! preg_match( '/^[0-9a-f-]{36}$/', $uuid ) || ! in_array( $reason, ReportStore::enabled_reasons( $settings ), true ) ) {
@@ -93,6 +88,12 @@ class ReportHandler {
 		}
 		if ( $limiter->count() >= (int) $settings->get( 'submissions', 'report_rate_limit_per_hour', 5 ) ) {
 			return $result( false, 'rate_limited' );
+		}
+		// SET-RC-11: proof-of-work check and external spam checks (neutral error, nothing stored).
+		// Only after the cheap checks, so rejected requests leave no single-use entry (P4-9).
+		$spam = PowCaptcha::check( 'report', $post );
+		if ( null !== $spam ) {
+			return $result( false, PowCaptcha::public_code( $spam ) );
 		}
 		$limiter->hit( $uuid );
 

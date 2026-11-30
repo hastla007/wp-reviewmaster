@@ -1,11 +1,23 @@
-# Länderprofile – Entwurf (Vorschlag, nicht umgesetzt)
+# Länderprofile – Entwurf und Umsetzungsstand
 
 | | |
 |---|---|
-| Status | **Entwurf aus der Prüfphase SET-RC-P3 (23.11.2026).** Nichts davon ist gebaut (Umsetzung: SET-RC-15). |
+| Status | **Technisch gebaut (SET-RC-15, 30.11.2026); Rechtsprüfung ausstehend.** Entwurf aus der Prüfphase SET-RC-P3 (23.11.2026). Code: `src/Settings/CountryPresets.php`, Anwenden `SettingsPage::apply_country_profile()`, Reiter Allgemein › „Länderprofil“, WP-CLI `wp review-captain settings profile list\|show\|apply`. Betreiber-Doku: [reference.md](reference.md#länderprofil-set-rc-15). |
 | Rechtsstand | **Kein Wert mit rechtlichem Gewicht ist geprüft.** Jeder solche Wert trägt „nicht geprüft“ und *wartet auf* Rechtsprüfung je Land (S8). Dieses Dokument ist keine Rechtsberatung. |
 | Profile | `DE`, `AT`, `CH`, `EU` (EU allgemein), `OTHER` (alle übrigen Länder) – suiteweit gleiche Schlüssel (Entscheidung S8) |
 | Steuer | Review Captain und das Pro-Add-on haben **keine steuerlich relevanten Einstellungen** (keine Preise, keine Rechnungen). Die Steuerprüfung je Land betrifft andere Plugins der Suite bzw. den Verkauf der Lizenzen, nicht diese Profile. |
+
+## Umsetzungsstand (30.11.2026)
+
+Gebaut ist der technische Teil; **alle Werte mit Rechtsgewicht sind „nicht geprüft“** (`reviewed = ''`), bis die Inhaberin nach der Rechts- und Steuerprüfung je Land (DE, AT, CH) das Freigabedatum einträgt. Abweichungen und Entscheidungen gegenüber diesem Entwurf:
+
+- **Werte:** Die Kern-Tabelle unten ist umgesetzt, wie sie steht, plus der gebauten Werte aus „Künftige Werte“: `display.allow_min_rating` (an), `display.filter_notice` (`''`), `display.label_incentivised` (`''`), `submissions.captcha_provider` (`pow`, **nicht vorausgewählt**, weil das Formular dann JavaScript braucht). Bei den Prüfstufen-Texten sind es `label_purchase_verified`, `label_attendance_confirmed`, `label_unverified`.
+- **Nicht übernommen:** `submissions.require_purchase`/`purchase_max_age_days` (SET-RC-32) – Geschäftsentscheidung, nicht landesabhängig; ein Profil soll eine bewusst eingeschaltete Kaufprüfung nicht zum Abschalten vorschlagen. Die Pro-Vorgabe `allowed_bases` neuer Kampagnen setzt **kein** Profil (Regel 4: nie eine Rechtsgrundlage, auch nicht als Vorgabe; Entscheidung des Auftrags SET-RC-15).
+- **Pro-Werte** (Tabelle „Pro“) stehen nicht im Kern: das Add-on ergänzt sie (captain-pro PR #42) über `review_captain_country_presets_v1` (z. B. `requests.cooldown_days`, `reminders_enabled`, `daily_limit`, `send_window_*`); sie erscheinen nur, wenn das Feld angemeldet ist, und werden nur übernommen, solange das Add-on das Schreiben erlaubt. `requests.sender_*` verwirft der Kern immer.
+- **Merkmal `reviewed`:** je Zeile ein Datum `Y-m-d` (Freigabe) oder `''`; zusätzlich `legal` (Rechtsgewicht ja/nein). Technische Zeilen (`general.date_format`, `display.date_style`, `submissions.name_label`, `privacy.retention_jobs_days`) zeigen „nicht nötig“.
+- **Vorauswahl:** zusätzlich zu Regel 2 (eigene Texte, auch ein eigenes Datumsformat) ist eine Zeile nicht vorausgewählt, wenn sie den Schutz verschlechtern würde (längere oder unbegrenzte Frist als jetzt, `erase_mode` `delete` → `anonymize`, `new_review_status` `pending` → anderes). Rechtlich nicht geprüfte Zeilen sind vorausgewählt, verlangen beim Übernehmen aber ein eigenes Bestätigungskästchen (WP-CLI: `--yes`).
+- **Merker:** `general.country_profile` (enum `''`, `DE`, `AT`, `CH`, `EU`, `OTHER`) und `general.country_profile_applied_at` (UTC `Y-m-d H:i:s`) – Namen wie vorgeschlagen; `internal` und `export = false` (nie exportiert/importiert, nie über Eingaben). Der Website-Zustand nutzt den Merker (noch) nicht; die Warnung ohne Kontaktfrist (S9) besteht unabhängig davon.
+- **Protokoll:** eigener Typ `settings.country_profile` (Objekt-ID = Profilschlüssel, Kontext `profile`, `fields`, `changes` mit alt/neu, `unreviewed`).
 
 ## Regeln für die Umsetzung (aus S8/S9 und SET-RC-15)
 
@@ -21,9 +33,9 @@
 
 | Schlüssel | Typ | Standard | Zweck | Status |
 |---|---|---|---|---|
-| `general.country_profile` | enum `''`\|`DE`\|`AT`\|`CH`\|`EU`\|`OTHER` | `''` (keins) | zuletzt angewendetes Profil; nur Anzeige und Website-Zustand, wirkt selbst auf nichts | *wartet auf* Inhaberin (Name suiteweit) |
-| `general.country_profile_applied_at` | string (UTC), intern | `''` | Zeitpunkt des Anwendens | *wartet auf* Inhaberin |
-| Profil-Merkmal `reviewed` (je Profil im Code/Filter, keine Einstellung) | map Schlüssel → Datum der Freigabe | leer | steuert die Kennzeichnung „nicht geprüft“ in der Vorschau | *wartet auf* Rechtsprüfung |
+| `general.country_profile` | enum `''`\|`DE`\|`AT`\|`CH`\|`EU`\|`OTHER` | `''` (keins) | zuletzt angewendetes Profil; nur Anzeige und Website-Zustand, wirkt selbst auf nichts | gebaut (intern, nicht exportiert); suiteweiter Name *wartet auf* Bestätigung der Inhaberin |
+| `general.country_profile_applied_at` | string (UTC), intern | `''` | Zeitpunkt des Anwendens | gebaut (intern, nicht exportiert) |
+| Profil-Merkmal `reviewed` (je Profil im Code/Filter, keine Einstellung) | map Schlüssel → Datum der Freigabe | leer | steuert die Kennzeichnung „nicht geprüft“ in der Vorschau | gebaut (je Zeile `reviewed` = Datum oder `''`); Einträge *warten auf* Rechtsprüfung |
 
 ## Werte, die ein Profil setzen muss – Kern
 

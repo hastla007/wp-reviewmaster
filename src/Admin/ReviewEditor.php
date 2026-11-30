@@ -50,9 +50,9 @@ final class ReviewEditor {
 	 */
 	public static function types(): array {
 		return array(
-			self::TYPE_LOCAL       => __( 'Eigene Bewertung (auf dieser Website abgegeben)', 'review-captain' ),
-			self::TYPE_TESTIMONIAL => __( 'Erfahrungsbericht der Website (Text-Testimonial)', 'review-captain' ),
-			self::TYPE_EXTERNAL    => __( 'Externe Bewertung manuell übernehmen (Auszug mit Quelle)', 'review-captain' ),
+			self::TYPE_LOCAL       => __( 'Own review (submitted on this site)', 'review-captain' ),
+			self::TYPE_TESTIMONIAL => __( 'Site testimonial (text testimonial)', 'review-captain' ),
+			self::TYPE_EXTERNAL    => __( 'Add external review manually (excerpt with source)', 'review-captain' ),
 		);
 	}
 
@@ -193,7 +193,10 @@ final class ReviewEditor {
 				$review->language = self::language( $input['language'] );
 			}
 			if ( array_key_exists( 'published_at', $input ) ) {
-				$review->published_at = self::date_or_null( $input['published_at'] ) ?? $review->published_at;
+				$day = self::date_or_null( $input['published_at'] );
+				if ( null !== $day && self::local_day( $review->published_at ) !== self::local_day( $day ) ) {
+					$review->published_at = $day; // Same day as stored keeps the exact time.
+				}
 			}
 			if ( array_key_exists( 'reply_body', $input ) ) {
 				$errors = array_merge( $errors, self::apply_reply( $review, $input ) );
@@ -237,7 +240,7 @@ final class ReviewEditor {
 		$date = self::date_or_null( $input['reply_at'] ?? '' );
 		if ( null === $date ) {
 			$date = null !== $review->reply_at && $text === $review->reply_body ? $review->reply_at : gmdate( 'Y-m-d H:i:s' );
-		} elseif ( null !== $review->reply_at && substr( $review->reply_at, 0, 10 ) === substr( $date, 0, 10 ) ) {
+		} elseif ( null !== $review->reply_at && self::local_day( $review->reply_at ) === self::local_day( $date ) ) {
 			$date = $review->reply_at; // Same day as stored: keep the exact time.
 		}
 		$review->reply_body = $text;
@@ -314,7 +317,7 @@ final class ReviewEditor {
 	}
 
 	/**
-	 * Y-m-d → UTC datetime.
+	 * Y-m-d (a day in the site time zone) → UTC datetime of its midnight (P2-19).
 	 *
 	 * @param mixed $value Value.
 	 */
@@ -323,6 +326,31 @@ final class ReviewEditor {
 		if ( ! preg_match( '/^(\d{4})-(\d{2})-(\d{2})$/', $value, $m ) || ! checkdate( (int) $m[2], (int) $m[3], (int) $m[1] ) ) {
 			return null;
 		}
-		return $value . ' 00:00:00';
+		$local = new \DateTimeImmutable( $value . ' 00:00:00', self::zone() );
+		return $local->setTimezone( new \DateTimeZone( 'UTC' ) )->format( 'Y-m-d H:i:s' );
+	}
+
+	/**
+	 * Day (Y-m-d) in the site time zone of a stored UTC datetime, '' for none.
+	 *
+	 * @param string|null $utc UTC datetime.
+	 */
+	public static function local_day( ?string $utc ): string {
+		if ( null === $utc || '' === $utc ) {
+			return '';
+		}
+		try {
+			$date = new \DateTimeImmutable( $utc, new \DateTimeZone( 'UTC' ) );
+		} catch ( \Exception $e ) {
+			return substr( $utc, 0, 10 );
+		}
+		return $date->setTimezone( self::zone() )->format( 'Y-m-d' );
+	}
+
+	/**
+	 * Site time zone.
+	 */
+	private static function zone(): \DateTimeZone {
+		return function_exists( 'wp_timezone' ) ? wp_timezone() : new \DateTimeZone( 'UTC' );
 	}
 }

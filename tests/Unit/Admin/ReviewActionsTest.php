@@ -156,7 +156,7 @@ final class ReviewActionsTest extends AdminTestCase {
 		$this->assertSame( Platform::GOOGLE, $saved->platform );
 		$this->assertSame( Verification::EXTERNAL_PLATFORM, $saved->verification );
 		$this->assertSame( 'Auszug aus Google', $saved->meta['source_note'] );
-		$this->assertSame( '2026-11-01 00:00:00', $saved->published_at );
+		$this->assertSame( '2026-10-31 23:00:00', $saved->published_at, 'midnight of the day in the site time zone (Europe/Vienna in the tests), stored as UTC (P2-19)' );
 	}
 
 	public function test_external_content_is_not_editable(): void {
@@ -203,7 +203,7 @@ final class ReviewActionsTest extends AdminTestCase {
 		ob_start();
 		( new ReviewsPage( $this->plugin() ) )->render();
 		$html = (string) ob_get_clean();
-		$this->assertStringContainsString( 'Änderungsverlauf', $html );
+		$this->assertStringContainsString( 'Change history', $html );
 		$this->assertStringContainsString( 'review_captain_review_status', $html );
 		$this->assertStringNotContainsString( 'name="review[verification]"', $html );
 

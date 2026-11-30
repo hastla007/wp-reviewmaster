@@ -100,10 +100,6 @@ class QuestionHandler {
 		if ( null !== $ts ) {
 			return $out( false, array( $ts ) );
 		}
-		$spam = PowCaptcha::check( 'question', $post );
-		if ( null !== $spam ) {
-			return $out( false, array( PowCaptcha::public_code( $spam ) ) );
-		}
 		$type = (string) ( $post['rc_context_type'] ?? '' );
 		$cid  = (string) ( $post['rc_context_id'] ?? '' );
 		if ( '' === $type || '' === $cid || ! FormHandler::verify_context( $type, $cid, (string) ( $post['rc_context_sig'] ?? '' ) ) ) {
@@ -112,6 +108,13 @@ class QuestionHandler {
 		$limiter = new RateLimiter( 'question' );
 		if ( $limiter->count() >= (int) $settings->get( 'submissions', 'rate_limit_per_hour', 5 ) ) {
 			return $out( false, array( 'rate_limited' ) );
+		}
+		// Proof-of-work only after the cheap context and rate checks (P4-9).
+		$spam = PowCaptcha::check( 'question', $post );
+		// Correct but already used solution: only a replay of a stored question passes (P2-16).
+		$replay_only = PowCaptcha::REASON_REPLAYED === $spam;
+		if ( null !== $spam && ! $replay_only ) {
+			return $out( false, array( PowCaptcha::public_code( $spam ) ) );
 		}
 
 		$question = sanitize_textarea_field( (string) ( $post['rc_question'] ?? '' ) );
@@ -138,6 +141,10 @@ class QuestionHandler {
 		// the same ID, the UNIQUE uuid key stores it once.
 		$key  = FormHandler::replay_key( (string) ( $post['rc_ts'] ?? '' ), $email, $type, $cid, 'question|' . $name . '|' . $question );
 		$uuid = substr( $key, 0, 8 ) . '-' . substr( $key, 8, 4 ) . '-4' . substr( $key, 13, 3 ) . '-a' . substr( $key, 17, 3 ) . '-' . substr( $key, 20, 12 );
+		if ( $replay_only ) {
+			$existing = $this->repository()->find_by_uuid( $uuid );
+			return null !== $existing ? $out( true, array(), $existing ) : $out( false, array( PowCaptcha::public_code( PowCaptcha::REASON_REPLAYED ) ) );
+		}
 		$row  = $this->repository()->insert(
 			array(
 				'context_type' => $type,
@@ -167,18 +174,18 @@ class QuestionHandler {
 	 */
 	public static function error_messages(): array {
 		return array(
-			'disabled'     => __( 'Fragen können derzeit nicht gestellt werden.', 'review-captain' ),
-			'nonce'        => __( 'Die Sitzung ist abgelaufen. Bitte laden Sie die Seite neu.', 'review-captain' ),
-			'too_fast'     => __( 'Das Formular wurde zu schnell abgeschickt. Bitte versuchen Sie es erneut.', 'review-captain' ),
-			'expired'      => __( 'Das Formular ist abgelaufen. Bitte laden Sie die Seite neu.', 'review-captain' ),
-			'context'      => __( 'Das Formular ist ungültig. Bitte laden Sie die Seite neu.', 'review-captain' ),
-			'rate_limited' => __( 'Sie haben bereits mehrere Fragen gesendet. Bitte versuchen Sie es später erneut.', 'review-captain' ),
+			'disabled'     => __( 'Questions cannot be submitted at this time.', 'review-captain' ),
+			'nonce'        => __( 'Your session has expired. Please reload the page.', 'review-captain' ),
+			'too_fast'     => __( 'The form was submitted too quickly. Please try again.', 'review-captain' ),
+			'expired'      => __( 'The form has expired. Please reload the page.', 'review-captain' ),
+			'context'      => __( 'The form is invalid. Please reload the page.', 'review-captain' ),
+			'rate_limited' => __( 'You have already submitted several questions. Please try again later.', 'review-captain' ),
 			/* translators: 1: minimum length, 2: maximum length */
-			'question'     => sprintf( __( 'Bitte formulieren Sie Ihre Frage mit %1$d bis %2$d Zeichen.', 'review-captain' ), self::MIN_LENGTH, self::MAX_LENGTH ),
-			'name'         => __( 'Bitte geben Sie Ihren Namen an (höchstens 100 Zeichen).', 'review-captain' ),
-			'email'        => __( 'Die E-Mail-Adresse ist ungültig.', 'review-captain' ),
-			'consent'      => __( 'Bitte bestätigen Sie die Einwilligung zur Veröffentlichung.', 'review-captain' ),
-			'save'         => __( 'Ihre Frage konnte nicht gespeichert werden. Bitte versuchen Sie es später erneut.', 'review-captain' ),
+			'question'     => sprintf( __( 'Please write your question using %1$d to %2$d characters.', 'review-captain' ), self::MIN_LENGTH, self::MAX_LENGTH ),
+			'name'         => __( 'Please enter your name (maximum 100 characters).', 'review-captain' ),
+			'email'        => __( 'The email address is invalid.', 'review-captain' ),
+			'consent'      => __( 'Please confirm your consent to publication.', 'review-captain' ),
+			'save'         => __( 'Your question could not be saved. Please try again later.', 'review-captain' ),
 		) + PowCaptcha::messages();
 	}
 
@@ -194,7 +201,7 @@ class QuestionHandler {
 		}
 		$d = WidgetDefinition::from_atts( is_array( $atts ) ? $atts : array(), 'qa' );
 		if ( ! $d->compatible || null === $d->context_type || null === $d->context_id ) {
-			return '<!-- Review Captain: Q&A benötigt v="1", context_type und context_id. -->';
+			return '<!-- Review Captain: Q&A needs v="1", context_type and context_id. -->';
 		}
 		++$this->instances;
 		$errors = array();
@@ -203,7 +210,7 @@ class QuestionHandler {
 			$codes  = explode( ',', sanitize_text_field( wp_unslash( (string) $_GET['rc_question_error'] ) ) );
 			$errors = array_values( array_intersect_key( self::error_messages(), array_flip( $codes ) ) );
 		}
-		$success = 1 === $this->instances && isset( $_GET['rc_question'] ) ? __( 'Danke! Ihre Frage wird nach Prüfung veröffentlicht.', 'review-captain' ) : '';
+		$success = 1 === $this->instances && isset( $_GET['rc_question'] ) ? __( 'Thank you! Your question will be published after moderation.', 'review-captain' ) : '';
 		// phpcs:enable
 		$items = array();
 		foreach ( $this->repository()->public_for_context( $d->context_type, $d->context_id, $d->limit > 0 ? max( $d->limit, 10 ) : 10 ) as $row ) {

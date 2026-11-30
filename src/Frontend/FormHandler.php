@@ -164,12 +164,6 @@ class FormHandler {
 			return $fail( array( $ts_error ) );
 		}
 
-		// SET-RC-11: proof-of-work check and external spam checks. Neutral message, nothing stored.
-		$spam = PowCaptcha::check( 'review', $post );
-		if ( null !== $spam ) {
-			return $fail( array( PowCaptcha::public_code( $spam ) ) );
-		}
-
 		$type = (string) ( $post['rc_context_type'] ?? '' );
 		$cid  = (string) ( $post['rc_context_id'] ?? '' );
 		if ( ! self::verify_context( $type, $cid, (string) ( $post['rc_context_sig'] ?? '' ) ) ) {
@@ -181,6 +175,16 @@ class FormHandler {
 		$limit = (int) $settings->get( 'submissions', 'rate_limit_per_hour', 5 );
 		if ( $this->rate_count() >= $limit || $this->rate_count( 'fails' ) >= 3 * $limit ) {
 			return $fail( array( 'rate_limited' ) );
+		}
+
+		// SET-RC-11: proof-of-work check and external spam checks. Neutral message, nothing stored.
+		// Only after the cheap context and rate checks, so rejected requests leave no single-use entry (P4-9).
+		$spam = PowCaptcha::check( 'review', $post );
+		// A correct but already used solution (double click, back button): only the replay of a
+		// stored submission is answered like the first time; nothing new is stored (P2-16).
+		$replay_only = PowCaptcha::REASON_REPLAYED === $spam;
+		if ( null !== $spam && ! $replay_only ) {
+			return $fail( array( PowCaptcha::public_code( $spam ) ) );
 		}
 
 		// Multi-product form (RC-123): signed list of context IDs, one review per rated context.
@@ -277,6 +281,13 @@ class FormHandler {
 		// Optional photo (RC-121): validated before anything is stored; single-context form only.
 		$photo = null;
 		$file  = isset( $files['rc_photo'] ) && is_array( $files['rc_photo'] ) ? $files['rc_photo'] : null;
+		if ( $replay_only ) {
+			$existing = $errors ? null : $this->find_replay( $settings, $post, $multi, $type, $cid, $rating, $title, $body, $email, $file );
+			if ( null !== $existing ) {
+				return $success( $existing, ReviewStatus::APPROVED === $existing->status ) + array( 'reviews' => array( $existing ) );
+			}
+			return $fail( array( PowCaptcha::public_code( PowCaptcha::REASON_REPLAYED ) ) );
+		}
 		if ( null !== $file && UPLOAD_ERR_NO_FILE !== (int) ( $file['error'] ?? UPLOAD_ERR_NO_FILE ) && null === $multi && $settings->get( 'submissions', 'photos_enabled', false ) ) {
 			$photo_error = PhotoStore::validate( $file, 1024 * (int) $settings->get( 'submissions', 'photo_max_kb', 2048 ), $this->require_upload );
 			if ( null !== $photo_error ) {
@@ -548,6 +559,32 @@ class FormHandler {
 	}
 
 	/**
+	 * The stored review of a resent single-context submission (same form, same content), or null.
+	 *
+	 * @param \ReviewCaptain\Settings\Settings $settings Settings.
+	 * @param array<string, mixed>      $post     Unslashed POST data.
+	 * @param list<string>|null         $multi    Multi-product context IDs.
+	 * @param string                    $type     Context type.
+	 * @param string                    $cid      Context ID.
+	 * @param string                    $rating   Rating as posted.
+	 * @param string                    $title    Title.
+	 * @param string                    $body     Text.
+	 * @param string                    $email    Email address.
+	 * @param array<string, mixed>|null $file     Photo upload.
+	 */
+	private function find_replay( \ReviewCaptain\Settings\Settings $settings, array $post, ?array $multi, string $type, string $cid, string $rating, string $title, string $body, string $email, ?array $file ): ?Review {
+		if ( null !== $multi || ( $settings->get( 'submissions', 'multi_product_enabled', false ) && '' !== $type && '' !== $cid ) ) {
+			return null;
+		}
+		$photo_sum = '';
+		if ( null !== $file && UPLOAD_ERR_OK === (int) ( $file['error'] ?? UPLOAD_ERR_NO_FILE ) && $settings->get( 'submissions', 'photos_enabled', false ) && is_string( $file['tmp_name'] ?? null ) && is_readable( $file['tmp_name'] ) ) {
+			$photo_sum = (string) sha1_file( $file['tmp_name'] );
+		}
+		$key = self::replay_key( (string) ( $post['rc_ts'] ?? '' ), $email, $type, $cid, $rating . '|' . $title . '|' . $body . '|' . $photo_sum );
+		return $this->plugin->reviews()->find_by_submission_key( $key );
+	}
+
+	/**
 	 * Key of one rendered form submitted with one content (double-click protection, review P2).
 	 * Stored in the UNIQUE submission_key column like the multi-product key, so retention and
 	 * erasure clear it together with the e-mail; the e-mail is not derivable from it.
@@ -627,8 +664,8 @@ class FormHandler {
 		}
 		if ( isset( $_GET['rc_submitted'] ) ) {
 			$state['success'] = '2' === $_GET['rc_submitted']
-				? __( 'Danke! Ihre Bewertung ist jetzt sichtbar.', 'review-captain' )
-				: __( 'Danke! Ihre Bewertung wird nach Prüfung veröffentlicht.', 'review-captain' );
+				? __( 'Thank you! Your review is now visible.', 'review-captain' )
+				: __( 'Thank you! Your review will be published after moderation.', 'review-captain' );
 		}
 		if ( isset( $_GET['rc_error'] ) ) {
 			$codes           = explode( ',', sanitize_text_field( wp_unslash( (string) $_GET['rc_error'] ) ) );
@@ -653,31 +690,31 @@ class FormHandler {
 	public static function error_messages(): array {
 		$days = max( 1, ( new PurchaseGate( Plugin::instance() ) )->max_age_days() );
 		return array(
-			'disabled'     => __( 'Bewertungen können derzeit nicht abgegeben werden.', 'review-captain' ),
-			'nonce'        => __( 'Die Sitzung ist abgelaufen. Bitte laden Sie die Seite neu und senden Sie das Formular erneut.', 'review-captain' ),
-			'too_fast'     => __( 'Das Formular wurde zu schnell abgeschickt. Bitte versuchen Sie es erneut.', 'review-captain' ),
-			'expired'      => __( 'Das Formular ist abgelaufen. Bitte laden Sie die Seite neu.', 'review-captain' ),
-			'context'      => __( 'Das Formular ist ungültig. Bitte laden Sie die Seite neu.', 'review-captain' ),
-			'rate_limited' => __( 'Sie haben bereits mehrere Bewertungen gesendet. Bitte versuchen Sie es später erneut.', 'review-captain' ),
-			'rating'       => __( 'Bitte wählen Sie eine Bewertung von 1 bis 5 Sternen.', 'review-captain' ),
-			'title_long'   => __( 'Der Titel ist zu lang (höchstens 150 Zeichen).', 'review-captain' ),
-			'body_short'   => __( 'Der Bewertungstext ist zu kurz.', 'review-captain' ),
-			'body_long'    => __( 'Der Bewertungstext ist zu lang.', 'review-captain' ),
-			'name'         => __( 'Bitte geben Sie Ihren Namen an (höchstens 100 Zeichen).', 'review-captain' ),
-			'email'        => __( 'Bitte geben Sie eine gültige E-Mail-Adresse an.', 'review-captain' ),
-			'email_blocked' => __( 'Mit dieser E-Mail-Adresse kann keine Bewertung abgegeben werden. Bitte verwenden Sie eine andere Adresse.', 'review-captain' ),
-			'consent'      => __( 'Bitte bestätigen Sie die Einwilligung zur Veröffentlichung.', 'review-captain' ),
-			'save'         => __( 'Ihre Bewertung konnte nicht gespeichert werden. Bitte versuchen Sie es später erneut.', 'review-captain' ),
-			'duplicate'       => __( 'Sie haben dieses Produkt bereits bewertet.', 'review-captain' ),
-			'items_empty'     => __( 'Bitte bewerten Sie mindestens ein Produkt.', 'review-captain' ),
-			'item_rating'     => __( 'Bitte wählen Sie für jedes bewertete Produkt 1 bis 5 Sterne.', 'review-captain' ),
-			'item_body_short' => __( 'Der Text zu einem bewerteten Produkt ist zu kurz.', 'review-captain' ),
-			'item_body_long'  => __( 'Der Text zu einem bewerteten Produkt ist zu lang.', 'review-captain' ),
-			'purchase_login'    => __( 'Bewertungen können hier nur Kundinnen und Kunden mit bestätigtem Kauf abgeben. Bitte melden Sie sich mit Ihrem Kundenkonto an oder öffnen Sie den Link aus Ihrer Bewertungseinladung.', 'review-captain' ),
-			'purchase_required' => __( 'Für diese Bewertung liegt kein bestätigter Kauf vor. Bewertungen sind hier nur nach einem bestätigten Kauf oder über den Link aus einer Bewertungseinladung möglich.', 'review-captain' ),
+			'disabled'     => __( 'Reviews cannot be submitted at this time.', 'review-captain' ),
+			'nonce'        => __( 'Your session has expired. Please reload the page and submit the form again.', 'review-captain' ),
+			'too_fast'     => __( 'The form was submitted too quickly. Please try again.', 'review-captain' ),
+			'expired'      => __( 'The form has expired. Please reload the page.', 'review-captain' ),
+			'context'      => __( 'The form is invalid. Please reload the page.', 'review-captain' ),
+			'rate_limited' => __( 'You have already submitted several reviews. Please try again later.', 'review-captain' ),
+			'rating'       => __( 'Please select a rating from 1 to 5 stars.', 'review-captain' ),
+			'title_long'   => __( 'The title is too long (maximum 150 characters).', 'review-captain' ),
+			'body_short'   => __( 'The review text is too short.', 'review-captain' ),
+			'body_long'    => __( 'The review text is too long.', 'review-captain' ),
+			'name'         => __( 'Please enter your name (maximum 100 characters).', 'review-captain' ),
+			'email'        => __( 'Please enter a valid email address.', 'review-captain' ),
+			'email_blocked' => __( 'A review cannot be submitted with this email address. Please use a different address.', 'review-captain' ),
+			'consent'      => __( 'Please confirm your consent to publication.', 'review-captain' ),
+			'save'         => __( 'Your review could not be saved. Please try again later.', 'review-captain' ),
+			'duplicate'       => __( 'You have already reviewed this product.', 'review-captain' ),
+			'items_empty'     => __( 'Please review at least one product.', 'review-captain' ),
+			'item_rating'     => __( 'Please select 1 to 5 stars for each reviewed product.', 'review-captain' ),
+			'item_body_short' => __( 'The text for a reviewed product is too short.', 'review-captain' ),
+			'item_body_long'  => __( 'The text for a reviewed product is too long.', 'review-captain' ),
+			'purchase_login'    => __( 'Only customers with a confirmed purchase can leave a review here. Please log in with your customer account or open the link from your review invitation.', 'review-captain' ),
+			'purchase_required' => __( 'There is no confirmed purchase for this review. Reviews are only possible here after a confirmed purchase or through the link from a review invitation.', 'review-captain' ),
 			'purchase_too_old'  => sprintf(
 				/* translators: %s: number of days */
-				_n( 'Bewertungen sind hier nur bis %s Tag nach dem Kauf möglich. Ihr Kauf liegt länger zurück.', 'Bewertungen sind hier nur bis %s Tage nach dem Kauf möglich. Ihr Kauf liegt länger zurück.', $days, 'review-captain' ),
+				_n( 'Reviews are only possible here up to %s day after the purchase. Your purchase was longer ago.', 'Reviews are only possible here up to %s days after the purchase. Your purchase was longer ago.', $days, 'review-captain' ),
 				number_format_i18n( $days )
 			),
 			'photo_upload'      => PhotoStore::message( 'photo_upload' ),

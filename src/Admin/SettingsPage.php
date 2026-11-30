@@ -12,6 +12,7 @@ namespace ReviewCaptain\Admin;
 use ReviewCaptain\Audit\SettingsChanges;
 use ReviewCaptain\Plugin;
 use ReviewCaptain\Security\Capabilities;
+use ReviewCaptain\Settings\CountryPresets;
 use ReviewCaptain\Settings\Settings;
 use ReviewCaptain\Settings\SettingsSchema;
 
@@ -631,6 +632,80 @@ final class SettingsPage {
 	}
 
 	/**
+	 * Apply selected rows of a country profile (SET-RC-15). Never silent: only rows named in $ids are
+	 * taken, and only those that change something and that the user may write (privacy rows need
+	 * manage_privacy, add-on rows the add-on's consent). The rows run through the import preview
+	 * (ConfigTransfer::preview(): sanitizing, cross-checks, uninstall guard), a backup is made, the
+	 * profile key and time are stored (general.country_profile, general.country_profile_applied_at)
+	 * and one audit entry `settings.country_profile` lists old and new values and the applied rows
+	 * that are not legally reviewed yet.
+	 *
+	 * @param string       $profile Profile key.
+	 * @param list<string> $ids     Selected row ids ('tab.key').
+	 * @return array{changed: list<string>, skipped: list<string>, unreviewed: list<string>}|null Null for an unknown profile.
+	 */
+	public function apply_country_profile( string $profile, array $ids ): ?array {
+		$profile = strtoupper( trim( $profile ) );
+		$rows    = CountryPresets::preview( $profile, $this->settings()->all(), array( self::class, 'can_write_tab' ), self::pro_field_gate() );
+		if ( null === $rows ) {
+			return null;
+		}
+		$ids        = array_values( array_unique( array_map( 'strval', $ids ) ) );
+		$take       = array();
+		$unreviewed = array();
+		foreach ( $rows as $row ) {
+			if ( ! in_array( $row['id'], $ids, true ) || ! $row['changes'] || ! $row['writable'] ) {
+				continue;
+			}
+			$take[] = $row['id'];
+			if ( CountryPresets::unreviewed( $row ) ) {
+				$unreviewed[] = $row['id'];
+			}
+		}
+		$skipped = array_values( array_diff( $ids, $take ) );
+		$none    = array(
+			'changed'    => array(),
+			'skipped'    => $skipped,
+			'unreviewed' => array(),
+		);
+		if ( ! $take ) {
+			return $none;
+		}
+		$preview = $this->transfer()->preview( (string) wp_json_encode( CountryPresets::document( $profile, $take ) ), self::writable_tabs(), self::pro_field_gate() );
+		if ( null === $preview || ! $preview['diff'] ) {
+			return $none;
+		}
+		$before = $this->settings()->all();
+		$values = $preview['values'];
+		// Only the selected rows: anything else the preview touched (none expected) keeps its value.
+		foreach ( $preview['diff'] as $diff ) {
+			if ( ! in_array( $diff['tab'] . '.' . $diff['key'], $take, true ) ) {
+				$values[ $diff['tab'] ][ $diff['key'] ] = $before[ $diff['tab'] ][ $diff['key'] ] ?? null;
+			}
+		}
+		$values['general']['country_profile']            = $profile;
+		$values['general']['country_profile_applied_at'] = gmdate( 'Y-m-d H:i:s' );
+		$changed = $this->transfer()->apply( $values );
+		$applied = array_values( array_intersect( $changed, $take ) );
+		$this->plugin->audit()->record(
+			'settings.country_profile',
+			'settings',
+			$profile,
+			array(
+				'profile'    => $profile,
+				'fields'     => $changed,
+				'changes'    => SettingsChanges::between( $before, $values, $changed ),
+				'unreviewed' => array_values( array_intersect( $unreviewed, $applied ) ),
+			)
+		);
+		return array(
+			'changed'    => $applied,
+			'skipped'    => $skipped,
+			'unreviewed' => array_values( array_intersect( $unreviewed, $applied ) ),
+		);
+	}
+
+	/**
 	 * Handler: restore the settings backup.
 	 */
 	public function handle_rollback(): void {
@@ -668,6 +743,50 @@ final class SettingsPage {
 	}
 
 	/**
+	 * Handler: apply the selected rows of a country profile (SET-RC-15). Needs the nonce,
+	 * manage_settings, at least one ticked row and, when a ticked row is not legally reviewed, the
+	 * tick "I have noted …". Rows of tabs the user may not write are skipped.
+	 */
+	public function handle_country_profile(): void {
+		Capabilities::verify_request( Capabilities::MANAGE_SETTINGS, 'country_profile' );
+		// phpcs:disable WordPress.Security.NonceVerification.Missing -- verified above.
+		$profile = strtoupper( sanitize_key( wp_unslash( (string) ( $_POST['profile'] ?? '' ) ) ) );
+		$raw     = isset( $_POST['rows'] ) && is_array( $_POST['rows'] ) ? wp_unslash( $_POST['rows'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized per item below.
+		$ids     = array_values( array_filter( array_map( static fn( $id ): string => is_scalar( $id ) ? sanitize_text_field( (string) $id ) : '', (array) $raw ) ) );
+		$ack     = ! empty( $_POST['acknowledge_unreviewed'] );
+		// phpcs:enable
+		$data = CountryPresets::get( $profile );
+		if ( null === $data ) {
+			View::redirect( Notices::url( self::tab_url( 'general' ), 'country_profile_unknown' ) );
+			return;
+		}
+		// Errors come back with the visitor's own selection and at the form (P5-13).
+		$back = self::tab_url(
+			'general',
+			array(
+				'country_profile' => $profile,
+				'rows'            => implode( ',', $ids ),
+			)
+		);
+		if ( ! $ids ) {
+			View::redirect( Notices::url( $back, 'country_profile_none' ) . '#rc-country-profile-form' );
+			return;
+		}
+		foreach ( $ids as $id ) {
+			if ( isset( $data['rows'][ $id ] ) && CountryPresets::unreviewed( $data['rows'][ $id ] ) && ! $ack ) {
+				View::redirect( Notices::url( $back, 'country_profile_unconfirmed' ) . '#rc-country-profile-form' );
+				return;
+			}
+		}
+		$result = $this->apply_country_profile( $profile, $ids );
+		if ( null === $result || ! $result['changed'] ) {
+			View::redirect( Notices::url( $back, 'country_profile_empty' ) . '#rc-country-profile-form' );
+			return;
+		}
+		View::redirect( Notices::url( self::tab_url( 'general' ), 'country_profile_applied', array(), count( $result['changed'] ) ) );
+	}
+
+	/**
 	 * Read import JSON from upload or textarea.
 	 */
 	private function read_import_payload(): ?string {
@@ -694,7 +813,7 @@ final class SettingsPage {
 	 */
 	public function render(): void {
 		if ( ! current_user_can( Capabilities::MANAGE_SETTINGS ) ) {
-			wp_die( esc_html__( 'Dafür fehlt dir die Berechtigung.', 'review-captain' ), '', array( 'response' => 403 ) );
+			wp_die( esc_html__( 'You do not have permission to do this.', 'review-captain' ), '', array( 'response' => 403 ) );
 		}
 		$tab = self::current_tab();
 		if ( 'access' === $tab ) {
@@ -708,14 +827,14 @@ final class SettingsPage {
 		$this->field_errors = $this->pending_errors( $tab );
 
 		echo '<div class="wrap rc-admin">';
-		echo View::header( __( 'Einstellungen', 'review-captain' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		echo View::header( __( 'Settings', 'review-captain' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		if ( $this->field_errors['errors'] ) {
 			$this->render_error_summary( $tab );
 		} else {
 			echo Notices::render_current(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		}
 
-		echo '<nav class="nav-tab-wrapper" aria-label="' . esc_attr__( 'Einstellungsbereiche', 'review-captain' ) . '">';
+		echo '<nav class="nav-tab-wrapper" aria-label="' . esc_attr__( 'Settings sections', 'review-captain' ) . '">';
 		foreach ( $tabs as $key => $label ) {
 			$active = $key === $tab;
 			echo '<a href="' . esc_url( self::tab_url( $key ) ) . '" class="nav-tab' . ( $active ? ' nav-tab-active' : '' ) . '"' . ( $active ? ' aria-current="page"' : '' ) . '>' . esc_html( $label ) . '</a>';
@@ -726,14 +845,14 @@ final class SettingsPage {
 
 		$writable = self::can_write_tab( $tab );
 		if ( ! $writable ) {
-			echo View::notice( 'warning', 'access' === $tab ? __( 'Rollen kann nur ändern, wer selbst Benutzerrollen vergeben darf.', 'review-captain' ) : __( 'Diese Einstellungen darf nur ändern, wer das Recht „Datenschutz verwalten“ hat.', 'review-captain' ), true ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			echo View::notice( 'warning', 'access' === $tab ? __( 'Only users who can assign user roles can change roles.', 'review-captain' ) : __( 'Only users with the “Manage privacy” permission can change these settings.', 'review-captain' ), true ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		}
 
 		$fields = array_filter( $schema[ $tab ] ?? array(), static fn( $f ) => empty( $f['internal'] ) );
 		$hints  = SettingsHints::for_tab( $tab, $this->settings() );
 		if ( ! $fields ) {
 			// A tab whose fields all come from add-ons (requests): no empty form, no save button.
-			echo $hints ? SettingsHints::render( $hints ) : '<p class="description rc-admin-empty-tab">' . esc_html__( 'Hier erscheinen Einstellungen von Erweiterungen.', 'review-captain' ) . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			echo $hints ? SettingsHints::render( $hints ) : '<p class="description rc-admin-empty-tab">' . esc_html__( 'Settings of extensions appear here.', 'review-captain' ) . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 			echo '</div>';
 			return;
 		}
@@ -774,7 +893,7 @@ final class SettingsPage {
 		}
 		$rest = array_values( array_diff( array_keys( $fields ), $placed, $advanced ) );
 		if ( $rest ) {
-			$this->render_section( __( 'Weitere Optionen', 'review-captain' ), $tab, $rest, $fields, $values, $writable, $pro );
+			$this->render_section( __( 'More options', 'review-captain' ), $tab, $rest, $fields, $values, $writable, $pro );
 		}
 		if ( $advanced ) {
 			$open = 'advanced' === $tab;
@@ -783,18 +902,21 @@ final class SettingsPage {
 					$open = true;
 				}
 			}
-			echo '<details class="rc-admin-advanced"' . ( $open ? ' open' : '' ) . '><summary>' . esc_html__( 'Erweitert anzeigen', 'review-captain' ) . '</summary>';
+			echo '<details class="rc-admin-advanced"' . ( $open ? ' open' : '' ) . '><summary>' . esc_html__( 'Show advanced', 'review-captain' ) . '</summary>';
 			$this->render_section( '', $tab, $advanced, $fields, $values, $writable, $pro );
 			echo '</details>';
 		}
 
 		$any_writable = $writable && array_filter( $fields, static fn( $f, $k ) => 'pro' !== $f['owner'] || $pro( $tab, (string) $k ), ARRAY_FILTER_USE_BOTH );
 		if ( $any_writable ) {
-			echo '<p class="submit"><button type="submit" class="button button-primary">' . esc_html__( 'Änderungen speichern', 'review-captain' ) . '</button></p>';
+			echo '<p class="submit"><button type="submit" class="button button-primary">' . esc_html__( 'Save changes', 'review-captain' ) . '</button></p>';
 		}
 		echo '</form>';
 		echo SettingsHints::render( $hints ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 
+		if ( 'general' === $tab ) {
+			$this->render_country_profile();
+		}
 		if ( 'privacy' === $tab ) {
 			$this->render_privacy_actions();
 		}
@@ -845,7 +967,7 @@ final class SettingsPage {
 	 */
 	private function render_error_summary( string $tab ): void {
 		$fields = SettingsSchema::fields()[ $tab ] ?? array();
-		echo '<div class="notice notice-error rc-admin-errors" id="rc-settings-errors" role="alert" tabindex="-1" autofocus><p>' . esc_html__( 'Einige Werte wurden nicht gespeichert, weil sie ungültig sind. Alle anderen Änderungen sind gespeichert. Bitte prüfe:', 'review-captain' ) . '</p><ul>';
+		echo '<div class="notice notice-error rc-admin-errors" id="rc-settings-errors" role="alert" tabindex="-1" autofocus><p>' . esc_html__( 'Some values were not saved because they are invalid. All other changes are saved. Please check:', 'review-captain' ) . '</p><ul>';
 		foreach ( $this->field_errors['errors'] as $key => $message ) {
 			$anchor = 'access' === $tab ? 'rc-access-' . $key . '-col' : 'rc-' . $tab . '-' . $key;
 			echo '<li><a href="#' . esc_attr( $anchor ) . '">' . esc_html( SettingsFields::label( $tab, $key, $fields[ $key ] ?? array() ) ) . '</a>: ' . esc_html( $message ) . '</li>';
@@ -864,14 +986,14 @@ final class SettingsPage {
 	 */
 	private function render_access_matrix( array $fields, array $access, bool $writable ): array {
 		$keys = array_values( array_filter( array_keys( self::ROLE_CAPS ), static fn( $k ) => isset( $fields[ $k ] ) ) );
-		echo '<h2>' . esc_html__( 'Rechte je Rolle', 'review-captain' ) . '</h2>';
-		echo '<p>' . esc_html__( 'Hake an, welche Rolle welches Recht bekommt. Administratoren behalten immer alle Rechte. Rechte, die du selbst nicht hast, kannst du weder vergeben noch entziehen; jede Änderung wird protokolliert.', 'review-captain' ) . '</p>';
-		echo '<div class="rc-admin-matrix-wrap"><table class="widefat striped rc-admin-matrix"><caption class="screen-reader-text">' . esc_html__( 'Rechte je Rolle', 'review-captain' ) . '</caption><thead><tr><th scope="col">' . esc_html__( 'Rolle', 'review-captain' ) . '</th>';
+		echo '<h2>' . esc_html__( 'Rights per role', 'review-captain' ) . '</h2>';
+		echo '<p>' . esc_html__( 'Tick which role gets which right. Administrators always keep all rights. You can neither grant nor revoke rights you do not hold yourself; every change is logged.', 'review-captain' ) . '</p>';
+		echo '<div class="rc-admin-matrix-wrap"><table class="widefat striped rc-admin-matrix"><caption class="screen-reader-text">' . esc_html__( 'Rights per role', 'review-captain' ) . '</caption><thead><tr><th scope="col">' . esc_html__( 'Role', 'review-captain' ) . '</th>';
 		foreach ( $keys as $key ) {
 			$held = current_user_can( self::ROLE_CAPS[ $key ] );
 			echo '<th scope="col" id="' . esc_attr( 'rc-access-' . $key . '-col' ) . '">' . esc_html( SettingsFields::label( 'access', $key, $fields[ $key ] ) );
 			if ( $writable && ! $held ) {
-				echo '<br /><span class="description">' . esc_html__( '(nur lesen)', 'review-captain' ) . '</span>';
+				echo '<br /><span class="description">' . esc_html__( '(read only)', 'review-captain' ) . '</span>';
 			}
 			echo '</th>';
 		}
@@ -890,7 +1012,7 @@ final class SettingsPage {
 				/* translators: 1: role, 2: capability */
 				echo '<label for="' . esc_attr( $id ) . '" class="screen-reader-text">' . esc_html( sprintf( __( '%1$s: %2$s', 'review-captain' ), $label, SettingsFields::label( 'access', $key, $fields[ $key ] ) ) ) . '</label>';
 				if ( $locked ) {
-					echo '<input type="hidden" name="' . esc_attr( $name ) . '" value="administrator"' . ( $disabled ? ' disabled="disabled"' : '' ) . ' /> <span class="description">' . esc_html__( '(immer)', 'review-captain' ) . '</span>';
+					echo '<input type="hidden" name="' . esc_attr( $name ) . '" value="administrator"' . ( $disabled ? ' disabled="disabled"' : '' ) . ' /> <span class="description">' . esc_html__( '(always)', 'review-captain' ) . '</span>';
 				}
 				echo '</td>';
 			}
@@ -918,19 +1040,19 @@ final class SettingsPage {
 	private function render_tab_notes( string $tab ): void {
 		$notes = array();
 		if ( 'requests' === $tab && array_filter( SettingsSchema::fields()['requests'] ?? array(), static fn( $f ) => empty( $f['internal'] ) ) ) {
-			$notes[] = array( 'info', __( 'Immer gilt: höchstens eine Einladung je tatsächlichem Erlebnis und Empfänger, kein Versand ohne bekannte Versanderlaubnis, Abmeldungen sperren jede weitere Einladung, keine Filterung nach Zufriedenheit.', 'review-captain' ) );
+			$notes[] = array( 'info', __( 'Always applies: at most one invitation per actual experience and recipient, no sending without known consent, unsubscribes block any further invitation, no filtering by satisfaction.', 'review-captain' ) );
 		}
 		if ( 'sources' === $tab ) {
-			$notes[] = array( 'info', __( 'Diese Werte wirken erst, wenn eine Quelle automatisch abgeglichen wird (Review Captain Pro oder ein Connector). Profile und Links verwaltest du unter „Quellen & Profile“.', 'review-captain' ) );
+			$notes[] = array( 'info', __( 'These values only take effect when a source is synced automatically (Review Captain Pro or a connector). Manage profiles and links under “Sources & profiles”.', 'review-captain' ) );
 		}
 		if ( 'display' === $tab ) {
-			$notes[] = array( 'info', __( 'Voreinstellung für neue Widgets. Die Quellenangabe externer Bewertungen wird immer angezeigt und lässt sich nicht abschalten.', 'review-captain' ) );
+			$notes[] = array( 'info', __( 'Default for new widgets. Source attribution for external reviews is always shown and cannot be turned off.', 'review-captain' ) );
 		}
 		if ( 'submissions' === $tab && false === $this->settings()->get( 'submissions', 'require_consent' ) ) {
-			$notes[] = array( 'warning', __( 'Die Einwilligung zur Veröffentlichung wird nicht abgefragt. Stelle die Rechtsgrundlage anders sicher.', 'review-captain' ) );
+			$notes[] = array( 'warning', __( 'Consent to publication is not requested. Make sure the legal basis is covered another way.', 'review-captain' ) );
 		}
 		if ( 'advanced' === $tab && defined( 'DISABLE_WP_CRON' ) && DISABLE_WP_CRON ) {
-			$notes[] = array( 'warning', __( 'WP-Cron ist deaktiviert. Richte einen Server-Cron ein, z. B. „wp cron event run --due-now“ alle 5 Minuten.', 'review-captain' ) );
+			$notes[] = array( 'warning', __( 'WP-Cron is disabled. Set up a server cron, e.g. “wp cron event run --due-now” every 5 minutes.', 'review-captain' ) );
 		}
 		if ( 'privacy' === $tab ) {
 			// SET-RC-08: preview of the next retention runs (two COUNT queries).
@@ -939,22 +1061,22 @@ final class SettingsPage {
 			$preview       = \ReviewCaptain\Maintenance\Retention::preview( $contact_days, $approved_days );
 			if ( $contact_days > 0 ) {
 				/* translators: %s: number of reviews */
-				$notes[] = array( 'info', sprintf( _n( 'Kontaktadresse: Die nächste Bereinigung entfernt die E-Mail-Adresse bei %s Bewertung. Die Bewertung bleibt.', 'Kontaktadresse: Die nächste Bereinigung entfernt die E-Mail-Adresse bei %s Bewertungen. Die Bewertungen bleiben.', $preview['contacts'], 'review-captain' ), number_format_i18n( $preview['contacts'] ) ) );
+				$notes[] = array( 'info', sprintf( _n( 'Contact address: the next clean-up removes the email address from %s review. The review stays.', 'Contact address: the next clean-up removes the email address from %s reviews. The reviews stay.', $preview['contacts'], 'review-captain' ), number_format_i18n( $preview['contacts'] ) ) );
 				if ( $preview['questions'] > 0 ) {
 					/* translators: %s: number of product questions */
-					$notes[] = array( 'info', sprintf( _n( 'Kontaktadresse: Die nächste Bereinigung entfernt außerdem die E-Mail-Adresse bei %s Produktfrage. Die Frage bleibt.', 'Kontaktadresse: Die nächste Bereinigung entfernt außerdem die E-Mail-Adresse bei %s Produktfragen. Die Fragen bleiben.', $preview['questions'], 'review-captain' ), number_format_i18n( $preview['questions'] ) ) );
+					$notes[] = array( 'info', sprintf( _n( 'Contact address: the next clean-up also removes the email address from %s product question. The question stays.', 'Contact address: the next clean-up also removes the email address from %s product questions. The questions stay.', $preview['questions'], 'review-captain' ), number_format_i18n( $preview['questions'] ) ) );
 				}
 			} else {
 				// S9: remind while no period is set (existing installations keep "unlimited", E5).
-				$notes[] = array( 'warning', __( 'Für die E-Mail-Adressen zu Bewertungen und Produktfragen ist keine Aufbewahrungsfrist eingestellt; sie bleiben unbegrenzt gespeichert. Neue Installationen entfernen sie nach 365 Tagen. Welche Frist passt, lass bitte rechtlich prüfen.', 'review-captain' ) );
+				$notes[] = array( 'warning', __( 'No retention period is set for the email addresses of reviews and product questions; they are stored without a time limit. New installations remove them after 365 days. Please have the right period reviewed legally.', 'review-captain' ) );
 			}
 			if ( $approved_days > 0 ) {
 				/* translators: %s: number of reviews */
-				$notes[] = array( 'warning', sprintf( _n( 'Freigegebene Bewertungen: Die nächste Bereinigung löscht %s Bewertung endgültig.', 'Freigegebene Bewertungen: Die nächste Bereinigung löscht %s Bewertungen endgültig.', $preview['approved'], 'review-captain' ), number_format_i18n( $preview['approved'] ) ) );
+				$notes[] = array( 'warning', sprintf( _n( 'Approved reviews: the next clean-up deletes %s review for good.', 'Approved reviews: the next clean-up deletes %s reviews for good.', $preview['approved'], 'review-captain' ), number_format_i18n( $preview['approved'] ) ) );
 			}
 		}
 		if ( in_array( $tab, array( 'access', 'privacy' ), true ) && is_multisite() ) {
-			$notes[] = array( 'info', __( 'Multisite: Diese Einstellungen gelten nur für diese Website. Jede Website des Netzwerks hat eigene Einstellungen, Rollen und Daten; Netzwerkadministratoren ändern sie je Website.', 'review-captain' ) );
+			$notes[] = array( 'info', __( 'Multisite: These settings apply only to this site. Each site in the network has its own settings, roles, and data; network administrators change them per site.', 'review-captain' ) );
 		}
 		foreach ( $notes as [ $type, $text ] ) {
 			echo View::notice( $type, $text, true ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
@@ -1022,7 +1144,7 @@ final class SettingsPage {
 
 		switch ( $field['type'] ) {
 			case 'bool':
-				echo '<label for="' . esc_attr( $id ) . '"><input type="checkbox" id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '" value="1"' . checked( (bool) $value, true, false ) . $dis . $descr . ' /> ' . esc_html__( 'Aktiv', 'review-captain' ) . '</label>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+				echo '<label for="' . esc_attr( $id ) . '"><input type="checkbox" id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '" value="1"' . checked( (bool) $value, true, false ) . $dis . $descr . ' /> ' . esc_html__( 'Active', 'review-captain' ) . '</label>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 				break;
 			case 'int':
 				$min = isset( $field['min'] ) ? ' min="' . esc_attr( (string) $field['min'] ) . '"' : '';
@@ -1058,7 +1180,7 @@ final class SettingsPage {
 		}
 
 		if ( null !== $error ) {
-			echo '<p class="rc-admin-field-error" id="' . esc_attr( $id . '-error' ) . '"><strong>' . esc_html__( 'Fehler:', 'review-captain' ) . '</strong> ' . esc_html( $error ) . '</p>';
+			echo '<p class="rc-admin-field-error" id="' . esc_attr( $id . '-error' ) . '"><strong>' . esc_html__( 'Error:', 'review-captain' ) . '</strong> ' . esc_html( $error ) . '</p>';
 		}
 		if ( 'privacy' === $tab && 'delete_data_on_uninstall' === $key ) {
 			$this->render_uninstall_confirmation( (bool) $value, $disabled );
@@ -1066,7 +1188,7 @@ final class SettingsPage {
 		if ( '' !== $desc || $pro_lock ) {
 			echo '<p class="description" id="' . esc_attr( $id . '-desc' ) . '">' . esc_html( $desc );
 			if ( $pro_lock ) {
-				echo ( '' !== $desc ? ' ' : '' ) . View::pro_lock( __( 'Von einer Erweiterung verwaltet; derzeit nicht änderbar.', 'review-captain' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+				echo ( '' !== $desc ? ' ' : '' ) . View::pro_lock( __( 'Managed by an extension; cannot be changed right now.', 'review-captain' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 			}
 			echo '</p>';
 		}
@@ -1108,7 +1230,7 @@ final class SettingsPage {
 			$on     = $locked || in_array( $choice, array_map( 'strval', $value ), true );
 			echo '<label for="' . esc_attr( $id ) . '"><input type="checkbox" id="' . esc_attr( $id ) . '" name="' . esc_attr( $name . '[]' ) . '" value="' . esc_attr( $choice ) . '"' . checked( $on, true, false ) . ( $locked || $disabled ? ' disabled="disabled"' : '' ) . ' /> ' . esc_html( $label ) . '</label>';
 			if ( $locked ) {
-				echo '<input type="hidden" name="' . esc_attr( $name . '[]' ) . '" value="administrator"' . $dis . ' /> <span class="description">' . esc_html__( '(immer)', 'review-captain' ) . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+				echo '<input type="hidden" name="' . esc_attr( $name . '[]' ) . '" value="administrator"' . $dis . ' /> <span class="description">' . esc_html__( '(always)', 'review-captain' ) . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 			}
 			echo '<br />';
 		}
@@ -1125,58 +1247,218 @@ final class SettingsPage {
 		$confirmed = (string) $this->settings()->get( 'privacy', 'delete_data_confirmed_at', '' );
 		if ( $on && '' !== $confirmed && ! isset( $this->field_errors['errors']['delete_data_on_uninstall'] ) ) {
 			/* translators: %s: date and time */
-			echo '<p class="rc-admin-confirmed">' . esc_html( sprintf( __( 'Bestätigt am %s. Beim Löschen des Plugins werden alle Review-Captain-Daten dieser Website entfernt.', 'review-captain' ), View::date( $confirmed, true ) ) ) . '</p>';
+			echo '<p class="rc-admin-confirmed">' . esc_html( sprintf( __( 'Confirmed on %s. Deleting the plugin removes all Review Captain data of this site.', 'review-captain' ), View::date( $confirmed, true ) ) ) . '</p>';
 			return;
 		}
 		if ( $on ) {
-			echo '<p class="rc-admin-field-error">' . esc_html__( 'Eingeschaltet, aber noch nicht bestätigt: Beim Deinstallieren bleiben die Daten erhalten, bis du LÖSCHEN eintippst und speicherst.', 'review-captain' ) . '</p>';
+			echo '<p class="rc-admin-field-error">' . esc_html__( 'Switched on but not confirmed yet: the data is kept on uninstall until you type DELETE and save.', 'review-captain' ) . '</p>';
 		}
-		echo '<p><label for="rc-privacy-uninstall-confirm">' . esc_html__( 'Zur Bestätigung LÖSCHEN eintippen (nur nötig beim Einschalten)', 'review-captain' ) . '</label><br />';
-		echo '<input type="text" class="regular-text" id="rc-privacy-uninstall-confirm" name="' . esc_attr( self::INPUT . '[privacy][uninstall_confirm_word]' ) . '" value="" autocomplete="off" spellcheck="false" placeholder="LÖSCHEN"' . ( $disabled ? ' disabled="disabled"' : '' ) . ' /></p>';
+		echo '<p><label for="rc-privacy-uninstall-confirm">' . esc_html__( 'Type DELETE to confirm (only needed when switching on)', 'review-captain' ) . '</label><br />';
+		echo '<input type="text" class="regular-text" id="rc-privacy-uninstall-confirm" name="' . esc_attr( self::INPUT . '[privacy][uninstall_confirm_word]' ) . '" value="" autocomplete="off" spellcheck="false" placeholder="' . esc_attr_x( 'DELETE', 'confirmation word; must be DELETE, LÖSCHEN or LOESCHEN', 'review-captain' ) . '"' . ( $disabled ? ' disabled="disabled"' : '' ) . ' /></p>';
 	}
 
 	/**
 	 * Privacy tab: reset settings vs. full data deletion (separate, clearly labelled).
 	 */
 	private function render_privacy_actions(): void {
-		echo '<hr /><h2>' . esc_html__( 'Einstellungen zurücksetzen', 'review-captain' ) . '</h2>';
-		echo '<p>' . esc_html__( 'Setzt Einstellungen auf die Standardwerte zurück. Reviews, Profile, Verlauf und Protokolle bleiben erhalten. Der vorherige Stand wird gesichert und kann unter „Erweitert“ wiederhergestellt werden.', 'review-captain' ) . '</p>';
+		echo '<hr /><h2>' . esc_html__( 'Reset settings', 'review-captain' ) . '</h2>';
+		echo '<p>' . esc_html__( 'Resets settings to their defaults. Reviews, profiles, history, and logs are kept. The previous state is backed up and can be restored under “Advanced”.', 'review-captain' ) . '</p>';
 		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
 		echo View::form_fields( 'reset_settings' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		echo '<input type="hidden" name="tab" value="privacy" />';
-		echo '<fieldset><legend class="screen-reader-text">' . esc_html__( 'Umfang', 'review-captain' ) . '</legend>';
-		echo '<label><input type="radio" name="scope" value="tab" checked="checked" /> ' . esc_html__( 'Nur „Datenschutz & Aufbewahrung“', 'review-captain' ) . '</label><br />';
-		echo '<label><input type="radio" name="scope" value="all" /> ' . esc_html__( 'Alle Einstellungen (Pro-Einstellungen bleiben unverändert)', 'review-captain' ) . '</label></fieldset>';
-		echo '<p><label><input type="checkbox" name="confirm" value="1" required /> ' . esc_html__( 'Ich möchte die Einstellungen zurücksetzen.', 'review-captain' ) . '</label></p>';
-		echo '<p><button type="submit" class="button">' . esc_html__( 'Einstellungen zurücksetzen', 'review-captain' ) . '</button></p></form>';
+		echo '<fieldset><legend class="screen-reader-text">' . esc_html__( 'Scope', 'review-captain' ) . '</legend>';
+		echo '<label><input type="radio" name="scope" value="tab" checked="checked" /> ' . esc_html__( 'Only “Privacy & retention”', 'review-captain' ) . '</label><br />';
+		echo '<label><input type="radio" name="scope" value="all" /> ' . esc_html__( 'All settings (Pro settings remain unchanged)', 'review-captain' ) . '</label></fieldset>';
+		echo '<p><label><input type="checkbox" name="confirm" value="1" required /> ' . esc_html__( 'I want to reset the settings.', 'review-captain' ) . '</label></p>';
+		echo '<p><button type="submit" class="button">' . esc_html__( 'Reset settings', 'review-captain' ) . '</button></p></form>';
 
-		echo '<div class="rc-admin-danger"><h2>' . esc_html__( 'Alle Plugin-Daten löschen', 'review-captain' ) . '</h2>';
-		echo '<p>' . esc_html__( 'Reviews, Profile, Verlauf und Einstellungen werden hier nicht gelöscht. Eine vollständige Löschung aller Review-Captain-Daten dieser Website erfolgt nur, wenn „Beim Löschen des Plugins alle Daten entfernen“ aktiviert ist und du das Plugin anschließend unter „Plugins“ deaktivierst und löschst. Exportiere vorher deine Reviews.', 'review-captain' ) . '</p>';
-		echo '<p>' . esc_html__( 'Einzelne Personen betreffende Löschanfragen bearbeitest du unter', 'review-captain' ) . ' <a href="' . esc_url( admin_url( 'erase-personal-data.php' ) ) . '">' . esc_html__( 'Werkzeuge › Personenbezogene Daten löschen', 'review-captain' ) . '</a>.</p></div>';
+		echo '<div class="rc-admin-danger"><h2>' . esc_html__( 'Delete all plugin data', 'review-captain' ) . '</h2>';
+		echo '<p>' . esc_html__( 'Reviews, profiles, history, and settings are not deleted here. All Review Captain data on this site is only fully deleted if “Remove all data when the plugin is deleted” is enabled and you then deactivate and delete the plugin under “Plugins”. Export your reviews first.', 'review-captain' ) . '</p>';
+		echo '<p>' . esc_html__( 'Handle erasure requests for individual people under', 'review-captain' ) . ' <a href="' . esc_url( admin_url( 'erase-personal-data.php' ) ) . '">' . esc_html__( 'Tools › Erase Personal Data', 'review-captain' ) . '</a>.</p></div>';
+	}
+
+	/**
+	 * General tab: choose a country profile, see "current / proposed / legal review" per value and
+	 * apply only the ticked rows (SET-RC-15). Choosing a profile (GET) never changes anything.
+	 */
+	private function render_country_profile(): void {
+		$applied = (string) $this->settings()->get( 'general', 'country_profile', '' );
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- display only.
+		$chosen = strtoupper( View::req( $_GET, 'country_profile' ) );
+		$data   = '' === $chosen ? null : CountryPresets::get( $chosen );
+
+		echo '<hr /><h2 id="rc-country-profile">' . esc_html__( 'Country profile', 'review-captain' ) . '</h2>';
+		echo '<p id="rc-country-profile-help">' . esc_html__( 'A country profile proposes values for the date format, retention periods, texts and display. It is only a proposal: nothing changes until you tick values and apply them. Values marked “not legally reviewed” have not been checked by a lawyer for that country yet.', 'review-captain' ) . '</p>';
+		if ( '' !== $applied ) {
+			$at = (string) $this->settings()->get( 'general', 'country_profile_applied_at', '' );
+			/* translators: 1: country profile, 2: key, 3: date and time */
+			echo '<p>' . esc_html( sprintf( __( 'Last applied: %1$s (%2$s) on %3$s. Values may have been changed since.', 'review-captain' ), CountryPresets::label( $applied ), $applied, '' !== $at ? View::date( $at, true ) : '–' ) ) . '</p>';
+		}
+		echo '<form method="get" action="' . esc_url( admin_url( 'admin.php' ) ) . '">';
+		echo '<input type="hidden" name="page" value="' . esc_attr( self::SLUG ) . '" /><input type="hidden" name="tab" value="general" />';
+		echo '<p><label for="rc-country-profile-select">' . esc_html__( 'Profile', 'review-captain' ) . '</label> <select id="rc-country-profile-select" name="country_profile" aria-describedby="rc-country-profile-help">';
+		foreach ( CountryPresets::KEYS as $key ) {
+			echo '<option value="' . esc_attr( $key ) . '"' . selected( $key, null !== $data ? $data['key'] : $applied, false ) . '>' . esc_html( CountryPresets::label( $key ) ) . '</option>';
+		}
+		echo '</select> <button type="submit" class="button">' . esc_html__( 'Show proposal', 'review-captain' ) . '</button></p></form>';
+		if ( null === $data ) {
+			return;
+		}
+
+		$rows    = (array) CountryPresets::preview( $data['key'], $this->settings()->all(), array( self::class, 'can_write_tab' ), self::pro_field_gate() );
+		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- display only.
+		$notice = View::req( $_GET, Notices::PARAM );
+		$kept   = isset( $_GET['rows'] ) ? array_filter( explode( ',', View::req( $_GET, 'rows' ) ) ) : null;
+		// phpcs:enable
+		if ( null !== $kept ) {
+			foreach ( $rows as $i => $row ) {
+				$rows[ $i ]['selected'] = $row['changes'] && $row['writable'] && in_array( $row['id'], $kept, true );
+			}
+		}
+		$ack_error  = 'country_profile_unconfirmed' === $notice;
+		$none_error = 'country_profile_none' === $notice;
+		$tabs    = SettingsSchema::tabs();
+		$pending = array_filter( $rows, static fn( array $row ): bool => $row['changes'] && $row['writable'] && CountryPresets::unreviewed( $row ) );
+		/* translators: %s: country profile */
+		echo '<h3>' . esc_html( sprintf( __( 'Proposal: %s', 'review-captain' ), $data['label'] ) ) . '</h3>';
+		echo '<form method="post" id="rc-country-profile-form" tabindex="-1" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
+		echo View::form_fields( 'country_profile' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		if ( $none_error ) {
+			echo '<p class="rc-admin-field-error" id="rc-country-profile-none" role="alert" tabindex="-1" autofocus>' . esc_html__( 'Please tick at least one value.', 'review-captain' ) . '</p>';
+		}
+		echo '<input type="hidden" name="profile" value="' . esc_attr( $data['key'] ) . '" />';
+		echo '<div class="rc-admin-matrix-wrap" role="region" tabindex="0" aria-label="' . esc_attr__( 'Proposed values of the country profile', 'review-captain' ) . '"><table class="widefat striped rc-admin-profile-table"><caption class="screen-reader-text">' . esc_html__( 'Proposed values of the country profile', 'review-captain' ) . '</caption><thead><tr>';
+		echo '<th scope="col">' . esc_html__( 'Apply', 'review-captain' ) . '</th><th scope="col">' . esc_html__( 'Setting', 'review-captain' ) . '</th><th scope="col">' . esc_html__( 'Current', 'review-captain' ) . '</th><th scope="col">' . esc_html__( 'Proposed', 'review-captain' ) . '</th><th scope="col">' . esc_html__( 'Legal review', 'review-captain' ) . '</th><th scope="col">' . esc_html__( 'Note', 'review-captain' ) . '</th></tr></thead><tbody>';
+		foreach ( $rows as $row ) {
+			$id    = 'rc-profile-' . sanitize_html_class( str_replace( '.', '-', $row['id'] ) );
+			$label = ( $tabs[ $row['tab'] ] ?? $row['tab'] ) . ' › ' . SettingsFields::label( $row['tab'], $row['key'] );
+			$can   = $row['changes'] && $row['writable'];
+			echo '<tr><td><input type="checkbox" id="' . esc_attr( $id ) . '" name="rows[]" value="' . esc_attr( $row['id'] ) . '"' . checked( $row['selected'], true, false ) . ( $can ? '' : ' disabled="disabled"' ) . ' /></td>';
+			echo '<th scope="row"><label for="' . esc_attr( $id ) . '">' . esc_html( $label ) . '</label></th>';
+			echo '<td data-label="' . esc_attr__( 'Current', 'review-captain' ) . '">' . esc_html( self::profile_value( $row['tab'], $row['key'], $row['current'] ) ) . '</td>';
+			echo '<td data-label="' . esc_attr__( 'Proposed', 'review-captain' ) . '">' . ( $row['changes'] ? '<strong>' . esc_html( self::profile_value( $row['tab'], $row['key'], $row['proposed'] ) ) . '</strong>' : esc_html__( 'unchanged', 'review-captain' ) ) . '</td><td data-label="' . esc_attr__( 'Legal review', 'review-captain' ) . '">';
+			if ( CountryPresets::unreviewed( $row ) ) {
+				echo '<span class="rc-admin-badge-unreviewed">' . esc_html__( 'not legally reviewed', 'review-captain' ) . '</span>';
+			} elseif ( $row['legal'] ) {
+				/* translators: %s: date */
+				echo esc_html( sprintf( __( 'released on %s', 'review-captain' ), $row['reviewed'] ) );
+			} else {
+				echo esc_html__( 'not needed', 'review-captain' );
+			}
+			echo '</td><td data-label="' . esc_attr__( 'Note', 'review-captain' ) . '">' . esc_html( $row['hint'] );
+			$note = self::profile_note( $row );
+			if ( '' !== $note ) {
+				echo ( '' !== $row['hint'] ? '<br />' : '' ) . '<em>' . esc_html( $note ) . '</em>';
+			}
+			echo '</td></tr>';
+		}
+		echo '</tbody></table></div>';
+		if ( $pending ) {
+			$ack_attrs = $ack_error ? ' aria-invalid="true" aria-describedby="rc-country-profile-ack-error"' : '';
+			echo '<p><label><input type="checkbox" id="rc-country-profile-ack" name="acknowledge_unreviewed" value="1"' . $ack_attrs . ' /> ' . esc_html__( 'I have noted that values marked “not legally reviewed” are proposals without a legal review for this country and that I am responsible for them.', 'review-captain' ) . '</label></p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed attributes.
+			if ( $ack_error ) {
+				echo '<p class="rc-admin-field-error" id="rc-country-profile-ack-error" role="alert" tabindex="-1" autofocus>' . esc_html__( 'Please confirm this, or untick the values that are not legally reviewed.', 'review-captain' ) . '</p>';
+			}
+		}
+		echo '<p>' . esc_html__( 'Only ticked values are applied. A backup is made first, and the change log records old and new values.', 'review-captain' ) . '</p>';
+		echo '<p><button type="submit" class="button button-primary">' . esc_html__( 'Apply selected values', 'review-captain' ) . '</button></p></form>';
+	}
+
+	/**
+	 * Printable value of a profile row (enum choices with their labels).
+	 *
+	 * @param string $tab   Tab.
+	 * @param string $key   Key.
+	 * @param mixed  $value Value.
+	 */
+	private static function profile_value( string $tab, string $key, mixed $value ): string {
+		$field = SettingsSchema::fields()[ $tab ][ $key ] ?? array();
+		if ( 'enum' === ( $field['type'] ?? '' ) && is_string( $value ) && '' !== $value ) {
+			return SettingsFields::choice_label( $tab, $key, $value );
+		}
+		if ( in_array( $field['type'] ?? '', array( 'string', 'textarea' ), true ) && '' === $value ) {
+			$defaults = \ReviewCaptain\Frontend\PublicTexts::defaults();
+			if ( isset( $defaults[ $tab . '.' . $key ] ) ) {
+				/* translators: %s: default wording of the language file */
+				return sprintf( __( '(default: %s)', 'review-captain' ), $defaults[ $tab . '.' . $key ] );
+			}
+			return __( '(default)', 'review-captain' );
+		}
+		return ConfigTransfer::display_value( $value );
+	}
+
+	/**
+	 * What a shorter retention period deletes at the next clean-up (P3-14): counts where available.
+	 *
+	 * @param string $key  privacy.* key.
+	 * @param int    $days Proposed period.
+	 */
+	private static function retention_note( string $key, int $days ): string {
+		$note = __( 'Data older than the new period is deleted at the next daily clean-up and cannot be restored.', 'review-captain' );
+		if ( 'retention_contact_days' === $key ) {
+			$count = \ReviewCaptain\Maintenance\Retention::preview( $days, 0 );
+			/* translators: 1: number of reviews, 2: number of product questions */
+			$note .= ' ' . sprintf( __( 'Affected now: email addresses of %1$s reviews and %2$s product questions.', 'review-captain' ), number_format_i18n( $count['contacts'] ), number_format_i18n( $count['questions'] ) );
+		} elseif ( 'retention_approved_days' === $key ) {
+			$count = \ReviewCaptain\Maintenance\Retention::preview( 0, $days );
+			/* translators: %s: number of reviews */
+			$note .= ' ' . sprintf( __( 'Affected now: %s approved reviews.', 'review-captain' ), number_format_i18n( $count['approved'] ) );
+		}
+		return $note;
+	}
+
+	/**
+	 * Why a row is not ticked or cannot be ticked.
+	 *
+	 * @param array<string, mixed> $row Preview row.
+	 */
+	private static function profile_note( array $row ): string {
+		if ( ! $row['changes'] ) {
+			return '';
+		}
+		if ( 'permission' === $row['locked'] ) {
+			return __( 'Needs the “Manage privacy” permission.', 'review-captain' );
+		}
+		if ( 'extension' === $row['locked'] ) {
+			return __( 'Managed by an extension; cannot be changed right now.', 'review-captain' );
+		}
+		if ( 'custom_text' === $row['held'] ) {
+			return __( 'Your own text is kept unless you tick this row.', 'review-captain' );
+		}
+		if ( 'weakens_privacy' === $row['held'] ) {
+			return __( 'Would keep data longer or protect it less than now, so it is not ticked by default.', 'review-captain' );
+		}
+		if ( 'weakens_transparency' === $row['held'] ) {
+			return __( 'Would tell visitors less about how reviews are checked than now, so it is not ticked by default.', 'review-captain' );
+		}
+		if ( CountryPresets::shortens_retention( $row['tab'], $row['key'], $row['current'], $row['proposed'] ) ) {
+			return self::retention_note( $row['key'], (int) $row['proposed'] );
+		}
+		return '';
 	}
 
 	/**
 	 * Advanced tab: config export/import with preview and rollback.
 	 */
 	private function render_maintenance(): void {
-		echo '<hr /><h2>' . esc_html__( 'Konfiguration exportieren', 'review-captain' ) . '</h2>';
-		echo '<p>' . esc_html__( 'Lädt die Einstellungen als JSON-Datei herunter – ohne Zugangsdaten und ohne personenbezogene Angaben. Reviews sind nicht enthalten.', 'review-captain' ) . '</p>';
+		echo '<hr /><h2>' . esc_html__( 'Export configuration', 'review-captain' ) . '</h2>';
+		echo '<p>' . esc_html__( 'Downloads the settings as a JSON file – without credentials or personal data. Reviews are not included.', 'review-captain' ) . '</p>';
 		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
 		echo View::form_fields( 'export_settings' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-		echo '<p><label><input type="checkbox" name="with_contacts" value="1" aria-describedby="rc-export-contacts-help" /> ' . esc_html__( 'Mit Kontaktangaben exportieren', 'review-captain' ) . '</label></p>';
-		echo '<p class="description" id="rc-export-contacts-help">' . esc_html__( 'Nimmt Empfängeradressen der Benachrichtigungen, den Markennamen und die Absenderangaben mit in die Datei. Ohne Häkchen fehlen diese Felder; ein Import lässt sie dann unverändert. Zugangsdaten werden nie exportiert.', 'review-captain' ) . '</p>';
-		echo '<p><button type="submit" class="button">' . esc_html__( 'Konfiguration herunterladen', 'review-captain' ) . '</button></p></form>';
+		echo '<p><label><input type="checkbox" name="with_contacts" value="1" aria-describedby="rc-export-contacts-help" /> ' . esc_html__( 'Export with contact details', 'review-captain' ) . '</label></p>';
+		echo '<p class="description" id="rc-export-contacts-help">' . esc_html__( 'Includes the notification recipients, the brand name and the sender details in the file. Without the tick these fields are left out; an import then leaves them unchanged. Credentials are never exported.', 'review-captain' ) . '</p>';
+		echo '<p><button type="submit" class="button">' . esc_html__( 'Download configuration', 'review-captain' ) . '</button></p></form>';
 
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- display only.
 		$preview = 'preview' === View::req( $_GET, 'import' ) ? get_transient( self::IMPORT_TRANSIENT . get_current_user_id() ) : false;
-		echo '<h2>' . esc_html__( 'Konfiguration importieren', 'review-captain' ) . '</h2>';
+		echo '<h2>' . esc_html__( 'Import configuration', 'review-captain' ) . '</h2>';
 		if ( is_array( $preview ) && ! empty( $preview['diff'] ) ) {
-			echo '<p>' . esc_html__( 'Folgende Werte werden geändert. Alle anderen Einstellungen bleiben unverändert.', 'review-captain' ) . '</p>';
+			echo '<p>' . esc_html__( 'The following values will be changed. All other settings remain unchanged.', 'review-captain' ) . '</p>';
 			foreach ( (array) ( $preview['kept'] ?? array() ) as $kept ) {
 				/* translators: 1: fields, 2: reason */
-				echo View::notice( 'warning', sprintf( __( 'Nicht übernommen, bisherige Werte bleiben: %1$s. %2$s', 'review-captain' ), implode( ', ', array_map( static fn( $key ): string => SettingsFields::label( (string) $kept['tab'], (string) $key ), (array) $kept['fields'] ) ), (string) $kept['message'] ), true ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+				echo View::notice( 'warning', sprintf( __( 'Not applied, previous values are kept: %1$s. %2$s', 'review-captain' ), implode( ', ', array_map( static fn( $key ): string => SettingsFields::label( (string) $kept['tab'], (string) $key ), (array) $kept['fields'] ) ), (string) $kept['message'] ), true ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 			}
-			echo '<table class="widefat striped rc-admin-diff"><thead><tr><th scope="col">' . esc_html__( 'Bereich', 'review-captain' ) . '</th><th scope="col">' . esc_html__( 'Einstellung', 'review-captain' ) . '</th><th scope="col">' . esc_html__( 'Bisher', 'review-captain' ) . '</th><th scope="col">' . esc_html__( 'Neu', 'review-captain' ) . '</th></tr></thead><tbody>';
+			echo '<table class="widefat striped rc-admin-diff"><thead><tr><th scope="col">' . esc_html__( 'Section', 'review-captain' ) . '</th><th scope="col">' . esc_html__( 'Setting', 'review-captain' ) . '</th><th scope="col">' . esc_html__( 'Current', 'review-captain' ) . '</th><th scope="col">' . esc_html__( 'New', 'review-captain' ) . '</th></tr></thead><tbody>';
 			$tabs = SettingsSchema::tabs();
 			foreach ( (array) $preview['diff'] as $row ) {
 				echo '<tr><td>' . esc_html( $tabs[ $row['tab'] ] ?? (string) $row['tab'] ) . '</td><td>' . esc_html( SettingsFields::label( (string) $row['tab'], (string) $row['key'] ) ) . '</td><td>' . esc_html( ConfigTransfer::display_value( $row['old'] ) ) . '</td><td><strong>' . esc_html( ConfigTransfer::display_value( $row['new'] ) ) . '</strong></td></tr>';
@@ -1184,27 +1466,27 @@ final class SettingsPage {
 			echo '</tbody></table>';
 			echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
 			echo View::form_fields( 'import_apply' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-			echo '<p><button type="submit" name="decision" value="apply" class="button button-primary">' . esc_html__( 'Import übernehmen', 'review-captain' ) . '</button> ';
-			echo '<button type="submit" name="decision" value="discard" class="button">' . esc_html__( 'Verwerfen', 'review-captain' ) . '</button></p></form>';
+			echo '<p><button type="submit" name="decision" value="apply" class="button button-primary">' . esc_html__( 'Apply import', 'review-captain' ) . '</button> ';
+			echo '<button type="submit" name="decision" value="discard" class="button">' . esc_html__( 'Discard', 'review-captain' ) . '</button></p></form>';
 		} else {
-			echo '<p>' . esc_html__( 'Lade einen Export hoch oder füge den Inhalt ein. Vor dem Übernehmen siehst du eine Vorschau aller Änderungen; ungültige Werte werden wie beim Speichern korrigiert.', 'review-captain' ) . '</p>';
+			echo '<p>' . esc_html__( 'Upload an export or paste its contents. Before applying, you’ll see a preview of all changes; invalid values are corrected as when saving.', 'review-captain' ) . '</p>';
 			echo '<form method="post" enctype="multipart/form-data" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
 			echo View::form_fields( 'import_settings' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-			echo '<p><label for="rc-config-file">' . esc_html__( 'Datei (JSON)', 'review-captain' ) . '</label><br /><input type="file" id="rc-config-file" name="config_file" accept="application/json,.json" /></p>';
-			echo '<p><label for="rc-config-json">' . esc_html__( 'oder Inhalt einfügen', 'review-captain' ) . '</label><br /><textarea id="rc-config-json" name="config_json" rows="6" class="large-text code"></textarea></p>';
-			echo '<p><button type="submit" class="button">' . esc_html__( 'Vorschau anzeigen', 'review-captain' ) . '</button></p></form>';
+			echo '<p><label for="rc-config-file">' . esc_html__( 'File (JSON)', 'review-captain' ) . '</label><br /><input type="file" id="rc-config-file" name="config_file" accept="application/json,.json" /></p>';
+			echo '<p><label for="rc-config-json">' . esc_html__( 'or paste contents', 'review-captain' ) . '</label><br /><textarea id="rc-config-json" name="config_json" rows="6" class="large-text code"></textarea></p>';
+			echo '<p><button type="submit" class="button">' . esc_html__( 'Show preview', 'review-captain' ) . '</button></p></form>';
 		}
 
 		$backup = $this->transfer()->get_backup();
-		echo '<h2>' . esc_html__( 'Sicherung wiederherstellen', 'review-captain' ) . '</h2>';
+		echo '<h2>' . esc_html__( 'Restore backup', 'review-captain' ) . '</h2>';
 		if ( null === $backup ) {
-			echo '<p>' . esc_html__( 'Es ist noch keine Sicherung vorhanden. Sie wird automatisch vor jedem Import und jedem Zurücksetzen angelegt.', 'review-captain' ) . '</p>';
+			echo '<p>' . esc_html__( 'No backup yet. One is created automatically before every import and reset.', 'review-captain' ) . '</p>';
 			return;
 		}
 		/* translators: %s: date */
-		echo '<p>' . esc_html( sprintf( __( 'Sicherung vom %s. Beim Wiederherstellen wird der aktuelle Stand seinerseits gesichert.', 'review-captain' ), View::date( (string) $backup['created_at'], true ) ) ) . '</p>';
+		echo '<p>' . esc_html( sprintf( __( 'Backup from %s. Restoring backs up the current state first.', 'review-captain' ), View::date( (string) $backup['created_at'], true ) ) ) . '</p>';
 		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
 		echo View::form_fields( 'rollback_settings' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-		echo '<p><button type="submit" class="button">' . esc_html__( 'Sicherung wiederherstellen', 'review-captain' ) . '</button></p></form>';
+		echo '<p><button type="submit" class="button">' . esc_html__( 'Restore backup', 'review-captain' ) . '</button></p></form>';
 	}
 }

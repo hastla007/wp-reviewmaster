@@ -31,13 +31,14 @@ Stand: 2026-11-23. Alle Dokumente sind **Spezifikationen im Entwurf zur Abnahme*
 - MINOR steigt, wenn Hooks, Felder, Methoden oder optionale Argumente dazukommen.
 - PATCH steigt bei Klarstellungen ohne Änderung des Verhaltens.
 
-Stand: `1.2.0`.
+Stand: `1.3.0`.
 
 | Version | Änderung |
 |---|---|
 | 1.0.0 | erster öffentlicher Vertrag (RC-2) |
 | 1.1.0 | Payload `review_captain.review.v1` additiv um `rating_value`, `rating_scale_min`, `rating_scale_max` ergänzt (RC-4); `rating_value` ist `null`, wenn die Bewertung keine Sterne hat; außerdem `removal` (`tombstoned` = Status „entfernt“, Zeile bleibt; `deleted` = Zeile gelöscht) bei `review_captain_review_removed_v1`, sonst `null` |
 | 1.2.0 | Antwort über den Einladungslink (P2-10, Entscheidung der Inhaberin 24.11.2026): Filter `review_captain_request_token_v1` (Pro löst ein signiertes Einladungs-Token in die Anfrage-Referenz auf), Aktion `review_captain_request_responded_v1` mit Payload `review_captain.request_response.v1`, Feld `rc_request` des Bewertungsformulars, `meta.request_uuid` an der Bewertung ([request-lifecycle.md](request-lifecycle.md), „Antwort über den Einladungslink“) |
+| 1.3.0 | Filter `review_captain_country_presets_v1` (SET-RC-15, P6-9): Add-ons ergänzen die Länderprofile DE, AT, CH, EU, OTHER um Zeilen für eigene Einstellungen und geben geprüfte Werte über `reviewed` frei; Kernzeilen behalten ihr Rechtsgewicht ([country-profiles-draft.md](../settings/country-profiles-draft.md)) |
 
 Neue Felder in einem Payload sind additiv und optional: Empfänger müssen unbekannte Schlüssel ignorieren (siehe [ADR-0007](../adr/0007-oeffentliche-hooks-v1.md), Ergänzung vom 23.11.2026).
 
