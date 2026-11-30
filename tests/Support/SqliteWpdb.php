@@ -36,10 +36,17 @@ class SqliteWpdb {
 	private \PDO $pdo;
 
 	public function __construct() {
-		$this->pdo = new \PDO( 'sqlite::memory:' );
+		// PHP 8.4+: driver subclass Pdo\Sqlite; PDO::sqliteCreateFunction() is deprecated since PHP 8.5.
+		$this->pdo = class_exists( '\\Pdo\\Sqlite' ) ? \Pdo\Sqlite::connect( 'sqlite::memory:' ) : new \PDO( 'sqlite::memory:' );
 		$this->pdo->setAttribute( \PDO::ATTR_ERRMODE, \PDO::ERRMODE_SILENT );
-		$this->pdo->sqliteCreateFunction( 'NOW', static fn() => gmdate( 'Y-m-d H:i:s' ), 0 );
-		$this->pdo->sqliteCreateFunction( 'UTC_TIMESTAMP', static fn() => gmdate( 'Y-m-d H:i:s' ), 0 );
+		$now = static fn() => gmdate( 'Y-m-d H:i:s' );
+		foreach ( array( 'NOW', 'UTC_TIMESTAMP' ) as $name ) {
+			if ( $this->pdo instanceof \Pdo\Sqlite ) {
+				$this->pdo->createFunction( $name, $now, 0 );
+			} else {
+				$this->pdo->sqliteCreateFunction( $name, $now, 0 );
+			}
+		}
 	}
 
 	public function get_charset_collate(): string {
