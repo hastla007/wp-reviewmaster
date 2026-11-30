@@ -180,3 +180,112 @@ jobs:
             ${{ runner.temp }}/wp-e2e/wp/wp-content/debug.log
           if-no-files-found: ignore
           retention-days: 7
+
+  suite-e2e:
+    # RC-106: suite E2E scenarios S1–S8 (tests/e2e/suite-e2e.sh) on PHP 8.5 + MariaDB 12.3 (E2E_DB=mysql:
+    # no PHP-minimum lowering, real GET_LOCK, snapshot/restore via tests/e2e/php/db-tool.php) with
+    # WooCommerce 11.3.0, Voucher/Pass/Form/Affiliate Captain and Review Captain Pro, all from main.
+    # Needs the repository secret E2E_REPO_TOKEN (fine-grained token, "Contents: Read-only" on
+    # hastla007/captain-pro, wp-couponmaster, wp-passmaster, wp-formmaster, wpaffiliatemaster). Without it
+    # (forks, Dependabot, secret not created in this repository) the job is skipped with a notice, not failed.
+    name: Suite E2E (MariaDB 12.3)
+    runs-on: ubuntu-latest
+    needs: test
+    timeout-minutes: 30
+    services:
+      db:
+        image: mariadb:12.3
+        env:
+          # Throwaway database of the job; not a secret.
+          MARIADB_ROOT_PASSWORD: root
+        ports: ['3306:3306']
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized" --health-interval=5s --health-timeout=5s --health-retries=30
+    env:
+      E2E_DIR: ${{ github.workspace }}/.e2e/work
+      E2E_PRO_SRC: ${{ github.workspace }}/.e2e/captain-pro
+      E2E_SUITE_SRC: ${{ github.workspace }}/.e2e/suite
+      E2E_SUITE_REF: HEAD
+      E2E_DB: mysql
+      E2E_DB_HOST: 127.0.0.1:3306
+      E2E_DB_NAME: wp_suite
+      E2E_DB_USER: root
+      E2E_DB_PASS: root
+      WP_CONSTRAINT: '^7.0'
+    steps:
+      - id: gate
+        env:
+          HAS_TOKEN: ${{ secrets.E2E_REPO_TOKEN != '' }}
+        run: |
+          if [ "$HAS_TOKEN" = "true" ]; then
+            echo "ready=true" >>"$GITHUB_OUTPUT"
+          else
+            echo "::notice::Suite E2E skipped: no secret E2E_REPO_TOKEN (read access to captain-pro and the four suite repositories)."
+            echo "ready=false" >>"$GITHUB_OUTPUT"
+          fi
+      - if: steps.gate.outputs.ready == 'true'
+        uses: actions/checkout@v7
+      - name: Checkout Review Captain Pro (captain-pro, main)
+        if: steps.gate.outputs.ready == 'true'
+        uses: actions/checkout@v7
+        with:
+          repository: hastla007/captain-pro
+          token: ${{ secrets.E2E_REPO_TOKEN }}
+          path: .e2e/captain-pro
+          persist-credentials: false
+      - name: Checkout Voucher Captain (wp-couponmaster, main)
+        if: steps.gate.outputs.ready == 'true'
+        uses: actions/checkout@v7
+        with:
+          repository: hastla007/wp-couponmaster
+          token: ${{ secrets.E2E_REPO_TOKEN }}
+          path: .e2e/suite/wp-couponmaster
+          persist-credentials: false
+      - name: Checkout Pass Captain (wp-passmaster, main)
+        if: steps.gate.outputs.ready == 'true'
+        uses: actions/checkout@v7
+        with:
+          repository: hastla007/wp-passmaster
+          token: ${{ secrets.E2E_REPO_TOKEN }}
+          path: .e2e/suite/wp-passmaster
+          persist-credentials: false
+      - name: Checkout Form Captain (wp-formmaster, main)
+        if: steps.gate.outputs.ready == 'true'
+        uses: actions/checkout@v7
+        with:
+          repository: hastla007/wp-formmaster
+          token: ${{ secrets.E2E_REPO_TOKEN }}
+          path: .e2e/suite/wp-formmaster
+          persist-credentials: false
+      - name: Checkout Affiliate Captain (wpaffiliatemaster, main)
+        if: steps.gate.outputs.ready == 'true'
+        uses: actions/checkout@v7
+        with:
+          repository: hastla007/wpaffiliatemaster
+          token: ${{ secrets.E2E_REPO_TOKEN }}
+          path: .e2e/suite/wpaffiliatemaster
+          persist-credentials: false
+      - if: steps.gate.outputs.ready == 'true'
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          extensions: sodium, mysqli, mbstring, zip, intl, gd
+          coverage: none
+          tools: composer:v2
+      - name: tests/e2e/suite-e2e.sh setup
+        if: steps.gate.outputs.ready == 'true'
+        run: tests/e2e/suite-e2e.sh setup
+      - name: tests/e2e/suite-e2e.sh run (S1–S8)
+        if: steps.gate.outputs.ready == 'true'
+        run: tests/e2e/suite-e2e.sh run
+      - if: always() && steps.gate.outputs.ready == 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: suite-e2e-mariadb
+          path: |
+            ${{ github.workspace }}/.e2e/work/results-suite.txt
+            ${{ github.workspace }}/.e2e/work/php-server.log
+            ${{ github.workspace }}/.e2e/work/pro-build.log
+            ${{ github.workspace }}/.e2e/work/wp/wp-content/debug.log
+          if-no-files-found: ignore
+          retention-days: 7

@@ -8,6 +8,12 @@ use ReviewCaptainPro\Requests\Schema as ProSchema;
 
 defined( 'ABSPATH' ) || exit;
 
+// Pass Captain hat die Outbox von PassCaptain\Workflow nach PassCaptain\Suite verschoben (gleiche API:
+// deliver(), replay(), table()); die Szenarien nutzen den alten Namen und laufen so mit beiden Ständen.
+if ( ! class_exists( 'PassCaptain\Workflow\Outbox' ) && class_exists( 'PassCaptain\Suite\Outbox' ) ) {
+	class_alias( 'PassCaptain\Suite\Outbox', 'PassCaptain\Workflow\Outbox' );
+}
+
 if ( ! function_exists( 'e2e_check' ) ) {
 	/** Prüfung ausgeben. */
 	function e2e_check( string $scenario, bool $ok, string $label ): bool {
