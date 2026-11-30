@@ -140,8 +140,7 @@ final class PhotoStore {
 			$scale  = $edge / max( $w, $h );
 			$scaled = imagescale( $image, max( 1, (int) round( $w * $scale ) ), max( 1, (int) round( $h * $scale ) ) );
 			if ( false !== $scaled ) {
-				imagedestroy( $image );
-				$image = $scaled;
+				$image = $scaled; // GdImage is freed with its last reference (imagedestroy() is deprecated since PHP 8.5).
 				$w     = imagesx( $image );
 				$h     = imagesy( $image );
 			}
@@ -159,7 +158,7 @@ final class PhotoStore {
 			$ok = imagejpeg( $image, null, 85 );
 		}
 		$bytes = (string) ob_get_clean();
-		imagedestroy( $image );
+		unset( $image );
 		if ( ! $ok || '' === $bytes ) {
 			return null;
 		}

@@ -43,7 +43,7 @@ final class PhotoReviewTest extends M7TestCase {
 			ob_start();
 			'png' === $kind ? imagepng( $img ) : ( 'webp' === $kind ? imagewebp( $img ) : imagejpeg( $img ) );
 			$bytes = (string) ob_get_clean();
-			imagedestroy( $img );
+			unset( $img );
 			if ( 'jpeg' === $kind ) {
 				$payload = "Exif\0\0GPS-SECRET-48.2082N-16.3738E";
 				$bytes   = substr( $bytes, 0, 2 ) . "\xFF\xE1" . pack( 'n', strlen( $payload ) + 2 ) . $payload . substr( $bytes, 2 );
