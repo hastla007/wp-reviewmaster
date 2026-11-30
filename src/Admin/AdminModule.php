@@ -62,6 +62,7 @@ final class AdminModule implements Module {
 			'import_settings'    => array( $settings, 'handle_import_preview' ),
 			'import_apply'       => array( $settings, 'handle_import_apply' ),
 			'rollback_settings'  => array( $settings, 'handle_rollback' ),
+			'country_profile'    => array( $settings, 'handle_country_profile' ),
 			'diagnostics_export' => array( $diag, 'handle_export' ),
 			'checklist'          => array( $checklist, 'handle' ),
 			// M7 (each handler re-checks capability + nonce; pages are only shown when enabled).

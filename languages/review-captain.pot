@@ -153,7 +153,7 @@ msgstr ""
 msgid "Layout"
 msgstr ""
 
-#: blocks/reviews/editor.js:145 src/Admin/SettingsFields.php:113 src/Settings/SettingsSchema.php:53
+#: blocks/reviews/editor.js:145 src/Admin/SettingsFields.php:115 src/Settings/SettingsSchema.php:53
 msgid "Appearance"
 msgstr ""
 
@@ -161,11 +161,11 @@ msgstr ""
 msgid "Default from the settings"
 msgstr ""
 
-#: blocks/reviews/editor.js:149 src/Admin/SettingsFields.php:241 src/Admin/WidgetsPage.php:163 src/Integrations/Elementor/ReviewsWidget.php:62
+#: blocks/reviews/editor.js:149 src/Admin/SettingsFields.php:243 src/Admin/WidgetsPage.php:163 src/Integrations/Elementor/ReviewsWidget.php:62
 msgid "Grid"
 msgstr ""
 
-#: blocks/reviews/editor.js:150 src/Admin/SettingsFields.php:242 src/Admin/WidgetsPage.php:163 src/Integrations/Elementor/ReviewsWidget.php:62
+#: blocks/reviews/editor.js:150 src/Admin/SettingsFields.php:244 src/Admin/WidgetsPage.php:163 src/Integrations/Elementor/ReviewsWidget.php:62
 msgid "List"
 msgstr ""
 
@@ -189,7 +189,7 @@ msgstr ""
 msgid "External reviews always show the source and a link to the original."
 msgstr ""
 
-#: blocks/reviews/editor.js:174 src/Admin/ReviewsListTable.php:115 src/Admin/ReviewsPage.php:269 src/Admin/ReviewsPage.php:365 src/Admin/SettingsFields.php:161
+#: blocks/reviews/editor.js:174 src/Admin/ReviewsListTable.php:115 src/Admin/ReviewsPage.php:269 src/Admin/ReviewsPage.php:365 src/Admin/SettingsFields.php:163
 msgid "Date"
 msgstr ""
 
@@ -214,43 +214,43 @@ msgstr ""
 msgid "Review Captain requires at least PHP %1$s and WordPress %2$s. The plugin is therefore inactive."
 msgstr ""
 
-#: src/Admin/AdminModule.php:94 src/Admin/AdminModule.php:95 src/Admin/DiagnosticsPage.php:347 src/Integrations/Elementor/ElementorModule.php:58 src/Integrations/Elementor/ReviewsWidget.php:26 src/Privacy/PersonalData.php:65 src/Privacy/PrivacyModule.php:102 src/Privacy/PrivacyModule.php:117 src/Privacy/PrivacyModule.php:128
+#: src/Admin/AdminModule.php:95 src/Admin/AdminModule.php:96 src/Admin/DiagnosticsPage.php:347 src/Integrations/Elementor/ElementorModule.php:58 src/Integrations/Elementor/ReviewsWidget.php:26 src/Privacy/PersonalData.php:65 src/Privacy/PrivacyModule.php:102 src/Privacy/PrivacyModule.php:117 src/Privacy/PrivacyModule.php:128
 msgid "Review Captain"
 msgstr ""
 
-#: src/Admin/AdminModule.php:103
+#: src/Admin/AdminModule.php:104
 msgid "Dashboard"
 msgstr ""
 
-#: src/Admin/AdminModule.php:104 src/Admin/ReviewsPage.php:73 src/Admin/SourcesPage.php:67
+#: src/Admin/AdminModule.php:105 src/Admin/ReviewsPage.php:73 src/Admin/SourcesPage.php:67
 msgid "Reviews"
 msgstr ""
 
-#: src/Admin/AdminModule.php:105 src/Admin/WidgetsPage.php:151
+#: src/Admin/AdminModule.php:106 src/Admin/WidgetsPage.php:151
 msgid "Widgets"
 msgstr ""
 
-#: src/Admin/AdminModule.php:106 src/Admin/SourcesPage.php:57
+#: src/Admin/AdminModule.php:107 src/Admin/SourcesPage.php:57
 msgid "Sources & profiles"
 msgstr ""
 
-#: src/Admin/AdminModule.php:107 src/Admin/DiagnosticsPage.php:461 src/Admin/SettingsPage.php:711
+#: src/Admin/AdminModule.php:108 src/Admin/DiagnosticsPage.php:461 src/Admin/SettingsPage.php:823
 msgid "Settings"
 msgstr ""
 
-#: src/Admin/AdminModule.php:108 src/Admin/DashboardPage.php:170 src/Admin/DiagnosticsPage.php:314
+#: src/Admin/AdminModule.php:109 src/Admin/DashboardPage.php:170 src/Admin/DiagnosticsPage.php:314
 msgid "Diagnostics"
 msgstr ""
 
-#: src/Admin/AdminModule.php:112 src/Admin/QuestionsPage.php:65
+#: src/Admin/AdminModule.php:113 src/Admin/QuestionsPage.php:65
 msgid "Questions & answers"
 msgstr ""
 
-#: src/Admin/AdminModule.php:115 src/Admin/CorrectionsPage.php:65 src/Admin/SettingsFields.php:177
+#: src/Admin/AdminModule.php:116 src/Admin/CorrectionsPage.php:65 src/Admin/SettingsFields.php:179
 msgid "Corrections"
 msgstr ""
 
-#: src/Admin/AdminModule.php:118
+#: src/Admin/AdminModule.php:119
 msgid "Feedback links"
 msgstr ""
 
@@ -274,7 +274,7 @@ msgstr ""
 msgid "The review has been changed in the meantime or the correction is no longer open. Please reload."
 msgstr ""
 
-#: src/Admin/CorrectionsPage.php:72 src/Admin/DashboardPage.php:66 src/Admin/DiagnosticsPage.php:311 src/Admin/FeedbackPage.php:36 src/Admin/QuestionsPage.php:59 src/Admin/ReviewsPage.php:42 src/Admin/SettingsPage.php:697 src/Admin/SourcesPage.php:36 src/Admin/WidgetsPage.php:139 src/ImportExport/ImportExportModule.php:144
+#: src/Admin/CorrectionsPage.php:72 src/Admin/DashboardPage.php:66 src/Admin/DiagnosticsPage.php:311 src/Admin/FeedbackPage.php:36 src/Admin/QuestionsPage.php:59 src/Admin/ReviewsPage.php:42 src/Admin/SettingsPage.php:809 src/Admin/SourcesPage.php:36 src/Admin/WidgetsPage.php:139 src/ImportExport/ImportExportModule.php:144
 msgid "You do not have permission to do this."
 msgstr ""
 
@@ -294,11 +294,11 @@ msgstr ""
 msgid "No open corrections."
 msgstr ""
 
-#: src/Admin/CorrectionsPage.php:81 src/Admin/SettingsPage.php:1179
+#: src/Admin/CorrectionsPage.php:81 src/Admin/SettingsPage.php:1310 src/Admin/SettingsPage.php:1405
 msgid "Current"
 msgstr ""
 
-#: src/Admin/CorrectionsPage.php:81 src/Admin/SettingsPage.php:1179
+#: src/Admin/CorrectionsPage.php:81 src/Admin/SettingsPage.php:1405
 msgid "New"
 msgstr ""
 
@@ -532,7 +532,7 @@ msgstr ""
 msgid "Environment"
 msgstr ""
 
-#: src/Admin/DiagnosticsPage.php:381 src/Admin/SettingsFields.php:202
+#: src/Admin/DiagnosticsPage.php:381 src/Admin/SettingsFields.php:204
 msgid "Background tasks"
 msgstr ""
 
@@ -556,7 +556,7 @@ msgstr ""
 msgid "No changes to settings or roles logged yet."
 msgstr ""
 
-#: src/Admin/DiagnosticsPage.php:442 src/Admin/SettingsPage.php:1179
+#: src/Admin/DiagnosticsPage.php:442 src/Admin/SettingsPage.php:1405
 msgid "Section"
 msgstr ""
 
@@ -669,7 +669,7 @@ msgstr ""
 msgid "QR code not available."
 msgstr ""
 
-#: src/Admin/FeedbackPage.php:75 src/Admin/ReviewsPage.php:249 src/Admin/ReviewsPage.php:351 src/Admin/WidgetsPage.php:189
+#: src/Admin/FeedbackPage.php:75 src/Admin/ReviewsPage.php:249 src/Admin/ReviewsPage.php:351 src/Admin/SettingsPage.php:1292 src/Admin/WidgetsPage.php:189
 msgid "Profile"
 msgstr ""
 
@@ -677,7 +677,7 @@ msgstr ""
 msgid "Settings saved."
 msgstr ""
 
-#: src/Admin/Notices.php:49 src/Admin/SettingsPage.php:848
+#: src/Admin/Notices.php:49 src/Admin/SettingsPage.php:963
 msgid "Some values were not saved because they are invalid. All other changes are saved. Please check:"
 msgstr ""
 
@@ -705,7 +705,7 @@ msgstr ""
 msgid "The file could not be imported: not a valid Review Captain configuration export or unsupported version."
 msgstr ""
 
-#: src/Admin/Notices.php:56 src/Cli/Commands.php:673
+#: src/Admin/Notices.php:56 src/Cli/Commands.php:674
 msgid "The import contains no changes compared to the current settings."
 msgstr ""
 
@@ -729,207 +729,227 @@ msgstr ""
 msgid "No backup is available."
 msgstr ""
 
-#: src/Admin/Notices.php:62
-msgid "Entry created."
-msgstr ""
-
 #: src/Admin/Notices.php:63
-msgid "Changes saved."
+msgid "Country profile applied. The previous state was backed up and can be restored under “Advanced”. Changed settings:"
 msgstr ""
 
 #: src/Admin/Notices.php:64
-msgid "No changes."
+msgid "Nothing was changed: the selected values already match or may not be changed by you."
 msgstr ""
 
 #: src/Admin/Notices.php:65
-msgid "The entry was not saved. Please check:"
+msgid "Nothing was applied: please tick at least one value."
 msgstr ""
 
-#: src/Admin/Notices.php:66 src/Admin/ReviewsPage.php:51
-msgid "The entry was not found."
+#: src/Admin/Notices.php:66
+msgid "Nothing was applied: please confirm that you have noted the values that are not legally reviewed, or untick them."
 msgstr ""
 
 #: src/Admin/Notices.php:67
-msgid "The entry has since been changed by someone else. Your changes were not saved – please check the current state and save again."
+msgid "Unknown country profile."
 msgstr ""
 
 #: src/Admin/Notices.php:68
-msgid "Tags saved."
+msgid "Entry created."
 msgstr ""
 
 #: src/Admin/Notices.php:69
-msgid "Photo deleted."
+msgid "Changes saved."
 msgstr ""
 
 #: src/Admin/Notices.php:70
-msgid "Question updated."
+msgid "No changes."
 msgstr ""
 
 #: src/Admin/Notices.php:71
-msgid "The question was not changed (not found or changed in the meantime)."
+msgid "The entry was not saved. Please check:"
 msgstr ""
 
-#: src/Admin/Notices.php:72
-msgid "Feedback link created."
+#: src/Admin/Notices.php:72 src/Admin/ReviewsPage.php:51
+msgid "The entry was not found."
 msgstr ""
 
 #: src/Admin/Notices.php:73
-msgid "The feedback link was not created. Please check:"
+msgid "The entry has since been changed by someone else. Your changes were not saved – please check the current state and save again."
 msgstr ""
 
 #: src/Admin/Notices.php:74
-msgid "Feedback link deleted."
+msgid "Tags saved."
 msgstr ""
 
 #: src/Admin/Notices.php:75
-msgid "Status changed."
+msgid "Photo deleted."
 msgstr ""
 
 #: src/Admin/Notices.php:76
-msgid "This status change is not allowed or the entry has been changed in the meantime."
+msgid "Question updated."
 msgstr ""
 
 #: src/Admin/Notices.php:77
-msgid "Please provide a reason for rejecting or archiving."
+msgid "The question was not changed (not found or changed in the meantime)."
 msgstr ""
 
 #: src/Admin/Notices.php:78
-msgid "Bulk action completed. Changed entries:"
+msgid "Feedback link created."
 msgstr ""
 
 #: src/Admin/Notices.php:79
-msgid "No entries changed (nothing selected or status change not allowed)."
+msgid "The feedback link was not created. Please check:"
 msgstr ""
 
 #: src/Admin/Notices.php:80
-msgid "Profile saved."
+msgid "Feedback link deleted."
 msgstr ""
 
 #: src/Admin/Notices.php:81
-msgid "The profile was not saved. Please check:"
+msgid "Status changed."
 msgstr ""
 
 #: src/Admin/Notices.php:82
-msgid "Profile deleted. Assigned reviews are kept."
+msgid "This status change is not allowed or the entry has been changed in the meantime."
 msgstr ""
 
 #: src/Admin/Notices.php:83
+msgid "Please provide a reason for rejecting or archiving."
+msgstr ""
+
+#: src/Admin/Notices.php:84
+msgid "Bulk action completed. Changed entries:"
+msgstr ""
+
+#: src/Admin/Notices.php:85
+msgid "No entries changed (nothing selected or status change not allowed)."
+msgstr ""
+
+#: src/Admin/Notices.php:86
+msgid "Profile saved."
+msgstr ""
+
+#: src/Admin/Notices.php:87
+msgid "The profile was not saved. Please check:"
+msgstr ""
+
+#: src/Admin/Notices.php:88
+msgid "Profile deleted. Assigned reviews are kept."
+msgstr ""
+
+#: src/Admin/Notices.php:89
 msgid "Setup step updated."
 msgstr ""
 
-#: src/Admin/Notices.php:94
+#: src/Admin/Notices.php:100
 msgid "Platform missing"
 msgstr ""
 
-#: src/Admin/Notices.php:95
+#: src/Admin/Notices.php:101
 msgid "Original rating missing"
 msgstr ""
 
-#: src/Admin/Notices.php:96
+#: src/Admin/Notices.php:102
 msgid "Text missing"
 msgstr ""
 
-#: src/Admin/Notices.php:97
+#: src/Admin/Notices.php:103
 msgid "Date missing or invalid"
 msgstr ""
 
-#: src/Admin/Notices.php:98
+#: src/Admin/Notices.php:104
 msgid "Profile/original link missing"
 msgstr ""
 
-#: src/Admin/Notices.php:99
+#: src/Admin/Notices.php:105
 msgid "Link must start with https://"
 msgstr ""
 
-#: src/Admin/Notices.php:100
+#: src/Admin/Notices.php:106
 msgid "Source attribution missing"
 msgstr ""
 
-#: src/Admin/Notices.php:101
+#: src/Admin/Notices.php:107
 msgid "Name missing"
 msgstr ""
 
-#: src/Admin/Notices.php:102
+#: src/Admin/Notices.php:108
 msgid "Rating is outside the scale"
 msgstr ""
 
-#: src/Admin/Notices.php:103
+#: src/Admin/Notices.php:109
 msgid "Invalid scale"
 msgstr ""
 
-#: src/Admin/Notices.php:104
+#: src/Admin/Notices.php:110
 msgid "Text or rating missing"
 msgstr ""
 
-#: src/Admin/Notices.php:105
+#: src/Admin/Notices.php:111
 msgid "Invalid context"
 msgstr ""
 
-#: src/Admin/Notices.php:106
+#: src/Admin/Notices.php:112
 msgid "Testimonials are always site-owned"
 msgstr ""
 
-#: src/Admin/Notices.php:107
+#: src/Admin/Notices.php:113
 msgid "Verification does not match the source"
 msgstr ""
 
-#: src/Admin/Notices.php:108
+#: src/Admin/Notices.php:114
 msgid "Replies to platform reviews are not possible here"
 msgstr ""
 
-#: src/Admin/Notices.php:109
+#: src/Admin/Notices.php:115
 msgid "Reply is too long (at most 5000 characters)"
 msgstr ""
 
-#: src/Admin/Notices.php:110
+#: src/Admin/Notices.php:116
 msgid "Label missing"
 msgstr ""
 
-#: src/Admin/Notices.php:111
+#: src/Admin/Notices.php:117
 msgid "Invalid platform"
 msgstr ""
 
-#: src/Admin/Notices.php:112
+#: src/Admin/Notices.php:118
 msgid "Profile URL must start with https://"
 msgstr ""
 
-#: src/Admin/Notices.php:113
+#: src/Admin/Notices.php:119
 msgid "“Leave a review” link must start with https://"
 msgstr ""
 
-#: src/Admin/Notices.php:114
+#: src/Admin/Notices.php:120
 msgid "Enter at least one URL"
 msgstr ""
 
-#: src/Admin/Notices.php:115
+#: src/Admin/Notices.php:121
 msgid "Saving failed"
 msgstr ""
 
-#: src/Admin/Notices.php:116
+#: src/Admin/Notices.php:122
 msgid "Reason missing"
 msgstr ""
 
-#: src/Admin/Notices.php:117
+#: src/Admin/Notices.php:123
 msgid "Label missing or too long (maximum 80 characters)"
 msgstr ""
 
-#: src/Admin/Notices.php:118
+#: src/Admin/Notices.php:124
 msgid "Profile not found or has no https review link"
 msgstr ""
 
-#: src/Admin/Notices.php:119
+#: src/Admin/Notices.php:125
 msgid "Target page must be an https address on this site"
 msgstr ""
 
-#: src/Admin/Notices.php:120
+#: src/Admin/Notices.php:126
 msgid "WhatsApp number: 8–15 digits in international format without a leading 0"
 msgstr ""
 
-#: src/Admin/Notices.php:121
+#: src/Admin/Notices.php:127
 msgid "WhatsApp text is too long (maximum 300 characters)"
 msgstr ""
 
-#: src/Admin/Notices.php:122
+#: src/Admin/Notices.php:128
 msgid "Maximum number of feedback links reached"
 msgstr ""
 
@@ -1117,7 +1137,7 @@ msgstr ""
 msgid "No reference"
 msgstr ""
 
-#: src/Admin/ReviewsPage.php:206 src/Admin/SettingsFields.php:170
+#: src/Admin/ReviewsPage.php:206 src/Admin/SettingsFields.php:172
 msgid "Form"
 msgstr ""
 
@@ -1249,7 +1269,7 @@ msgstr ""
 msgid "Created"
 msgstr ""
 
-#: src/Admin/ReviewsPage.php:495 src/Admin/SettingsFields.php:172
+#: src/Admin/ReviewsPage.php:495 src/Admin/SettingsFields.php:174
 msgid "Consent"
 msgstr ""
 
@@ -1313,7 +1333,7 @@ msgstr ""
 msgid "Original link"
 msgstr ""
 
-#: src/Admin/ReviewsPage.php:374 src/Admin/SettingsPage.php:793
+#: src/Admin/ReviewsPage.php:374 src/Admin/SettingsPage.php:905
 msgid "Save changes"
 msgstr ""
 
@@ -1325,7 +1345,7 @@ msgstr ""
 msgid "A status decision (e.g. approving again or rejecting) closes the reports. Nothing is stored about the reporters."
 msgstr ""
 
-#: src/Admin/ReviewsPage.php:415 src/Admin/SettingsFields.php:58
+#: src/Admin/ReviewsPage.php:415 src/Admin/SettingsFields.php:60
 msgid "Internal tags"
 msgstr ""
 
@@ -1474,1007 +1494,1023 @@ msgstr ""
 msgid "Shows grey hint lines about Review Captain Pro features at the end of some settings sections and the box “In Review Captain Pro” on the dashboard. Off = no hints. This does not change any features."
 msgstr ""
 
-#: src/Admin/SettingsFields.php:35
+#: src/Admin/SettingsFields.php:33
+msgid "Applied country profile"
+msgstr ""
+
+#: src/Admin/SettingsFields.php:33
+msgid "Set when a country profile is applied below and cannot be changed directly. Display only."
+msgstr ""
+
+#: src/Admin/SettingsFields.php:34
+msgid "Country profile applied on (UTC)"
+msgstr ""
+
+#: src/Admin/SettingsFields.php:34
+msgid "Set when a country profile is applied below and cannot be changed directly."
+msgstr ""
+
+#: src/Admin/SettingsFields.php:37
 msgid "Sync from"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:35
+#: src/Admin/SettingsFields.php:37
 msgid "Start of the time window for automatic syncs (site time)."
 msgstr ""
 
-#: src/Admin/SettingsFields.php:36
+#: src/Admin/SettingsFields.php:38
 msgid "Sync until"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:36
+#: src/Admin/SettingsFields.php:38
 msgid "End of the time window. End before start = window spans midnight."
 msgstr ""
 
-#: src/Admin/SettingsFields.php:37
+#: src/Admin/SettingsFields.php:39
 msgid "Reviews deleted at the source"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:37
+#: src/Admin/SettingsFields.php:39
 msgid "What happens when the platform reports that a review was deleted. In both cases it is no longer visible right away and is deleted for good after the retention period for external reviews (Privacy)."
 msgstr ""
 
-#: src/Admin/SettingsFields.php:38
+#: src/Admin/SettingsFields.php:40
 msgid "Pages per fetch"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:38
+#: src/Admin/SettingsFields.php:40
 msgid "Higher values fetch large collections faster but put more load on the server and provider quota."
 msgstr ""
 
-#: src/Admin/SettingsFields.php:39
+#: src/Admin/SettingsFields.php:41
 msgid "Pause after sign-in errors"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:39
+#: src/Admin/SettingsFields.php:41
 msgid "After this many consecutive sign-in errors, the source is paused. Existing reviews remain visible."
 msgstr ""
 
-#: src/Admin/SettingsFields.php:42
+#: src/Admin/SettingsFields.php:44
 msgid "Submissions enabled"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:42
+#: src/Admin/SettingsFields.php:44
 msgid "Master switch for the review form. Off = forms show a neutral notice."
 msgstr ""
 
-#: src/Admin/SettingsFields.php:43
+#: src/Admin/SettingsFields.php:45
 msgid "Offer title field"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:43
+#: src/Admin/SettingsFields.php:45
 msgid "Shows an optional “Title” field in the form. Applies to all forms on the site."
 msgstr ""
 
-#: src/Admin/SettingsFields.php:44
+#: src/Admin/SettingsFields.php:46
 msgid "Minimum text length"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:44
+#: src/Admin/SettingsFields.php:46
 msgid "Characters. Must be less than the maximum length."
 msgstr ""
 
-#: src/Admin/SettingsFields.php:45
+#: src/Admin/SettingsFields.php:47
 msgid "Maximum text length"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:45
+#: src/Admin/SettingsFields.php:47
 msgid "Characters."
 msgstr ""
 
-#: src/Admin/SettingsFields.php:46
+#: src/Admin/SettingsFields.php:48
 msgid "Ask for consent to publish"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:46
+#: src/Admin/SettingsFields.php:48
 msgid "Required checkbox in the form. Off = you must ensure the legal basis for publishing another way."
 msgstr ""
 
-#: src/Admin/SettingsFields.php:47
+#: src/Admin/SettingsFields.php:49
 msgid "Notify about new reviews"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:47
+#: src/Admin/SettingsFields.php:49
 msgid "Email with a link to moderation – without review text and without contact details."
 msgstr ""
 
-#: src/Admin/SettingsFields.php:48 src/Admin/SettingsFields.php:255
+#: src/Admin/SettingsFields.php:50 src/Admin/SettingsFields.php:257
 msgid "Notification recipients"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:48
+#: src/Admin/SettingsFields.php:50
 msgid "One email address per line (or separated by commas), at most 10. Empty = the site’s administration email address. Applies to new reviews, reports and questions."
 msgstr ""
 
-#: src/Admin/SettingsFields.php:49
+#: src/Admin/SettingsFields.php:51
 msgid "Notification subject"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:49
+#: src/Admin/SettingsFields.php:51
 msgid "For new reviews. Placeholders: {site}, {moderation_url}, {status}. Empty = “[Site] New review received”."
 msgstr ""
 
-#: src/Admin/SettingsFields.php:50
+#: src/Admin/SettingsFields.php:52
 msgid "Notification text"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:50
+#: src/Admin/SettingsFields.php:52
 msgid "For new reviews. Placeholders: {site}, {moderation_url}, {status}. Empty = default text. Review text and contact details are never included."
 msgstr ""
 
-#: src/Admin/SettingsFields.php:51
+#: src/Admin/SettingsFields.php:53
 msgid "Notify about new questions"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:51
+#: src/Admin/SettingsFields.php:53
 msgid "Only takes effect with product questions (Q&A) switched on. Email with a link to moderation, without question text or contact details."
 msgstr ""
 
-#: src/Admin/SettingsFields.php:52
+#: src/Admin/SettingsFields.php:54
 msgid "Consent text"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:52
+#: src/Admin/SettingsFields.php:54
 msgid "Legal text – please have it reviewed. Shown next to the required checkbox. Placeholder {privacy_link} = link to your privacy page. Empty = default text."
 msgstr ""
 
-#: src/Admin/SettingsFields.php:53
+#: src/Admin/SettingsFields.php:55
 msgid "Name field label"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:53
+#: src/Admin/SettingsFields.php:55
 msgid "Empty = “Name (will be published)”. Make clear that the name appears publicly."
 msgstr ""
 
-#: src/Admin/SettingsFields.php:54
+#: src/Admin/SettingsFields.php:56
 msgid "Hint below the email field"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:54
+#: src/Admin/SettingsFields.php:56
 msgid "Legal text – please have it reviewed. Empty = “Never published. We only use it for questions and privacy requests.”"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:55
+#: src/Admin/SettingsFields.php:57
 msgid "Submit button label"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:55
+#: src/Admin/SettingsFields.php:57
 msgid "Empty = “Submit review”."
 msgstr ""
 
-#: src/Admin/SettingsFields.php:56
+#: src/Admin/SettingsFields.php:58
 msgid "Spam trap"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:56
+#: src/Admin/SettingsFields.php:58
 msgid "Invisible field that detects automated submissions. Nonce check and rate limit always remain active."
 msgstr ""
 
-#: src/Admin/SettingsFields.php:57
+#: src/Admin/SettingsFields.php:59
 msgid "Submissions per hour"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:57
+#: src/Admin/SettingsFields.php:59
 msgid "Per sender. A hashed value is stored briefly for counting, never the plain IP."
 msgstr ""
 
-#: src/Admin/SettingsFields.php:58
+#: src/Admin/SettingsFields.php:60
 msgid "Moderators can add internal tags to reviews and filter by them. Tags are never displayed publicly or exported."
 msgstr ""
 
-#: src/Admin/SettingsFields.php:59
+#: src/Admin/SettingsFields.php:61
 msgid "Public reporting"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:59
+#: src/Admin/SettingsFields.php:61
 msgid "Shows a “Report” link below each review. Reported reviews are hidden until checked. Nothing is stored about the people reporting."
 msgstr ""
 
-#: src/Admin/SettingsFields.php:60
+#: src/Admin/SettingsFields.php:62
 msgid "Reports before hiding"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:60
+#: src/Admin/SettingsFields.php:62
 msgid "A review is set to “Reported” once it has this many open reports."
 msgstr ""
 
-#: src/Admin/SettingsFields.php:61
+#: src/Admin/SettingsFields.php:63
 msgid "Reports per hour"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:61
+#: src/Admin/SettingsFields.php:63
 msgid "Per sender (hashed value, no plain IP)."
 msgstr ""
 
-#: src/Admin/SettingsFields.php:62
+#: src/Admin/SettingsFields.php:64
 msgid "Photo upload in form"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:62
+#: src/Admin/SettingsFields.php:64
 msgid "Optionally one photo (JPG, PNG, WebP) per review. Images are re-encoded (metadata such as GPS is removed) and only shown after approval."
 msgstr ""
 
-#: src/Admin/SettingsFields.php:63
+#: src/Admin/SettingsFields.php:65
 msgid "Maximum photo size (KB)"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:63
+#: src/Admin/SettingsFields.php:65
 msgid "Larger files are rejected. The server limit (upload_max_filesize) also applies."
 msgstr ""
 
-#: src/Admin/SettingsFields.php:64
+#: src/Admin/SettingsFields.php:66
 msgid "Multi-product form"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:64
+#: src/Admin/SettingsFields.php:66
 msgid "A form with context_ids rates several products at once. Each person can then leave only one review per product."
 msgstr ""
 
-#: src/Admin/SettingsFields.php:65
+#: src/Admin/SettingsFields.php:67
 msgid "Product questions (Q&A)"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:65
+#: src/Admin/SettingsFields.php:67
 msgid "Questions and answers via [review_captain_qa]. Separate from reviews, moderated, without schema markup."
 msgstr ""
 
-#: src/Admin/SettingsFields.php:66
+#: src/Admin/SettingsFields.php:68
 msgid "Feedback links and QR codes"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:66
+#: src/Admin/SettingsFields.php:68
 msgid "Generates feedback links with a QR code (SVG) and an optional WhatsApp click-to-chat link."
 msgstr ""
 
-#: src/Admin/SettingsFields.php:67
+#: src/Admin/SettingsFields.php:69
 msgid "Report reasons"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:67
+#: src/Admin/SettingsFields.php:69
 msgid "These reasons can be chosen in the “Report” form. At least one reason always stays active."
 msgstr ""
 
-#: src/Admin/SettingsFields.php:68
+#: src/Admin/SettingsFields.php:70
 msgid "Notify about reports"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:68
+#: src/Admin/SettingsFields.php:70
 msgid "Email to the notification recipients for each accepted report, with reason and link to moderation – without details about the reporting person."
 msgstr ""
 
-#: src/Admin/SettingsFields.php:69
+#: src/Admin/SettingsFields.php:71
 msgid "Message to reporters"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:69
+#: src/Admin/SettingsFields.php:71
 msgid "Appears after a report is sent. Empty = “Thank you for your report. We will review it.”"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:70
+#: src/Admin/SettingsFields.php:72
 msgid "Corrections by authors"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:70
+#: src/Admin/SettingsFields.php:72
 msgid "Whoever wrote a review can correct or withdraw it through a one-time link by email (or while logged in). Corrections become visible only after you approve them; the card then shows “edited on …”."
 msgstr ""
 
-#: src/Admin/SettingsFields.php:71
+#: src/Admin/SettingsFields.php:73
 msgid "Correction link validity (hours)"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:71
+#: src/Admin/SettingsFields.php:73
 msgid "The link works once and then expires automatically."
 msgstr ""
 
-#: src/Admin/SettingsFields.php:72
+#: src/Admin/SettingsFields.php:74
 msgid "Minimum time to fill in (seconds)"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:72
+#: src/Admin/SettingsFields.php:74
 msgid "Forms sent faster are treated as automated and rejected with a neutral message."
 msgstr ""
 
-#: src/Admin/SettingsFields.php:73
+#: src/Admin/SettingsFields.php:75
 msgid "Words that hold a review for moderation"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:73
+#: src/Admin/SettingsFields.php:75
 msgid "One word or phrase per line, not case-sensitive. A review containing an entry waits for moderation – even if new reviews are approved immediately. Nothing is ever deleted."
 msgstr ""
 
-#: src/Admin/SettingsFields.php:74
+#: src/Admin/SettingsFields.php:76
 msgid "Hold reviews with links"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:74
+#: src/Admin/SettingsFields.php:76
 msgid "Reviews with a web address (http, www.) in the title or text wait for moderation."
 msgstr ""
 
-#: src/Admin/SettingsFields.php:75
+#: src/Admin/SettingsFields.php:77
 msgid "Blocked email domains"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:75
+#: src/Admin/SettingsFields.php:77
 msgid "One domain per line, e.g. throwaway.example. Submissions with addresses at these domains (including subdomains) are rejected with a neutral message and not stored."
 msgstr ""
 
-#: src/Admin/SettingsFields.php:76
+#: src/Admin/SettingsFields.php:78
 msgid "Longest photo edge (pixels)"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:76
+#: src/Admin/SettingsFields.php:78
 msgid "Larger photos are scaled down when re-encoded. Each review keeps a single photo."
 msgstr ""
 
-#: src/Admin/SettingsFields.php:77
+#: src/Admin/SettingsFields.php:79
 msgid "Spam protection (captcha)"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:77
+#: src/Admin/SettingsFields.php:79
 msgid "“Built-in computation check” lets the browser compute briefly in the background (proof of work) before reviews, reports and questions are accepted. No puzzle, no cookies, no request to third parties, no personal data. Without JavaScript the form cannot be submitted; visitors see a notice. External providers only via filter and only after a legal review."
 msgstr ""
 
-#: src/Admin/SettingsFields.php:78
+#: src/Admin/SettingsFields.php:80
 msgid "Only buyers may review"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:78
+#: src/Admin/SettingsFields.php:80
 msgid "The form only accepts reviews whose purchase or attendance is confirmed by a trusted source: customers logged in to WooCommerce who bought the product, or the link from a review invitation. Everyone else sees a notice instead of the form; nothing is silently discarded. Such reviews carry the verification level “Verified purchase” or “Attendance confirmed”. Forms without a product then only work through an invitation link."
 msgstr ""
 
-#: src/Admin/SettingsFields.php:79
+#: src/Admin/SettingsFields.php:81
 msgid "Purchase at most this many days ago"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:79
+#: src/Admin/SettingsFields.php:81
 msgid "Only applies with “Only buyers may review”. If the purchase was longer ago, a notice is shown instead of the form. 0 = no limit."
 msgstr ""
 
-#: src/Admin/SettingsFields.php:80
+#: src/Admin/SettingsFields.php:82
 msgid "Sender address behind a proxy"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:80
+#: src/Admin/SettingsFields.php:82
 msgid "Only set this if your site sits behind a reverse proxy or CDN that sets this header itself. Otherwise senders can bypass the rate limit. The last address in the header is used and stored only as a hash."
 msgstr ""
 
-#: src/Admin/SettingsFields.php:83
+#: src/Admin/SettingsFields.php:85
 msgid "Show stars"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:83
+#: src/Admin/SettingsFields.php:85
 msgid "Stars are always also output as text for screen readers."
 msgstr ""
 
-#: src/Admin/SettingsFields.php:84 src/Admin/WidgetsPage.php:192
+#: src/Admin/SettingsFields.php:86 src/Admin/WidgetsPage.php:192
 msgid "Show date"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:84
+#: src/Admin/SettingsFields.php:86
 msgid "Shows the publication date, otherwise the date received. Individual widgets may differ."
 msgstr ""
 
-#: src/Admin/SettingsFields.php:85
+#: src/Admin/SettingsFields.php:87
 msgid "Date style"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:85
+#: src/Admin/SettingsFields.php:87
 msgid "Relative (“3 days ago”) goes stale faster on cached pages."
 msgstr ""
 
-#: src/Admin/SettingsFields.php:86
+#: src/Admin/SettingsFields.php:88
 msgid "Show author"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:86
+#: src/Admin/SettingsFields.php:88
 msgid "Personal data."
 msgstr ""
 
-#: src/Admin/SettingsFields.php:87
+#: src/Admin/SettingsFields.php:89
 msgid "Show profile picture"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:87
+#: src/Admin/SettingsFields.php:89
 msgid "Personal data; depending on your WordPress settings, Gravatar is contacted."
 msgstr ""
 
-#: src/Admin/SettingsFields.php:88
+#: src/Admin/SettingsFields.php:90
 msgid "Empty list text"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:88
+#: src/Admin/SettingsFields.php:90
 msgid "Empty = “No reviews yet.”"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:89
+#: src/Admin/SettingsFields.php:91
 msgid "Reduce motion"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:89
+#: src/Admin/SettingsFields.php:91
 msgid "No automatic animations or carousel rotation. The visitor’s system setting is always respected."
 msgstr ""
 
-#: src/Admin/SettingsFields.php:90
+#: src/Admin/SettingsFields.php:92
 msgid "Load plugin CSS"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:90
+#: src/Admin/SettingsFields.php:92
 msgid "Off = your theme must style the output itself (rc-… classes)."
 msgstr ""
 
-#: src/Admin/SettingsFields.php:91
+#: src/Admin/SettingsFields.php:93
 msgid "Show photos"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:91
+#: src/Admin/SettingsFields.php:93
 msgid "Shows photos of approved reviews in the cards. May contain personal data."
 msgstr ""
 
-#: src/Admin/SettingsFields.php:92
+#: src/Admin/SettingsFields.php:94
 msgid "Output review markup (schema.org)"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:92
+#: src/Admin/SettingsFields.php:94
 msgid "Structured data for approved reviews submitted on this site. External reviews never get markup. Off = no review markup; the visible output stays the same."
 msgstr ""
 
-#: src/Admin/SettingsFields.php:93
+#: src/Admin/SettingsFields.php:95
 msgid "Show the notice “How we check reviews”"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:93
+#: src/Admin/SettingsFields.php:95
 msgid "Expandable notice on every review widget and on the form. Explains whether and how reviews are checked."
 msgstr ""
 
-#: src/Admin/SettingsFields.php:94
+#: src/Admin/SettingsFields.php:96
 msgid "Notice heading"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:94
+#: src/Admin/SettingsFields.php:96
 msgid "Text of the expandable link, e.g. “How we check reviews”. Empty = this default text."
 msgstr ""
 
-#: src/Admin/SettingsFields.php:95
+#: src/Admin/SettingsFields.php:97
 msgid "Text “How we check reviews”"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:95
+#: src/Admin/SettingsFields.php:97
 msgid "Legal text – please have it reviewed (transparency duty, per country). Empty = neutral draft that only describes the check levels that occur on your site. Only describe what you actually check."
 msgstr ""
 
-#: src/Admin/SettingsFields.php:96
+#: src/Admin/SettingsFields.php:98
 msgid "Position of the notice"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:96
+#: src/Admin/SettingsFields.php:98
 msgid "Above or below the list or form."
 msgstr ""
 
-#: src/Admin/SettingsFields.php:97
+#: src/Admin/SettingsFields.php:99
 msgid "Label “Purchase verified”"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:97
+#: src/Admin/SettingsFields.php:99
 msgid "Empty = “Verified purchase”. Only the text can be changed; the level is set only by a connected, trusted source."
 msgstr ""
 
-#: src/Admin/SettingsFields.php:98
+#: src/Admin/SettingsFields.php:100
 msgid "Label “Attendance confirmed”"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:98
+#: src/Admin/SettingsFields.php:100
 msgid "Empty = “Attendance confirmed”. Only the text can be changed; the level is set only by a connected, trusted source."
 msgstr ""
 
-#: src/Admin/SettingsFields.php:99
+#: src/Admin/SettingsFields.php:101
 msgid "Label “External platform”"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:99
+#: src/Admin/SettingsFields.php:101
 msgid "Empty = “External platform review”. Source and link to the original always stay visible."
 msgstr ""
 
-#: src/Admin/SettingsFields.php:100
+#: src/Admin/SettingsFields.php:102
 msgid "Label “Testimonial”"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:100
+#: src/Admin/SettingsFields.php:102
 msgid "Empty = “Testimonial from this site”."
 msgstr ""
 
-#: src/Admin/SettingsFields.php:101
+#: src/Admin/SettingsFields.php:103
 msgid "Label “Unverified”"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:101
+#: src/Admin/SettingsFields.php:103
 msgid "Empty = “Unverified”. Only appears when “Label unverified reviews” is on."
 msgstr ""
 
-#: src/Admin/SettingsFields.php:102
+#: src/Admin/SettingsFields.php:104
 msgid "Label unverified reviews"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:102
+#: src/Admin/SettingsFields.php:104
 msgid "Visibly shows the label “Unverified” on reviews without proof of purchase or attendance."
 msgstr ""
 
-#: src/Admin/SettingsFields.php:103
+#: src/Admin/SettingsFields.php:105
 msgid "Label “Received in exchange for a benefit”"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:103
+#: src/Admin/SettingsFields.php:105
 msgid "Legal text – please have it reviewed. Empty = “A benefit was granted for this review”. Reviews with this flag always show the label; it cannot be hidden. They never get review markup."
 msgstr ""
 
-#: src/Admin/SettingsFields.php:104
+#: src/Admin/SettingsFields.php:106
 msgid "Show replies below reviews"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:104
+#: src/Admin/SettingsFields.php:106
 msgid "Shows your reply to your own reviews below the review. You write the reply in the review's edit screen. It never counts towards averages."
 msgstr ""
 
-#: src/Admin/SettingsFields.php:105
+#: src/Admin/SettingsFields.php:107
 msgid "Reply heading"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:105
+#: src/Admin/SettingsFields.php:107
 msgid "Placeholder {brand} = brand or company name (otherwise the site title). Empty = “Reply from {brand}”."
 msgstr ""
 
-#: src/Admin/SettingsFields.php:106
+#: src/Admin/SettingsFields.php:108
 msgid "Star colour"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:106
+#: src/Admin/SettingsFields.php:108
 msgid "Hex colour value, e.g. #e0a800. Empty = colour from the theme or plugin CSS. Make sure the contrast is sufficient."
 msgstr ""
 
-#: src/Admin/SettingsFields.php:107
+#: src/Admin/SettingsFields.php:109
 msgid "Accent colour"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:107
+#: src/Admin/SettingsFields.php:109
 msgid "For buttons, links and focus outlines. Hex colour value; empty = theme colour."
 msgstr ""
 
-#: src/Admin/SettingsFields.php:108
+#: src/Admin/SettingsFields.php:110
 msgid "Show rating as"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:108
+#: src/Admin/SettingsFields.php:110
 msgid "Screen readers always get the rating as text. Scales other than 1–5 are never converted into stars."
 msgstr ""
 
-#: src/Admin/SettingsFields.php:109
+#: src/Admin/SettingsFields.php:111
 msgid "Decimal places for averages"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:109
+#: src/Admin/SettingsFields.php:111
 msgid "Applies to averages in the summary. Reviews from this site stay whole stars from 1 to 5."
 msgstr ""
 
-#: src/Admin/SettingsFields.php:110
+#: src/Admin/SettingsFields.php:112
 msgid "Markup for"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:110
+#: src/Admin/SettingsFields.php:112
 msgid "Structured data is output only for these content types."
 msgstr ""
 
-#: src/Admin/SettingsFields.php:111
+#: src/Admin/SettingsFields.php:113
 msgid "Minimum number of reviews for markup"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:111
+#: src/Admin/SettingsFields.php:113
 msgid "Structured data only from this many eligible, visible reviews on the page."
 msgstr ""
 
-#: src/Admin/SettingsFields.php:112
+#: src/Admin/SettingsFields.php:114
 msgid "Number of reviews"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:112
+#: src/Admin/SettingsFields.php:114
 msgid "Default when a widget, block or shortcode has no number of its own (at most 50)."
 msgstr ""
 
-#: src/Admin/SettingsFields.php:113
+#: src/Admin/SettingsFields.php:115
 msgid "Grid shows reviews as cards side by side, list shows them one below the other. Applies when a widget, block or shortcode has no layout of its own."
 msgstr ""
 
-#: src/Admin/SettingsFields.php:114
+#: src/Admin/SettingsFields.php:116
 msgid "Grid columns"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:114
+#: src/Admin/SettingsFields.php:116
 msgid "Narrow screens automatically show fewer."
 msgstr ""
 
-#: src/Admin/SettingsFields.php:115 src/Integrations/Elementor/ReviewsWidget.php:70
+#: src/Admin/SettingsFields.php:117 src/Integrations/Elementor/ReviewsWidget.php:70
 msgid "Heading level of the cards"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:115
+#: src/Admin/SettingsFields.php:117
 msgid "h2 to h6. Choose the level that fits the outline of your page."
 msgstr ""
 
-#: src/Admin/SettingsFields.php:116
+#: src/Admin/SettingsFields.php:118
 msgid "Links to the original in a new tab"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:116
+#: src/Admin/SettingsFields.php:118
 msgid "Opens links to the review on the platform in a new tab. The link announces this to screen readers."
 msgstr ""
 
-#: src/Admin/SettingsFields.php:117
+#: src/Admin/SettingsFields.php:119
 msgid "Allow the “Minimum rating” filter"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:117
+#: src/Admin/SettingsFields.php:119
 msgid "Widgets may show only reviews from a number of stars upwards. Visitors then always see a notice about the filter; the summary keeps counting all approved reviews. Off = the “Minimum rating” option is ignored in all shortcodes, blocks and Elementor widgets."
 msgstr ""
 
-#: src/Admin/SettingsFields.php:118
+#: src/Admin/SettingsFields.php:120
 msgid "Notice for filtered display"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:118
+#: src/Admin/SettingsFields.php:120
 msgid "Legal text – please have it reviewed. Shown on every widget that filters by stars or platform. Placeholders: {stars} = minimum number of stars (1 without a star filter), {platform} = filtered platforms (“all platforms” without a platform filter). Empty = “Only reviews with {stars} stars or more are shown.” or a matching default text."
 msgstr ""
 
-#: src/Admin/SettingsFields.php:121
+#: src/Admin/SettingsFields.php:123
 msgid "Unconfirmed external reviews (days)"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:121
+#: src/Admin/SettingsFields.php:123
 msgid "How long a platform review stays stored once the source no longer confirms it."
 msgstr ""
 
-#: src/Admin/SettingsFields.php:122
+#: src/Admin/SettingsFields.php:124
 msgid "Rejected and withdrawn reviews (days)"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:122
+#: src/Admin/SettingsFields.php:124
 msgid "Rejected reviews and questions as well as reviews withdrawn by their author are then deleted permanently, including their history."
 msgstr ""
 
-#: src/Admin/SettingsFields.php:123
+#: src/Admin/SettingsFields.php:125
 msgid "Privacy notice in form"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:123
+#: src/Admin/SettingsFields.php:125
 msgid "Empty = short default text with a link to your privacy page."
 msgstr ""
 
-#: src/Admin/SettingsFields.php:124
+#: src/Admin/SettingsFields.php:126
 msgid "Erasure request behavior"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:124
+#: src/Admin/SettingsFields.php:126
 msgid "What “Erase Personal Data” (Tools) does with reviews from this email address."
 msgstr ""
 
-#: src/Admin/SettingsFields.php:125
+#: src/Admin/SettingsFields.php:127
 msgid "Logs (days)"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:125
+#: src/Admin/SettingsFields.php:127
 msgid "Logs contain no review texts or credentials."
 msgstr ""
 
-#: src/Admin/SettingsFields.php:126
+#: src/Admin/SettingsFields.php:128
 msgid "Completed background tasks (days)"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:126
+#: src/Admin/SettingsFields.php:128
 msgid "Completed background tasks are deleted after this. They contain no review texts."
 msgstr ""
 
-#: src/Admin/SettingsFields.php:127
+#: src/Admin/SettingsFields.php:129
 msgid "Settings change log (days)"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:127
+#: src/Admin/SettingsFields.php:129
 msgid "How long entries about settings and role rights are kept with old and new value. Texts are shortened, email addresses masked, credentials never included."
 msgstr ""
 
-#: src/Admin/SettingsFields.php:128
+#: src/Admin/SettingsFields.php:130
 msgid "Contact address of reviews and product questions (days)"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:128
+#: src/Admin/SettingsFields.php:130
 msgid "After this the email address of the review or product question is removed; the review and the question stay. 0 = unlimited. Default for new installations: 365 days. Without an address, correction links are no longer possible for this review. Please have the period reviewed legally."
 msgstr ""
 
-#: src/Admin/SettingsFields.php:129
+#: src/Admin/SettingsFields.php:131
 msgid "Approved reviews from this site (days)"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:129
+#: src/Admin/SettingsFields.php:131
 msgid "After this, reviews from this site are deleted for good (counted from receipt). 0 = unlimited. Platform reviews are not affected. Please have the period legally reviewed."
 msgstr ""
 
-#: src/Admin/SettingsFields.php:130
+#: src/Admin/SettingsFields.php:132
 msgid "Decided correction versions (days)"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:130
+#: src/Admin/SettingsFields.php:132
 msgid "Earlier and rejected versions of corrected reviews are deleted after this."
 msgstr ""
 
-#: src/Admin/SettingsFields.php:131
+#: src/Admin/SettingsFields.php:133
 msgid "Remove all data when the plugin is deleted"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:131
+#: src/Admin/SettingsFields.php:133
 msgid "Off (default) = all data is kept. On = when the plugin is deleted, the following is removed from this site: all reviews with photos, replies, correction versions, reports and tags, profiles and sources, questions, imports, background tasks, logs, all settings and the Review Captain capabilities of the roles. To switch it on, type DELETE (or LÖSCHEN); the time of the confirmation is stored. The setting is not exported. Scheduled tasks are always removed on deletion. Data at Google, Trustpilot etc. is never changed."
 msgstr ""
 
-#: src/Admin/SettingsFields.php:132
+#: src/Admin/SettingsFields.php:134
 msgid "Deletion confirmed on (UTC)"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:132
+#: src/Admin/SettingsFields.php:134
 msgid "Set when confirming with DELETE and cannot be changed directly."
 msgstr ""
 
-#: src/Admin/SettingsFields.php:135
+#: src/Admin/SettingsFields.php:137
 msgid "Moderate reviews"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:135
+#: src/Admin/SettingsFields.php:137
 msgid "Check submitted reviews, questions and corrections. Moderators see submitted reviews including the contact address."
 msgstr ""
 
-#: src/Admin/SettingsFields.php:136
+#: src/Admin/SettingsFields.php:138
 msgid "Manage sources"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:136
+#: src/Admin/SettingsFields.php:138
 msgid "Create, connect and sync profiles and platform sources."
 msgstr ""
 
-#: src/Admin/SettingsFields.php:137
+#: src/Admin/SettingsFields.php:139
 msgid "Manage requests"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:137
+#: src/Admin/SettingsFields.php:139
 msgid "Manage feedback links and (with Review Captain Pro) review requests."
 msgstr ""
 
-#: src/Admin/SettingsFields.php:138
+#: src/Admin/SettingsFields.php:140
 msgid "View reports & diagnostics"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:138
+#: src/Admin/SettingsFields.php:140
 msgid "View diagnostics, logs and analytics."
 msgstr ""
 
-#: src/Admin/SettingsFields.php:139
+#: src/Admin/SettingsFields.php:141
 msgid "Manage trust badges"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:139
+#: src/Admin/SettingsFields.php:141
 msgid "Manage trust signs and badges (Review Captain Pro)."
 msgstr ""
 
-#: src/Admin/SettingsFields.php:140
+#: src/Admin/SettingsFields.php:142
 msgid "Manage privacy"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:140
+#: src/Admin/SettingsFields.php:142
 msgid "Change the tab “Privacy & retention”: periods, erasure requests, uninstall."
 msgstr ""
 
-#: src/Admin/SettingsFields.php:141
+#: src/Admin/SettingsFields.php:143
 msgid "Change settings"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:141
+#: src/Admin/SettingsFields.php:143
 msgid "Change, export and import the Review Captain settings."
 msgstr ""
 
-#: src/Admin/SettingsFields.php:144
+#: src/Admin/SettingsFields.php:146
 msgid "Use Action Scheduler"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:144
+#: src/Admin/SettingsFields.php:146
 msgid "If available (e.g. via WooCommerce), otherwise WP-Cron. For low-traffic sites we recommend a server cron."
 msgstr ""
 
-#: src/Admin/SettingsFields.php:145
+#: src/Admin/SettingsFields.php:147
 msgid "Time budget per run (seconds)"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:145
+#: src/Admin/SettingsFields.php:147
 msgid "Only change if diagnostics report timeouts."
 msgstr ""
 
-#: src/Admin/SettingsFields.php:146
+#: src/Admin/SettingsFields.php:148
 msgid "Release stuck tasks after (seconds)"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:146
+#: src/Admin/SettingsFields.php:148
 msgid "Must be longer than the time budget."
 msgstr ""
 
-#: src/Admin/SettingsFields.php:147
+#: src/Admin/SettingsFields.php:149
 msgid "Error log"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:147
+#: src/Admin/SettingsFields.php:149
 msgid "Also writes failed background tasks (number, type, error code) to the server’s PHP error log. Contains no credentials, review texts or email addresses."
 msgstr ""
 
-#: src/Admin/SettingsFields.php:160
+#: src/Admin/SettingsFields.php:162
 msgid "Identity"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:162
+#: src/Admin/SettingsFields.php:164
 msgid "New reviews"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:163
+#: src/Admin/SettingsFields.php:165
 msgid "Hints"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:166
+#: src/Admin/SettingsFields.php:168
 msgid "Time window"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:167
+#: src/Admin/SettingsFields.php:169
 msgid "Deleted reviews"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:171
+#: src/Admin/SettingsFields.php:173
 msgid "Form texts"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:173
+#: src/Admin/SettingsFields.php:175
 msgid "Notification"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:174
+#: src/Admin/SettingsFields.php:176
 msgid "Moderation rules"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:175
+#: src/Admin/SettingsFields.php:177
 msgid "Abuse protection"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:176
+#: src/Admin/SettingsFields.php:178
 msgid "Confirmed buyers only"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:178
+#: src/Admin/SettingsFields.php:180
 msgid "Advanced features (after 1.0)"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:179
+#: src/Admin/SettingsFields.php:181
 msgid "Reports"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:182
+#: src/Admin/SettingsFields.php:184
 msgid "Card contents"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:183
+#: src/Admin/SettingsFields.php:185
 msgid "Verification & transparency"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:184
+#: src/Admin/SettingsFields.php:186
 msgid "Replies"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:185
+#: src/Admin/SettingsFields.php:187
 msgid "Rating and colours"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:186
+#: src/Admin/SettingsFields.php:188
 msgid "Widget defaults"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:187
+#: src/Admin/SettingsFields.php:189
 msgid "Structured data"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:188
+#: src/Admin/SettingsFields.php:190
 msgid "Empty state"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:189
+#: src/Admin/SettingsFields.php:191
 msgid "Accessibility"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:190
+#: src/Admin/SettingsFields.php:192
 msgid "Photos"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:193
+#: src/Admin/SettingsFields.php:195
 msgid "Retention"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:194 src/Admin/SetupChecklist.php:65
+#: src/Admin/SettingsFields.php:196 src/Admin/SetupChecklist.php:65
 msgid "Privacy notice"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:195
+#: src/Admin/SettingsFields.php:197
 msgid "Erasure requests"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:196
+#: src/Admin/SettingsFields.php:198
 msgid "Uninstall"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:199 src/Admin/SettingsPage.php:867 src/Admin/SettingsPage.php:869
+#: src/Admin/SettingsFields.php:201 src/Admin/SettingsPage.php:982 src/Admin/SettingsPage.php:984
 msgid "Rights per role"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:203
+#: src/Admin/SettingsFields.php:205
 msgid "Debugging"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:218
+#: src/Admin/SettingsFields.php:220
 msgid "Pending review (recommended)"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:219
+#: src/Admin/SettingsFields.php:221
 msgid "Approve immediately"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:222
+#: src/Admin/SettingsFields.php:224
 msgid "Remove content immediately, keep only a placeholder (recommended)"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:223
+#: src/Admin/SettingsFields.php:225
 msgid "Only hide, keep content until the period ends"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:226
+#: src/Admin/SettingsFields.php:228
 msgid "None – direct connection address (recommended)"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:233
+#: src/Admin/SettingsFields.php:235
 msgid "Built-in computation check (no third parties)"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:236
+#: src/Admin/SettingsFields.php:238
 msgid "Stars and number"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:237
+#: src/Admin/SettingsFields.php:239
 msgid "Stars only"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:238
+#: src/Admin/SettingsFields.php:240
 msgid "Number only"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:245
+#: src/Admin/SettingsFields.php:247
 msgid "Absolute (12.11.2026)"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:246
+#: src/Admin/SettingsFields.php:248
 msgid "Relative (3 days ago)"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:250 src/Seo/SeoStatus.php:80
+#: src/Admin/SettingsFields.php:252 src/Seo/SeoStatus.php:80
 msgid "Products"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:251 src/Seo/SeoStatus.php:81
+#: src/Admin/SettingsFields.php:253 src/Seo/SeoStatus.php:81
 msgid "Posts"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:252 src/Seo/SeoStatus.php:82
+#: src/Admin/SettingsFields.php:254 src/Seo/SeoStatus.php:82
 msgid "Events"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:256
+#: src/Admin/SettingsFields.php:258
 msgid "Nobody"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:259
+#: src/Admin/SettingsFields.php:261
 msgid "Below the list or form"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:260
+#: src/Admin/SettingsFields.php:262
 msgid "Above the list or form"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:263
+#: src/Admin/SettingsFields.php:265
 msgid "Anonymize (text and rating remain)"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:264
+#: src/Admin/SettingsFields.php:266
 msgid "Delete review completely"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:232
+#: src/Admin/SettingsFields.php:234
 msgctxt "spam protection provider"
 msgid "None"
 msgstr ""
@@ -2559,232 +2595,316 @@ msgstr ""
 msgid "More features in Review Captain Pro"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:729
+#: src/Admin/SettingsPage.php:841
 msgid "Only users who can assign user roles can change roles."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:729
+#: src/Admin/SettingsPage.php:841
 msgid "Only users with the “Manage privacy” permission can change these settings."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:777
+#: src/Admin/SettingsPage.php:889
 msgid "More options"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:891 src/Cli/Commands.php:495
+#: src/Admin/SettingsPage.php:1006 src/Cli/Commands.php:496
 msgid "%1$s: %2$s"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:921
+#: src/Admin/SettingsPage.php:1036
 msgid "Always applies: at most one invitation per actual experience and recipient, no sending without known consent, unsubscribes block any further invitation, no filtering by satisfaction."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:924
+#: src/Admin/SettingsPage.php:1039
 msgid "These values only take effect when a source is synced automatically (Review Captain Pro or a connector). Manage profiles and links under “Sources & profiles”."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:927
+#: src/Admin/SettingsPage.php:1042
 msgid "Default for new widgets. Source attribution for external reviews is always shown and cannot be turned off."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:930
+#: src/Admin/SettingsPage.php:1045
 msgid "Consent to publication is not requested. Make sure the legal basis is covered another way."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:933
+#: src/Admin/SettingsPage.php:1048
 msgid "WP-Cron is disabled. Set up a server cron, e.g. “wp cron event run --due-now” every 5 minutes."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:949
+#: src/Admin/SettingsPage.php:1064
 msgid "No retention period is set for the email addresses of reviews and product questions; they are stored without a time limit. New installations remove them after 365 days. Please have the right period reviewed legally."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:957
+#: src/Admin/SettingsPage.php:1072
 msgid "Multisite: These settings apply only to this site. Each site in the network has its own settings, roles, and data; network administrators change them per site."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1069
+#: src/Admin/SettingsPage.php:1184 src/Admin/SettingsPage.php:1373
 msgid "Managed by an extension; cannot be changed right now."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1128
+#: src/Admin/SettingsPage.php:1243
 msgid "Confirmed on %s. Deleting the plugin removes all Review Captain data of this site."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1177 src/Cli/Commands.php:661
+#: src/Admin/SettingsPage.php:1288
+msgid "Last applied: %1$s (%2$s) on %3$s. Values may have been changed since."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:1305
+msgid "Proposal: %s"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:1323 src/Cli/Commands.php:711
+msgid "released on %s"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:1355
+msgid "(default)"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:1370
+msgid "Needs the “Manage privacy” permission."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:1376
+msgid "Your own text is kept unless you tick this row."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:1379
+msgid "Would keep data longer or protect it less than now, so it is not ticked by default."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:1403 src/Cli/Commands.php:662
 msgid "Not applied, previous values are kept: %1$s. %2$s"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1205
+#: src/Admin/SettingsPage.php:1431
 msgid "Backup from %s. Restoring backs up the current state first."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:736
+#: src/Admin/SettingsPage.php:848
 msgid "Settings of extensions appear here."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:786
+#: src/Admin/SettingsPage.php:898
 msgid "Show advanced"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:868
+#: src/Admin/SettingsPage.php:983
 msgid "Tick which role gets which right. Administrators always keep all rights. You can neither grant nor revoke rights you do not hold yourself; every change is logged."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:869
+#: src/Admin/SettingsPage.php:984
 msgid "Role"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:874
+#: src/Admin/SettingsPage.php:989
 msgid "(read only)"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:893 src/Admin/SettingsPage.php:1111
+#: src/Admin/SettingsPage.php:1008 src/Admin/SettingsPage.php:1226
 msgid "(always)"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1025
+#: src/Admin/SettingsPage.php:1140
 msgid "Active"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1061
+#: src/Admin/SettingsPage.php:1176
 msgid "Error:"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1132
+#: src/Admin/SettingsPage.php:1247
 msgid "Switched on but not confirmed yet: the data is kept on uninstall until you type DELETE and save."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1134
+#: src/Admin/SettingsPage.php:1249
 msgid "Type DELETE to confirm (only needed when switching on)"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1142 src/Admin/SettingsPage.php:1151
+#: src/Admin/SettingsPage.php:1257 src/Admin/SettingsPage.php:1266
 msgid "Reset settings"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1143
+#: src/Admin/SettingsPage.php:1258
 msgid "Resets settings to their defaults. Reviews, profiles, history, and logs are kept. The previous state is backed up and can be restored under “Advanced”."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1147
+#: src/Admin/SettingsPage.php:1262
 msgid "Scope"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1148
+#: src/Admin/SettingsPage.php:1263
 msgid "Only “Privacy & retention”"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1149
+#: src/Admin/SettingsPage.php:1264
 msgid "All settings (Pro settings remain unchanged)"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1150
+#: src/Admin/SettingsPage.php:1265
 msgid "I want to reset the settings."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1153
+#: src/Admin/SettingsPage.php:1268
 msgid "Delete all plugin data"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1154
+#: src/Admin/SettingsPage.php:1269
 msgid "Reviews, profiles, history, and settings are not deleted here. All Review Captain data on this site is only fully deleted if “Remove all data when the plugin is deleted” is enabled and you then deactivate and delete the plugin under “Plugins”. Export your reviews first."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1155
+#: src/Admin/SettingsPage.php:1270
 msgid "Handle erasure requests for individual people under"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1155
+#: src/Admin/SettingsPage.php:1270
 msgid "Tools › Erase Personal Data"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1162
-msgid "Export configuration"
+#: src/Admin/SettingsPage.php:1283
+msgid "Country profile"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1163
-msgid "Downloads the settings as a JSON file – without credentials or personal data. Reviews are not included."
+#: src/Admin/SettingsPage.php:1284
+msgid "A country profile proposes values for the date format, retention periods, texts and display. It is only a proposal: nothing changes until you tick values and apply them. Values marked “not legally reviewed” have not been checked by a lawyer for that country yet."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1166
-msgid "Export with contact details"
+#: src/Admin/SettingsPage.php:1296
+msgid "Show proposal"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1167
-msgid "Includes the notification recipients, the brand name and the sender details in the file. Without the tick these fields are left out; an import then leaves them unchanged. Credentials are never exported."
+#: src/Admin/SettingsPage.php:1309
+msgid "Proposed values of the country profile"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1168
-msgid "Download configuration"
+#: src/Admin/SettingsPage.php:1310
+msgid "Apply"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1172
-msgid "Import configuration"
-msgstr ""
-
-#: src/Admin/SettingsPage.php:1174
-msgid "The following values will be changed. All other settings remain unchanged."
-msgstr ""
-
-#: src/Admin/SettingsPage.php:1179 src/Seo/SeoStatus.php:71
+#: src/Admin/SettingsPage.php:1310 src/Admin/SettingsPage.php:1405 src/Seo/SeoStatus.php:71
 msgid "Setting"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1187
+#: src/Admin/SettingsPage.php:1310
+msgid "Proposed"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:1310
+msgid "Legal review"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:1310 src/ImportExport/ImportExportModule.php:355 src/Seo/SeoStatus.php:106
+msgid "Note"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:1318 src/Cli/Commands.php:763
+msgid "unchanged"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:1320 src/Cli/Commands.php:708
+msgid "not legally reviewed"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:1325 src/Cli/Commands.php:711
+msgid "not needed"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:1336
+msgid "I have noted that values marked “not legally reviewed” are proposals without a legal review for this country and that I am responsible for them."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:1338
+msgid "Only ticked values are applied. A backup is made first, and the change log records old and new values."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:1339
+msgid "Apply selected values"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:1388
+msgid "Export configuration"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:1389
+msgid "Downloads the settings as a JSON file – without credentials or personal data. Reviews are not included."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:1392
+msgid "Export with contact details"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:1393
+msgid "Includes the notification recipients, the brand name and the sender details in the file. Without the tick these fields are left out; an import then leaves them unchanged. Credentials are never exported."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:1394
+msgid "Download configuration"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:1398
+msgid "Import configuration"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:1400
+msgid "The following values will be changed. All other settings remain unchanged."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:1413
 msgid "Apply import"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1188
+#: src/Admin/SettingsPage.php:1414
 msgid "Discard"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1190
+#: src/Admin/SettingsPage.php:1416
 msgid "Upload an export or paste its contents. Before applying, you’ll see a preview of all changes; invalid values are corrected as when saving."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1193
+#: src/Admin/SettingsPage.php:1419
 msgid "File (JSON)"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1194
+#: src/Admin/SettingsPage.php:1420
 msgid "or paste contents"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1195
+#: src/Admin/SettingsPage.php:1421
 msgid "Show preview"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1199 src/Admin/SettingsPage.php:1208
+#: src/Admin/SettingsPage.php:1425 src/Admin/SettingsPage.php:1434
 msgid "Restore backup"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1201
+#: src/Admin/SettingsPage.php:1427
 msgid "No backup yet. One is created automatically before every import and reset."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:718
+#: src/Admin/SettingsPage.php:830
 msgid "Settings sections"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1135
+#: src/Admin/SettingsPage.php:1250
 msgctxt "confirmation word; must be DELETE, LÖSCHEN or LOESCHEN"
 msgid "DELETE"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:942
+#: src/Admin/SettingsPage.php:1057
 msgid "Contact address: the next clean-up removes the email address from %s review. The review stays."
 msgid_plural "Contact address: the next clean-up removes the email address from %s reviews. The reviews stay."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Admin/SettingsPage.php:945
+#: src/Admin/SettingsPage.php:1060
 msgid "Contact address: the next clean-up also removes the email address from %s product question. The question stays."
 msgid_plural "Contact address: the next clean-up also removes the email address from %s product questions. The questions stay."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Admin/SettingsPage.php:953
+#: src/Admin/SettingsPage.php:1068
 msgid "Approved reviews: the next clean-up deletes %s review for good."
 msgid_plural "Approved reviews: the next clean-up deletes %s reviews for good."
 msgstr[0] ""
@@ -3138,198 +3258,246 @@ msgstr ""
 msgid "Import the configuration from a JSON file; --dry-run only shows the preview (needs --user)."
 msgstr ""
 
+#: src/Cli/CliModule.php:308
+msgid "List the country profiles (DE, AT, CH, EU, OTHER)."
+msgstr ""
+
+#: src/Cli/CliModule.php:313
+msgid "Show the values a country profile proposes, with current value and legal review status."
+msgstr ""
+
+#: src/Cli/CliModule.php:318 src/Cli/CliModule.php:330
+msgid "Profile key: DE, AT, CH, EU or OTHER."
+msgstr ""
+
+#: src/Cli/CliModule.php:325
+msgid "Apply a country profile: --dry-run shows the changes, --yes applies them (needs --user)."
+msgstr ""
+
+#: src/Cli/CliModule.php:336
+msgid "Only these settings, separated by commas (section.key). Default: the values ticked by default in the preview."
+msgstr ""
+
+#: src/Cli/CliModule.php:347
+msgid "Apply, including values that are not legally reviewed."
+msgstr ""
+
 #. translators: 1: processed, 2: succeeded, 3: failed
-#: src/Cli/Commands.php:67
+#: src/Cli/Commands.php:68
 msgid "%1$d jobs processed, %2$d succeeded, %3$d failed."
 msgstr ""
 
-#: src/Cli/Commands.php:85
+#: src/Cli/Commands.php:86
 msgid "Unknown status."
 msgstr ""
 
-#: src/Cli/Commands.php:112
+#: src/Cli/Commands.php:113
 msgid "Job not found or not retryable."
 msgstr ""
 
-#: src/Cli/Commands.php:115
+#: src/Cli/Commands.php:116
 msgid "Job requeued."
 msgstr ""
 
 #. translators: 1: rejected, 2: external, 3: logs, 4: jobs
-#: src/Cli/Commands.php:151
+#: src/Cli/Commands.php:152
 msgid "Retention: deleted %1$d rejected reviews, %2$d external snapshots, %3$d log entries, %4$d jobs."
 msgstr ""
 
-#: src/Cli/Commands.php:159
+#: src/Cli/Commands.php:160
 msgid "Not all due data was cleaned up in this run; the next run will continue."
 msgstr ""
 
-#: src/Cli/Commands.php:184
+#: src/Cli/Commands.php:185
 msgid "Schema outdated or incomplete: run “wp review-captain schema upgrade” first."
 msgstr ""
 
 #. translators: 1: installed, 2: expected
-#: src/Cli/Commands.php:204
+#: src/Cli/Commands.php:205
 msgid "Schema version %1$d (expected %2$d)."
 msgstr ""
 
-#: src/Cli/Commands.php:215
+#: src/Cli/Commands.php:216
 msgid "Job tick is scheduled."
 msgstr ""
 
-#: src/Cli/Commands.php:215
+#: src/Cli/Commands.php:216
 msgid "Job tick is not scheduled (visit the admin area once or reactivate the plugin)."
 msgstr ""
 
-#: src/Cli/Commands.php:222
+#: src/Cli/Commands.php:223
 msgid "DISABLE_WP_CRON is set – system cron must run “wp review-captain jobs run”."
 msgstr ""
 
-#: src/Cli/Commands.php:223
+#: src/Cli/Commands.php:224
 msgid "WP-Cron active: runs only on page views, timing is imprecise. System cron recommended."
 msgstr ""
 
-#: src/Cli/Commands.php:232
+#: src/Cli/Commands.php:233
 msgid "Custom key REVIEW_CAPTAIN_ENCRYPTION_KEY is set."
 msgstr ""
 
-#: src/Cli/Commands.php:233
+#: src/Cli/Commands.php:234
 msgid "Credentials are encrypted with a key derived from the WordPress salts. Recommendation: set REVIEW_CAPTAIN_ENCRYPTION_KEY."
 msgstr ""
 
-#: src/Cli/Commands.php:234
+#: src/Cli/Commands.php:235
 msgid "REVIEW_CAPTAIN_ENCRYPTION_KEY is invalid (expected Base64 of exactly 32 bytes)."
 msgstr ""
 
-#: src/Cli/Commands.php:235
+#: src/Cli/Commands.php:236
 msgid "libsodium is not available."
 msgstr ""
 
-#: src/Cli/Commands.php:245
+#: src/Cli/Commands.php:246
 msgid "Unable to determine database version."
 msgstr ""
 
 #. translators: 1: vendor, 2: installed version, 3: minimum version
-#: src/Cli/Commands.php:248
+#: src/Cli/Commands.php:249
 msgid "Database %1$s %2$s (recommended minimum %3$s)."
 msgstr ""
 
-#: src/Cli/Commands.php:269
+#: src/Cli/Commands.php:270
 msgid "Generate test data only with WP_DEBUG or --yes."
 msgstr ""
 
 #. translators: 1: reviews, 2: jobs
-#: src/Cli/Commands.php:285
+#: src/Cli/Commands.php:286
 msgid "Created %1$d test reviews and %2$d test jobs."
 msgstr ""
 
 #. translators: %d: schema version
-#: src/Cli/Commands.php:304
+#: src/Cli/Commands.php:305
 msgid "Schema is at version %d."
 msgstr ""
 
-#: src/Cli/Commands.php:336
+#: src/Cli/Commands.php:337
 msgid "Unknown setting “%s”. Format: section.key, see “wp review-captain settings list”."
 msgstr ""
 
-#: src/Cli/Commands.php:349
+#: src/Cli/Commands.php:350
 msgid "Please name a user with --user=<ID|login> who may change the settings (capability review_captain_manage_settings)."
 msgstr ""
 
-#: src/Cli/Commands.php:355
+#: src/Cli/Commands.php:356
 msgid "The user lacks the permission for section “%s” (privacy: review_captain_manage_privacy, access: promote_users)."
 msgstr ""
 
-#: src/Cli/Commands.php:386
+#: src/Cli/Commands.php:387
 msgid "Unknown section."
 msgstr ""
 
-#: src/Cli/Commands.php:449
+#: src/Cli/Commands.php:450
 msgid "This value is set by the plugin and cannot be changed directly."
 msgstr ""
 
-#: src/Cli/Commands.php:453
+#: src/Cli/Commands.php:454
 msgid "This setting belongs to an extension and cannot be changed right now."
 msgstr ""
 
-#: src/Cli/Commands.php:463
+#: src/Cli/Commands.php:464
 msgid "Please give 1 or 0 (true/false, on/off, yes/no)."
 msgstr ""
 
-#: src/Cli/Commands.php:500
+#: src/Cli/Commands.php:501
 msgid "%1$s was not saved: %2$s"
 msgstr ""
 
-#: src/Cli/Commands.php:505
+#: src/Cli/Commands.php:506
 msgid "%s is unchanged."
 msgstr ""
 
-#: src/Cli/Commands.php:509
+#: src/Cli/Commands.php:510
 msgid "%1$s saved: %2$s"
 msgstr ""
 
-#: src/Cli/Commands.php:543
+#: src/Cli/Commands.php:544
 msgid "Give one or more sections or --all."
 msgstr ""
 
-#: src/Cli/Commands.php:549
+#: src/Cli/Commands.php:550
 msgid "Unknown section: %s"
 msgstr ""
 
-#: src/Cli/Commands.php:554
+#: src/Cli/Commands.php:555
 msgid "Reset only with --yes. Reviews, profiles and history stay unchanged; the previous state is backed up."
 msgstr ""
 
-#: src/Cli/Commands.php:565
+#: src/Cli/Commands.php:566
 msgid "Add-on settings only, which are kept on reset: %s"
 msgstr ""
 
-#: src/Cli/Commands.php:570
+#: src/Cli/Commands.php:571
 msgid "Skipped without permission: %s"
 msgstr ""
 
-#: src/Cli/Commands.php:573
+#: src/Cli/Commands.php:574
 msgid "Nothing was reset."
 msgstr ""
 
-#: src/Cli/Commands.php:577
+#: src/Cli/Commands.php:578
 msgid "Reset: %s. The previous state was backed up."
 msgstr ""
 
-#: src/Cli/Commands.php:608
+#: src/Cli/Commands.php:609
 msgid "File %s could not be written."
 msgstr ""
 
-#: src/Cli/Commands.php:612
+#: src/Cli/Commands.php:613
 msgid "Configuration exported to %s (without credentials)."
 msgstr ""
 
-#: src/Cli/Commands.php:631
+#: src/Cli/Commands.php:632
 msgid "Import file not found or not readable."
 msgstr ""
 
-#: src/Cli/Commands.php:638
+#: src/Cli/Commands.php:639
 msgid "The file is empty or larger than 200 KB."
 msgstr ""
 
-#: src/Cli/Commands.php:642
+#: src/Cli/Commands.php:643
 msgid "Apply the import only with --yes, or show a preview with --dry-run."
 msgstr ""
 
-#: src/Cli/Commands.php:652
+#: src/Cli/Commands.php:653
 msgid "Not a valid Review Captain configuration export, or unsupported version."
 msgstr ""
 
-#: src/Cli/Commands.php:680
+#: src/Cli/Commands.php:681
 msgid "Ignored without permission: %s"
 msgstr ""
 
-#: src/Cli/Commands.php:684
+#: src/Cli/Commands.php:685 src/Cli/Commands.php:851
 msgid "Dry run: %d changes, nothing saved."
 msgstr ""
 
-#: src/Cli/Commands.php:693
+#: src/Cli/Commands.php:694
 msgid "%d settings imported. The previous state was backed up."
+msgstr ""
+
+#: src/Cli/Commands.php:747
+msgid "Unknown country profile “%s”. Known: DE, AT, CH, EU, OTHER."
+msgstr ""
+
+#: src/Cli/Commands.php:814
+msgid "Apply the profile only with --yes, or show the changes with --dry-run."
+msgstr ""
+
+#: src/Cli/Commands.php:835
+msgid "Skipped (not in the profile, unchanged or without permission): %s"
+msgstr ""
+
+#: src/Cli/Commands.php:840
+msgid "The profile contains no changes compared to the current settings."
+msgstr ""
+
+#: src/Cli/Commands.php:847
+msgid "Not legally reviewed: %s"
+msgstr ""
+
+#: src/Cli/Commands.php:861
+msgid "%1$d settings changed by the country profile %2$s. The previous state was backed up."
 msgstr ""
 
 #: src/Connectors/ConnectorsModule.php:60
@@ -3894,7 +4062,7 @@ msgstr ""
 msgid "Invalid yes/no value (allowed: %s)."
 msgstr ""
 
-#: src/ImportExport/CsvImporter.php:611 src/Settings/SettingsSchema.php:578 src/Settings/SettingsSchema.php:598
+#: src/ImportExport/CsvImporter.php:611 src/Settings/SettingsSchema.php:593 src/Settings/SettingsSchema.php:613
 msgid "Invalid value."
 msgstr ""
 
@@ -4052,10 +4220,6 @@ msgstr ""
 
 #: src/ImportExport/ImportExportModule.php:355
 msgid "Code"
-msgstr ""
-
-#: src/ImportExport/ImportExportModule.php:355 src/Seo/SeoStatus.php:106
-msgid "Note"
 msgstr ""
 
 #: src/ImportExport/ImportExportModule.php:362
@@ -4835,6 +4999,110 @@ msgid_plural "Markup only from %d eligible reviews on the page; below that nothi
 msgstr[0] ""
 msgstr[1] ""
 
+#: src/Settings/CountryPresets.php:70
+msgid "Germany"
+msgstr ""
+
+#: src/Settings/CountryPresets.php:71
+msgid "Austria"
+msgstr ""
+
+#: src/Settings/CountryPresets.php:72
+msgid "Switzerland"
+msgstr ""
+
+#: src/Settings/CountryPresets.php:73
+msgid "EU (general)"
+msgstr ""
+
+#: src/Settings/CountryPresets.php:74
+msgid "Other countries"
+msgstr ""
+
+#: src/Settings/CountryPresets.php:87
+msgid "Empty = default text of the language file. No fixed wording until the text is legally released."
+msgstr ""
+
+#: src/Settings/CountryPresets.php:99
+msgid "Day.month.year, as usual in German-speaking countries."
+msgstr ""
+
+#: src/Settings/CountryPresets.php:100
+msgid "Empty = date format of WordPress."
+msgstr ""
+
+#: src/Settings/CountryPresets.php:101
+msgid "New reviews wait for moderation before they appear."
+msgstr ""
+
+#: src/Settings/CountryPresets.php:102
+msgid "Asks for consent to publication. A profile never switches it off."
+msgstr ""
+
+#: src/Settings/CountryPresets.php:106
+msgid "Built-in check without third parties. The form then needs JavaScript, so this row is not ticked by default."
+msgstr ""
+
+#: src/Settings/CountryPresets.php:107
+msgid "Tells visitors whether and how reviews are checked (transparency)."
+msgstr ""
+
+#: src/Settings/CountryPresets.php:110
+msgid "Position of the notice next to the list."
+msgstr ""
+
+#: src/Settings/CountryPresets.php:111
+msgid "The notice explains the levels; no extra label on every card."
+msgstr ""
+
+#: src/Settings/CountryPresets.php:116
+msgid "The star filter stays allowed and is disclosed by the filter notice."
+msgstr ""
+
+#: src/Settings/CountryPresets.php:118
+msgid "No Gravatar, so no transfer to a third party. A profile never switches it on."
+msgstr ""
+
+#: src/Settings/CountryPresets.php:119
+msgid "Shows the date itself instead of “3 days ago”."
+msgstr ""
+
+#: src/Settings/CountryPresets.php:120
+msgid "Proposal: remove the email address after 12 months (decision S9)."
+msgstr ""
+
+#: src/Settings/CountryPresets.php:121
+msgid "0 = published reviews stay until consent is withdrawn."
+msgstr ""
+
+#: src/Settings/CountryPresets.php:122
+msgid "Rejected submissions are deleted after this period."
+msgstr ""
+
+#: src/Settings/CountryPresets.php:123
+msgid "Earlier versions of corrected reviews are deleted after this period."
+msgstr ""
+
+#: src/Settings/CountryPresets.php:124
+msgid "Logs without content are deleted after this period."
+msgstr ""
+
+#: src/Settings/CountryPresets.php:125
+msgid "Proof of settings and role changes."
+msgstr ""
+
+#: src/Settings/CountryPresets.php:126
+msgid "Finished background tasks are deleted after this period."
+msgstr ""
+
+#: src/Settings/CountryPresets.php:127
+msgid "Platform reviews no longer confirmed by the source are deleted after this period."
+msgstr ""
+
+#: src/Settings/CountryPresets.php:128
+msgid "On an erasure request the review stays without personal data."
+msgstr ""
+
 #: src/Settings/SettingsSchema.php:49
 msgid "General"
 msgstr ""
@@ -4855,63 +5123,63 @@ msgstr ""
 msgid "Advanced"
 msgstr ""
 
-#: src/Settings/SettingsSchema.php:544
+#: src/Settings/SettingsSchema.php:559
 msgid "Please enter a whole number."
 msgstr ""
 
-#: src/Settings/SettingsSchema.php:560
+#: src/Settings/SettingsSchema.php:575
 msgid "Please choose one of the offered values."
 msgstr ""
 
-#: src/Settings/SettingsSchema.php:564
+#: src/Settings/SettingsSchema.php:579
 msgid "Please enter a time in the format HH:MM, e.g. 09:30."
 msgstr ""
 
-#: src/Settings/SettingsSchema.php:573
+#: src/Settings/SettingsSchema.php:588
 msgid "Please enter a valid email address or leave the field empty."
 msgstr ""
 
-#: src/Settings/SettingsSchema.php:584
+#: src/Settings/SettingsSchema.php:599
 msgid "Please enter a hex colour value like #e0a800 or leave the field empty."
 msgstr ""
 
-#: src/Settings/SettingsSchema.php:593
+#: src/Settings/SettingsSchema.php:608
 msgid "Please enter only valid email addresses, at most %s."
 msgstr ""
 
-#: src/Settings/SettingsSchema.php:606
+#: src/Settings/SettingsSchema.php:621
 msgid "Please shorten the text to at most %1$s characters (currently %2$s)."
 msgstr ""
 
-#: src/Settings/SettingsSchema.php:622
+#: src/Settings/SettingsSchema.php:637
 msgid "Allowed values are %1$s to %2$s."
 msgstr ""
 
-#: src/Settings/SettingsSchema.php:626
+#: src/Settings/SettingsSchema.php:641
 msgid "The value must be at least %s."
 msgstr ""
 
-#: src/Settings/SettingsSchema.php:629
+#: src/Settings/SettingsSchema.php:644
 msgid "The value may be at most %s."
 msgstr ""
 
-#: src/Settings/SettingsSchema.php:645
+#: src/Settings/SettingsSchema.php:660
 msgid "The minimum length must be smaller than the maximum length."
 msgstr ""
 
-#: src/Settings/SettingsSchema.php:651
+#: src/Settings/SettingsSchema.php:666
 msgid "Start and end of the sending window must not be the same."
 msgstr ""
 
-#: src/Settings/SettingsSchema.php:657
+#: src/Settings/SettingsSchema.php:672
 msgid "Start and end of the sync window must not be the same."
 msgstr ""
 
-#: src/Settings/SettingsSchema.php:663
+#: src/Settings/SettingsSchema.php:678
 msgid "The release of stuck tasks must take longer than the time budget per run."
 msgstr ""
 
-#: src/Settings/SettingsSchema.php:712
+#: src/Settings/SettingsSchema.php:727
 msgid "Type DELETE into the field below the switch to confirm. Without confirmation the data is kept on uninstall."
 msgstr ""
 
