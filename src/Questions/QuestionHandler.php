@@ -201,7 +201,7 @@ class QuestionHandler {
 		}
 		$d = WidgetDefinition::from_atts( is_array( $atts ) ? $atts : array(), 'qa' );
 		if ( ! $d->compatible || null === $d->context_type || null === $d->context_id ) {
-			return '<!-- Review Captain: Q&A benötigt v="1", context_type und context_id. -->';
+			return '<!-- Review Captain: Q&A needs v="1", context_type and context_id. -->';
 		}
 		++$this->instances;
 		$errors = array();

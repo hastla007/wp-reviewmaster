@@ -5395,3 +5395,12 @@ msgstr "Würde Besucher weniger als jetzt darüber informieren, wie Bewertungen 
 
 msgid "[hidden]"
 msgstr "[verborgen]"
+
+msgid "Please tick at least one value."
+msgstr "Bitte hake mindestens einen Wert an."
+
+msgid "Please confirm this, or untick the values that are not legally reviewed."
+msgstr "Bitte bestätige das oder entferne die Haken bei den rechtlich nicht geprüften Werten."
+
+msgid "Spam protection: the check could not be loaded. Please check your connection; it is tried again when you submit."
+msgstr "Spam-Schutz: Die Prüfung konnte nicht geladen werden. Bitte prüfe deine Verbindung; beim Absenden wird es erneut versucht."

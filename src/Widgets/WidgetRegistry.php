@@ -132,10 +132,10 @@ final class WidgetRegistry {
 	public function render( WidgetDefinition $definition ): string {
 		$this->boot();
 		if ( ! $definition->compatible ) {
-			return self::comment( sprintf( 'Review Captain: Widget-Vertragsversion "%s" wird nicht unterstützt.', $definition->version ) );
+			return self::comment( sprintf( 'Review Captain: widget contract version "%s" is not supported.', $definition->version ) );
 		}
 		if ( ! isset( $this->types[ $definition->type ] ) ) {
-			return self::comment( sprintf( 'Review Captain: unbekannter Widget-Typ "%s".', $definition->type ) );
+			return self::comment( sprintf( 'Review Captain: unknown widget type "%s".', $definition->type ) );
 		}
 		$out = ( $this->types[ $definition->type ]['render'] )( $definition );
 		return is_string( $out ) ? $out : '';

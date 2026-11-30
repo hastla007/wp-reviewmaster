@@ -53,6 +53,8 @@
 
 		function say( key ) {
 			if ( status ) {
+				// Only messages after submitting are announced; progress while filling in stays silent (P5-16).
+				status.setAttribute( 'aria-live', 'sending' === key || 'failed' === key ? 'polite' : 'off' );
 				status.textContent = i18n[ key ] || '';
 			}
 		}
@@ -92,7 +94,7 @@
 				running = null;
 			}, function ( err ) {
 				running = null;
-				say( 'failed' );
+				say( waiting ? 'failed' : 'failed_warm' );
 				throw err;
 			} );
 			return running;

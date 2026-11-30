@@ -305,10 +305,11 @@ final class PowCaptcha {
 				'endpoint' => admin_url( 'admin-ajax.php' ),
 				'action'   => self::AJAX_ACTION,
 				'i18n'     => array(
-					'working' => __( 'Spam protection: check running in the background …', 'review-captain' ),
-					'ready'   => __( 'Spam protection: ready to submit.', 'review-captain' ),
-					'sending' => __( 'Spam protection: finishing the check, the form will be sent shortly …', 'review-captain' ),
-					'failed'  => __( 'Spam protection: the check could not be loaded. Please check your connection and submit the form again.', 'review-captain' ),
+					'working'     => __( 'Spam protection: check running in the background …', 'review-captain' ),
+					'ready'       => __( 'Spam protection: ready to submit.', 'review-captain' ),
+					'sending'     => __( 'Spam protection: finishing the check, the form will be sent shortly …', 'review-captain' ),
+					'failed'      => __( 'Spam protection: the check could not be loaded. Please check your connection and submit the form again.', 'review-captain' ),
+					'failed_warm' => __( 'Spam protection: the check could not be loaded. Please check your connection; it is tried again when you submit.', 'review-captain' ),
 				),
 			)
 		);

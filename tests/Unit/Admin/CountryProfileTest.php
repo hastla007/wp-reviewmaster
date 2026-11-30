@@ -208,4 +208,22 @@ final class CountryProfileTest extends AdminTestCase {
 		$this->assertStringNotContainsString( 'rc-admin-profile-table', $html );
 		$this->assertSame( '', $this->settings()->get( 'general', 'country_profile' ) );
 	}
+
+	public function test_error_keeps_the_selection_and_marks_the_confirmation(): void {
+		$this->seed();
+		$this->login_with( Capabilities::MANAGE_SETTINGS, Capabilities::MANAGE_PRIVACY );
+		$this->post( 'country_profile', array( 'profile' => 'DE', 'rows' => array( 'privacy.retention_contact_days' ) ) );
+		$url = $this->run_handler( array( $this->page(), 'handle_country_profile' ) );
+		$this->assertStringContainsString( 'rows=privacy.retention_contact_days', $url, 'own selection comes back (P5-13)' );
+		$this->assertStringContainsString( '#rc-country-profile-form', $url );
+
+		$_GET = array( 'page' => SettingsPage::SLUG, 'tab' => 'general', 'country_profile' => 'DE', 'rows' => 'privacy.retention_contact_days', 'rc_notice' => 'country_profile_unconfirmed' );
+		ob_start();
+		$this->page()->render();
+		$html = (string) ob_get_clean();
+		$this->assertMatchesRegularExpression( '/value="privacy\.retention_contact_days" checked="checked"/', $html );
+		$this->assertDoesNotMatchRegularExpression( '/value="general\.date_format" checked/', $html, 'preselection does not come back' );
+		$this->assertStringContainsString( 'aria-invalid="true" aria-describedby="rc-country-profile-ack-error"', $html );
+		$this->assertStringContainsString( 'aria-describedby="rc-country-profile-help"', $html );
+	}
 }

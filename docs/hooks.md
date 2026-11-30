@@ -64,7 +64,7 @@ Anzahl: 66 Aufrufstellen, 63 Hooks.
 | `review_captain_setup_checklist_detected` | filter | `array<string, bool> $detected` – Detected steps | `src/Admin/SetupChecklist.php:112` |
 | `review_captain_show_pro_info` | filter | `bool $show` – Default: setting general.show_pro_hints (on); the Pro add-on returns | `src/Admin/DashboardPage.php:222` |
 | `review_captain_side_effect_free_job_prefixes` | filter | `self::SIDE_EFFECT_FREE_PREFIXES` | `src/Jobs/Runner.php:235` |
-| `review_captain_spam_checks_v1` | filter | `list<string> $reasons` – Reasons found so far (empty)<br>`array<string, mixed> $context` – Keys: form (review\|report\|question), provider (none\|pow), post (unslashed POST data) | `src/Security/PowCaptcha.php:237` |
+| `review_captain_spam_checks_v1` | filter | `list<string> $reasons` – Reasons found so far (empty)<br>`array<string, mixed> $context` – Keys: form (review\|report\|question), provider (none\|pow), post (unslashed POST data) | `src/Security/PowCaptcha.php:238` |
 | `review_captain_submission_hold_reasons` | filter | `list<string> $reasons` – Reasons found by the settings<br>`Review $review` – Review (not yet stored) | `src/Frontend/FormHandler.php:461` |
 | `review_captain_submission_incentivised` | filter | `bool $incentivised` – Default false<br>`Review $review` – Review (not yet stored) | `src/Frontend/FormHandler.php:429` |
 | `review_captain_sync_initial_status` | filter | `ReviewStatus $status` – Status (pending by default) | `src/Providers/SyncService.php:155` |
