@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace ReviewCaptain\Tests\Unit\Support;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use ReviewCaptain\Support\Requirements;
 
@@ -36,7 +37,7 @@ final class RequirementsTest extends TestCase {
 		);
 	}
 
-	/** @dataProvider servers */
+	#[DataProvider( 'servers' )]
 	public function test_check_db( string $info, string $vendor, string $version, ?bool $ok ): void {
 		$r = Requirements::check_db( $info );
 		$this->assertSame( $vendor, $r['vendor'] );
