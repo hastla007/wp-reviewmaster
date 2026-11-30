@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace ReviewCaptain\Tests\Unit\Workflow;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use ReviewCaptain\Domain\Origin;
 use ReviewCaptain\Domain\Platform;
 use ReviewCaptain\Domain\Review;
@@ -103,9 +104,7 @@ final class WorkflowServiceTest extends TestCase {
 		);
 	}
 
-	/**
-	 * @dataProvider bypass_attempts
-	 */
+	#[DataProvider( 'bypass_attempts' )]
 	public function test_workflow_cannot_bypass_moderation_consent_or_verification( string $field, mixed $value ): void {
 		$out = $this->wf()->create_draft( $this->draft( array( $field => $value ) ) );
 		$this->assertFalse( $out['success'] );
