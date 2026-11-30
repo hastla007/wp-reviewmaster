@@ -254,11 +254,11 @@ msgstr ""
 msgid "Feedback links"
 msgstr ""
 
-#: src/Admin/ConfigTransfer.php:280
+#: src/Admin/ConfigTransfer.php:291
 msgid "on"
 msgstr ""
 
-#: src/Admin/ConfigTransfer.php:280
+#: src/Admin/ConfigTransfer.php:291
 msgid "off"
 msgstr ""
 
@@ -294,11 +294,11 @@ msgstr ""
 msgid "No open corrections."
 msgstr ""
 
-#: src/Admin/CorrectionsPage.php:81 src/Admin/SettingsPage.php:1310 src/Admin/SettingsPage.php:1405
+#: src/Admin/CorrectionsPage.php:81 src/Admin/SettingsPage.php:1310 src/Admin/SettingsPage.php:1436
 msgid "Current"
 msgstr ""
 
-#: src/Admin/CorrectionsPage.php:81 src/Admin/SettingsPage.php:1405
+#: src/Admin/CorrectionsPage.php:81 src/Admin/SettingsPage.php:1436
 msgid "New"
 msgstr ""
 
@@ -556,7 +556,7 @@ msgstr ""
 msgid "No changes to settings or roles logged yet."
 msgstr ""
 
-#: src/Admin/DiagnosticsPage.php:442 src/Admin/SettingsPage.php:1405
+#: src/Admin/DiagnosticsPage.php:442 src/Admin/SettingsPage.php:1436
 msgid "Section"
 msgstr ""
 
@@ -730,7 +730,7 @@ msgid "No backup is available."
 msgstr ""
 
 #: src/Admin/Notices.php:63
-msgid "Country profile applied. The previous state was backed up and can be restored under “Advanced”. Changed settings:"
+msgid "Country profile applied. The previous settings were backed up and can be restored under “Advanced”; data deleted because of shorter retention periods cannot be restored. Changed settings:"
 msgstr ""
 
 #: src/Admin/Notices.php:64
@@ -2639,7 +2639,7 @@ msgstr ""
 msgid "Multisite: These settings apply only to this site. Each site in the network has its own settings, roles, and data; network administrators change them per site."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1184 src/Admin/SettingsPage.php:1373
+#: src/Admin/SettingsPage.php:1184 src/Admin/SettingsPage.php:1398
 msgid "Managed by an extension; cannot be changed right now."
 msgstr ""
 
@@ -2659,27 +2659,47 @@ msgstr ""
 msgid "released on %s"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1355
+#: src/Admin/SettingsPage.php:1358
+msgid "(default: %s)"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:1360
 msgid "(default)"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1370
-msgid "Needs the “Manage privacy” permission."
+#: src/Admin/SettingsPage.php:1372
+msgid "Data older than the new period is deleted at the next daily clean-up and cannot be restored."
 msgstr ""
 
 #: src/Admin/SettingsPage.php:1376
+msgid "Affected now: email addresses of %1$s reviews and %2$s product questions."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:1380
+msgid "Affected now: %s approved reviews."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:1395
+msgid "Needs the “Manage privacy” permission."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:1401
 msgid "Your own text is kept unless you tick this row."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1379
+#: src/Admin/SettingsPage.php:1404
 msgid "Would keep data longer or protect it less than now, so it is not ticked by default."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1403 src/Cli/Commands.php:662
+#: src/Admin/SettingsPage.php:1407
+msgid "Would tell visitors less about how reviews are checked than now, so it is not ticked by default."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:1434 src/Cli/Commands.php:662
 msgid "Not applied, previous values are kept: %1$s. %2$s"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1431
+#: src/Admin/SettingsPage.php:1462
 msgid "Backup from %s. Restoring backs up the current state first."
 msgstr ""
 
@@ -2783,7 +2803,7 @@ msgstr ""
 msgid "Apply"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1310 src/Admin/SettingsPage.php:1405 src/Seo/SeoStatus.php:71
+#: src/Admin/SettingsPage.php:1310 src/Admin/SettingsPage.php:1436 src/Seo/SeoStatus.php:71
 msgid "Setting"
 msgstr ""
 
@@ -2823,63 +2843,63 @@ msgstr ""
 msgid "Apply selected values"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1388
+#: src/Admin/SettingsPage.php:1419
 msgid "Export configuration"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1389
+#: src/Admin/SettingsPage.php:1420
 msgid "Downloads the settings as a JSON file – without credentials or personal data. Reviews are not included."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1392
+#: src/Admin/SettingsPage.php:1423
 msgid "Export with contact details"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1393
+#: src/Admin/SettingsPage.php:1424
 msgid "Includes the notification recipients, the brand name and the sender details in the file. Without the tick these fields are left out; an import then leaves them unchanged. Credentials are never exported."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1394
+#: src/Admin/SettingsPage.php:1425
 msgid "Download configuration"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1398
+#: src/Admin/SettingsPage.php:1429
 msgid "Import configuration"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1400
+#: src/Admin/SettingsPage.php:1431
 msgid "The following values will be changed. All other settings remain unchanged."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1413
+#: src/Admin/SettingsPage.php:1444
 msgid "Apply import"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1414
+#: src/Admin/SettingsPage.php:1445
 msgid "Discard"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1416
+#: src/Admin/SettingsPage.php:1447
 msgid "Upload an export or paste its contents. Before applying, you’ll see a preview of all changes; invalid values are corrected as when saving."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1419
+#: src/Admin/SettingsPage.php:1450
 msgid "File (JSON)"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1420
+#: src/Admin/SettingsPage.php:1451
 msgid "or paste contents"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1421
+#: src/Admin/SettingsPage.php:1452
 msgid "Show preview"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1425 src/Admin/SettingsPage.php:1434
+#: src/Admin/SettingsPage.php:1456 src/Admin/SettingsPage.php:1465
 msgid "Restore backup"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1427
+#: src/Admin/SettingsPage.php:1458
 msgid "No backup yet. One is created automatically before every import and reset."
 msgstr ""
 
@@ -3168,6 +3188,10 @@ msgstr ""
 
 #: src/Admin/WidgetsPage.php:200
 msgid "Copied"
+msgstr ""
+
+#: src/Audit/SettingsChanges.php:43
+msgid "[hidden]"
 msgstr ""
 
 #: src/Cli/CliModule.php:74
@@ -3691,104 +3715,104 @@ msgstr ""
 msgid "QR code for feedback: %s"
 msgstr ""
 
-#: src/Frontend/FormHandler.php:630
+#: src/Frontend/FormHandler.php:667
 msgid "Thank you! Your review is now visible."
 msgstr ""
 
-#: src/Frontend/FormHandler.php:631
+#: src/Frontend/FormHandler.php:668
 msgid "Thank you! Your review will be published after moderation."
 msgstr ""
 
-#: src/Frontend/FormHandler.php:656 src/Frontend/Renderer.php:586
+#: src/Frontend/FormHandler.php:693 src/Frontend/Renderer.php:586
 msgid "Reviews cannot be submitted at this time."
 msgstr ""
 
-#: src/Frontend/FormHandler.php:657
+#: src/Frontend/FormHandler.php:694
 msgid "Your session has expired. Please reload the page and submit the form again."
 msgstr ""
 
-#: src/Frontend/FormHandler.php:658 src/Questions/QuestionHandler.php:172
+#: src/Frontend/FormHandler.php:695 src/Questions/QuestionHandler.php:179
 msgid "The form was submitted too quickly. Please try again."
 msgstr ""
 
-#: src/Frontend/FormHandler.php:659 src/Questions/QuestionHandler.php:173
+#: src/Frontend/FormHandler.php:696 src/Questions/QuestionHandler.php:180
 msgid "The form has expired. Please reload the page."
 msgstr ""
 
-#: src/Frontend/FormHandler.php:660 src/Questions/QuestionHandler.php:174
+#: src/Frontend/FormHandler.php:697 src/Questions/QuestionHandler.php:181
 msgid "The form is invalid. Please reload the page."
 msgstr ""
 
-#: src/Frontend/FormHandler.php:661
+#: src/Frontend/FormHandler.php:698
 msgid "You have already submitted several reviews. Please try again later."
 msgstr ""
 
-#: src/Frontend/FormHandler.php:662
+#: src/Frontend/FormHandler.php:699
 msgid "Please select a rating from 1 to 5 stars."
 msgstr ""
 
-#: src/Frontend/FormHandler.php:663
+#: src/Frontend/FormHandler.php:700
 msgid "The title is too long (maximum 150 characters)."
 msgstr ""
 
-#: src/Frontend/FormHandler.php:664
+#: src/Frontend/FormHandler.php:701
 msgid "The review text is too short."
 msgstr ""
 
-#: src/Frontend/FormHandler.php:665
+#: src/Frontend/FormHandler.php:702
 msgid "The review text is too long."
 msgstr ""
 
-#: src/Frontend/FormHandler.php:666 src/Questions/QuestionHandler.php:178
+#: src/Frontend/FormHandler.php:703 src/Questions/QuestionHandler.php:185
 msgid "Please enter your name (maximum 100 characters)."
 msgstr ""
 
-#: src/Frontend/FormHandler.php:667
+#: src/Frontend/FormHandler.php:704
 msgid "Please enter a valid email address."
 msgstr ""
 
-#: src/Frontend/FormHandler.php:668
+#: src/Frontend/FormHandler.php:705
 msgid "A review cannot be submitted with this email address. Please use a different address."
 msgstr ""
 
-#: src/Frontend/FormHandler.php:669 src/Questions/QuestionHandler.php:180
+#: src/Frontend/FormHandler.php:706 src/Questions/QuestionHandler.php:187
 msgid "Please confirm your consent to publication."
 msgstr ""
 
-#: src/Frontend/FormHandler.php:670
+#: src/Frontend/FormHandler.php:707
 msgid "Your review could not be saved. Please try again later."
 msgstr ""
 
-#: src/Frontend/FormHandler.php:671
+#: src/Frontend/FormHandler.php:708
 msgid "You have already reviewed this product."
 msgstr ""
 
-#: src/Frontend/FormHandler.php:672
+#: src/Frontend/FormHandler.php:709
 msgid "Please review at least one product."
 msgstr ""
 
-#: src/Frontend/FormHandler.php:673
+#: src/Frontend/FormHandler.php:710
 msgid "Please select 1 to 5 stars for each reviewed product."
 msgstr ""
 
-#: src/Frontend/FormHandler.php:674
+#: src/Frontend/FormHandler.php:711
 msgid "The text for a reviewed product is too short."
 msgstr ""
 
-#: src/Frontend/FormHandler.php:675
+#: src/Frontend/FormHandler.php:712
 msgid "The text for a reviewed product is too long."
 msgstr ""
 
-#: src/Frontend/FormHandler.php:676
+#: src/Frontend/FormHandler.php:713
 msgid "Only customers with a confirmed purchase can leave a review here. Please log in with your customer account or open the link from your review invitation."
 msgstr ""
 
-#: src/Frontend/FormHandler.php:677
+#: src/Frontend/FormHandler.php:714
 msgid "There is no confirmed purchase for this review. Reviews are only possible here after a confirmed purchase or through the link from a review invitation."
 msgstr ""
 
 #. translators: %s: number of days
-#: src/Frontend/FormHandler.php:680
+#: src/Frontend/FormHandler.php:717
 msgid "Reviews are only possible here up to %s day after the purchase. Your purchase was longer ago."
 msgid_plural "Reviews are only possible here up to %s days after the purchase. Your purchase was longer ago."
 msgstr[0] ""
@@ -4751,31 +4775,31 @@ msgstr ""
 msgid "No providers are registered."
 msgstr ""
 
-#: src/Questions/QuestionHandler.php:170
+#: src/Questions/QuestionHandler.php:177
 msgid "Questions cannot be submitted at this time."
 msgstr ""
 
-#: src/Questions/QuestionHandler.php:171
+#: src/Questions/QuestionHandler.php:178
 msgid "Your session has expired. Please reload the page."
 msgstr ""
 
-#: src/Questions/QuestionHandler.php:175
+#: src/Questions/QuestionHandler.php:182
 msgid "You have already submitted several questions. Please try again later."
 msgstr ""
 
-#: src/Questions/QuestionHandler.php:177
+#: src/Questions/QuestionHandler.php:184
 msgid "Please write your question using %1$d to %2$d characters."
 msgstr ""
 
-#: src/Questions/QuestionHandler.php:179
+#: src/Questions/QuestionHandler.php:186
 msgid "The email address is invalid."
 msgstr ""
 
-#: src/Questions/QuestionHandler.php:181
+#: src/Questions/QuestionHandler.php:188
 msgid "Your question could not be saved. Please try again later."
 msgstr ""
 
-#: src/Questions/QuestionHandler.php:206
+#: src/Questions/QuestionHandler.php:213
 msgid "Thank you! Your question will be published after moderation."
 msgstr ""
 
@@ -4797,31 +4821,31 @@ msgstr ""
 msgid "Open on provider's site"
 msgstr ""
 
-#: src/Security/PowCaptcha.php:266
+#: src/Security/PowCaptcha.php:285
 msgid "Your input could not be verified. Please reload the page and submit the form again."
 msgstr ""
 
-#: src/Security/PowCaptcha.php:268
+#: src/Security/PowCaptcha.php:287
 msgid "The form could not be verified. Please enable JavaScript and submit the form again – the check runs unnoticed in your browser, without sending data to third parties."
 msgstr ""
 
-#: src/Security/PowCaptcha.php:288
+#: src/Security/PowCaptcha.php:307
 msgid "Spam protection: check running in the background …"
 msgstr ""
 
-#: src/Security/PowCaptcha.php:289
+#: src/Security/PowCaptcha.php:308
 msgid "Spam protection: ready to submit."
 msgstr ""
 
-#: src/Security/PowCaptcha.php:290
+#: src/Security/PowCaptcha.php:309
 msgid "Spam protection: finishing the check, the form will be sent shortly …"
 msgstr ""
 
-#: src/Security/PowCaptcha.php:291
+#: src/Security/PowCaptcha.php:310
 msgid "Spam protection: the check could not be loaded. Please check your connection and submit the form again."
 msgstr ""
 
-#: src/Security/PowCaptcha.php:314
+#: src/Security/PowCaptcha.php:333
 msgid "JavaScript is required to submit: an invisible spam protection computes briefly in your browser. No data is sent to third parties and no cookies are set."
 msgstr ""
 
@@ -4999,107 +5023,107 @@ msgid_plural "Markup only from %d eligible reviews on the page; below that nothi
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Settings/CountryPresets.php:70
+#: src/Settings/CountryPresets.php:72
 msgid "Germany"
 msgstr ""
 
-#: src/Settings/CountryPresets.php:71
+#: src/Settings/CountryPresets.php:73
 msgid "Austria"
 msgstr ""
 
-#: src/Settings/CountryPresets.php:72
+#: src/Settings/CountryPresets.php:74
 msgid "Switzerland"
 msgstr ""
 
-#: src/Settings/CountryPresets.php:73
+#: src/Settings/CountryPresets.php:75
 msgid "EU (general)"
 msgstr ""
 
-#: src/Settings/CountryPresets.php:74
+#: src/Settings/CountryPresets.php:76
 msgid "Other countries"
 msgstr ""
 
-#: src/Settings/CountryPresets.php:87
+#: src/Settings/CountryPresets.php:89
 msgid "Empty = default text of the language file. No fixed wording until the text is legally released."
 msgstr ""
 
-#: src/Settings/CountryPresets.php:99
+#: src/Settings/CountryPresets.php:101
 msgid "Day.month.year, as usual in German-speaking countries."
 msgstr ""
 
-#: src/Settings/CountryPresets.php:100
+#: src/Settings/CountryPresets.php:102
 msgid "Empty = date format of WordPress."
 msgstr ""
 
-#: src/Settings/CountryPresets.php:101
+#: src/Settings/CountryPresets.php:103
 msgid "New reviews wait for moderation before they appear."
 msgstr ""
 
-#: src/Settings/CountryPresets.php:102
+#: src/Settings/CountryPresets.php:104
 msgid "Asks for consent to publication. A profile never switches it off."
 msgstr ""
 
-#: src/Settings/CountryPresets.php:106
+#: src/Settings/CountryPresets.php:108
 msgid "Built-in check without third parties. The form then needs JavaScript, so this row is not ticked by default."
 msgstr ""
 
-#: src/Settings/CountryPresets.php:107
+#: src/Settings/CountryPresets.php:109
 msgid "Tells visitors whether and how reviews are checked (transparency)."
 msgstr ""
 
-#: src/Settings/CountryPresets.php:110
+#: src/Settings/CountryPresets.php:112
 msgid "Position of the notice next to the list."
 msgstr ""
 
-#: src/Settings/CountryPresets.php:111
+#: src/Settings/CountryPresets.php:113
 msgid "The notice explains the levels; no extra label on every card."
 msgstr ""
 
-#: src/Settings/CountryPresets.php:116
+#: src/Settings/CountryPresets.php:118
 msgid "The star filter stays allowed and is disclosed by the filter notice."
 msgstr ""
 
-#: src/Settings/CountryPresets.php:118
+#: src/Settings/CountryPresets.php:120
 msgid "No Gravatar, so no transfer to a third party. A profile never switches it on."
 msgstr ""
 
-#: src/Settings/CountryPresets.php:119
+#: src/Settings/CountryPresets.php:121
 msgid "Shows the date itself instead of “3 days ago”."
 msgstr ""
 
-#: src/Settings/CountryPresets.php:120
-msgid "Proposal: remove the email address after 12 months (decision S9)."
-msgstr ""
-
-#: src/Settings/CountryPresets.php:121
-msgid "0 = published reviews stay until consent is withdrawn."
-msgstr ""
-
 #: src/Settings/CountryPresets.php:122
-msgid "Rejected submissions are deleted after this period."
+msgid "Proposal: remove the email address after 12 months."
 msgstr ""
 
 #: src/Settings/CountryPresets.php:123
-msgid "Earlier versions of corrected reviews are deleted after this period."
+msgid "0 = published reviews stay until consent is withdrawn."
 msgstr ""
 
 #: src/Settings/CountryPresets.php:124
-msgid "Logs without content are deleted after this period."
+msgid "Rejected submissions are deleted after this period."
 msgstr ""
 
 #: src/Settings/CountryPresets.php:125
-msgid "Proof of settings and role changes."
+msgid "Earlier versions of corrected reviews are deleted after this period."
 msgstr ""
 
 #: src/Settings/CountryPresets.php:126
-msgid "Finished background tasks are deleted after this period."
+msgid "Logs without content are deleted after this period."
 msgstr ""
 
 #: src/Settings/CountryPresets.php:127
-msgid "Platform reviews no longer confirmed by the source are deleted after this period."
+msgid "Proof of settings and role changes."
 msgstr ""
 
 #: src/Settings/CountryPresets.php:128
+msgid "Finished background tasks are deleted after this period."
+msgstr ""
+
+#: src/Settings/CountryPresets.php:129
+msgid "Platform reviews no longer confirmed by the source are deleted after this period."
+msgstr ""
+
+#: src/Settings/CountryPresets.php:130
 msgid "On an erasure request the review stays without personal data."
 msgstr ""
 

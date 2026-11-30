@@ -70,10 +70,14 @@ switch ( $step ) {
 		echo 'seeded ', $s->seed_reviews( $n ), " reviews\n";
 		break;
 	case 'downgrade':
-		// Simulate an installation on schema v2: drop the v3 column/index, set the version back.
+		// Simulate an installation on schema v2: drop the v3 column/index, the v4 table and the
+		// v5 columns, set the version back (P6-11: the upgrade then runs every step up to v5).
 		$t = \ReviewCaptain\Install\Schema::table( 'reviews' );
 		$wpdb->query( "ALTER TABLE {$t} DROP INDEX status_sorted" );
 		$wpdb->query( "ALTER TABLE {$t} DROP COLUMN sorted_at" );
+		$wpdb->query( "ALTER TABLE {$t} DROP COLUMN incentivised, DROP COLUMN reply_body, DROP COLUMN reply_at" );
+		$wpdb->query( 'DROP TABLE IF EXISTS ' . \ReviewCaptain\Install\Schema::table( 'review_revisions' ) );
+		delete_option( 'review_captain_settings_version' );
 		update_option( 'review_captain_db_version', 2 );
 		echo "downgraded to v2\n";
 		break;
@@ -88,12 +92,19 @@ switch ( $step ) {
 		$nulls = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$t} WHERE sorted_at IS NULL" );
 		if ( 0 !== $nulls ) { $fail( "$nulls rows without sorted_at" ); }
 		if ( ! $wpdb->get_row( "SHOW INDEX FROM {$t} WHERE Key_name = 'status_sorted'" ) ) { $fail( 'index status_sorted missing' ); }
+		foreach ( array( 'incentivised', 'reply_body', 'reply_at' ) as $col ) {
+			if ( ! $wpdb->get_row( "SHOW COLUMNS FROM {$t} LIKE '{$col}'" ) ) { $fail( "column {$col} missing" ); }
+		}
+		$inc = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$t} WHERE incentivised IS NULL OR incentivised <> 0" );
+		if ( 0 !== $inc ) { $fail( "$inc rows with incentivised set by the upgrade" ); }
+		$rev = \ReviewCaptain\Install\Schema::table( 'review_revisions' );
+		if ( $rev !== $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $rev ) ) ) { $fail( 'table review_revisions missing' ); }
 		$plan = $wpdb->get_row( "EXPLAIN SELECT * FROM {$t} WHERE status = 'approved' ORDER BY sorted_at DESC, id DESC LIMIT 12", ARRAY_A );
 		echo 'explain key: ', $plan['key'] ?? 'NULL', "\n";
 		$log = WP_CONTENT_DIR . '/debug.log';
 		$bad = is_readable( $log ) ? preg_grep( '/review-captain|Review Captain|database error/i', file( $log ) ) : array();
 		if ( $bad ) { $fail( "debug.log:\n" . implode( '', array_slice( $bad, 0, 10 ) ) ); }
-		echo "PASS schema v", \ReviewCaptain\Install\Schema::VERSION, ", sorted_at filled, index present, clean debug.log\n";
+		echo "PASS schema v", \ReviewCaptain\Install\Schema::VERSION, ", sorted_at filled, index present, v4/v5 tables and columns present, clean debug.log\n";
 		break;
 }
 PHP

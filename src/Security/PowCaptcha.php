@@ -173,9 +173,29 @@ final class PowCaptcha {
 	/**
 	 * Remove expired single-use entries (daily maintenance). Returns the number removed.
 	 *
-	 * @param int $limit Highest number per run.
+	 * @param int $limit       Highest number per batch.
+	 * @param int $max_batches Highest number of batches per run.
 	 */
-	public static function purge_used( int $limit = 1000 ): int {
+	public static function purge_used( int $limit = 1000, int $max_batches = 50 ): int {
+		// Batches until nothing expired is left (or the run budget is used up), P4-9.
+		$total   = 0;
+		$batches = max( 1, $max_batches );
+		for ( $i = 0; $i < $batches; $i++ ) {
+			$removed = self::purge_batch( $limit );
+			$total  += $removed;
+			if ( $removed < $limit ) {
+				break;
+			}
+		}
+		return $total;
+	}
+
+	/**
+	 * One batch of purge_used().
+	 *
+	 * @param int $limit Highest number in this batch.
+	 */
+	private static function purge_batch( int $limit ): int {
 		global $wpdb;
 		if ( ! isset( $wpdb->options ) || ! is_string( $wpdb->options ) ) {
 			return 0;

@@ -205,4 +205,46 @@ final class CountryPresetsTest extends TestCase {
 			$doc['settings']
 		);
 	}
+
+	public function test_filter_cannot_remove_legal_weight_or_switch_the_notice_off(): void {
+		add_filter(
+			CountryPresets::FILTER,
+			static function ( array $profiles ): array {
+				$profiles['DE']['rows']['submissions.consent_text']['legal']    = false;
+				$profiles['DE']['rows']['display.verification_notice_show']     = array( 'value' => false, 'legal' => false );
+				$profiles['DE']['rows']['privacy.retention_logs_days']          = array( 'value' => 60, 'legal' => false, 'reviewed' => '2027-02-01' );
+				return $profiles;
+			}
+		);
+		$de = CountryPresets::get( 'DE' )['rows'];
+		$this->assertTrue( $de['submissions.consent_text']['legal'], 'built-in rows keep their legal weight (P3-12)' );
+		$this->assertTrue( CountryPresets::unreviewed( $de['submissions.consent_text'] ) );
+		$this->assertArrayNotHasKey( 'display.verification_notice_show', $de, 'the notice is never switched off by a profile' );
+		$this->assertSame( 60, $de['privacy.retention_logs_days']['value'] );
+		$this->assertTrue( $de['privacy.retention_logs_days']['legal'] );
+		$this->assertSame( '2027-02-01', $de['privacy.retention_logs_days']['reviewed'], 'release via reviewed still works' );
+	}
+
+	public function test_preview_holds_rows_that_weaken_transparency(): void {
+		update_option(
+			Settings::OPTION,
+			array(
+				'display' => array(
+					'allow_min_rating'             => false,
+					'show_unverified_label'        => true,
+					'verification_notice_position' => 'above',
+				),
+			)
+		);
+		$rows = array_column( (array) CountryPresets::preview( 'DE', ( new Settings() )->all() ), null, 'id' );
+		foreach ( array( 'display.allow_min_rating', 'display.show_unverified_label', 'display.verification_notice_position' ) as $id ) {
+			$this->assertTrue( $rows[ $id ]['changes'], $id );
+			$this->assertFalse( $rows[ $id ]['selected'], $id . ' is not ticked by default (P3-13)' );
+			$this->assertSame( 'weakens_transparency', $rows[ $id ]['held'], $id );
+		}
+		$this->assertTrue( CountryPresets::shortens_retention( 'privacy', 'retention_contact_days', 0, 365 ) );
+		$this->assertTrue( CountryPresets::shortens_retention( 'privacy', 'retention_rejected_days', 365, 90 ) );
+		$this->assertFalse( CountryPresets::shortens_retention( 'privacy', 'retention_rejected_days', 90, 365 ) );
+		$this->assertFalse( CountryPresets::shortens_retention( 'privacy', 'retention_approved_days', 90, 0 ) );
+	}
 }

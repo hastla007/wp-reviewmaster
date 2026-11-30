@@ -215,7 +215,7 @@ final class DiagnosticsPage {
 					continue;
 				}
 				[ $tab, $key ] = array_pad( explode( '.', (string) $change['field'], 2 ), 2, '' );
-				$changes[]     = SettingsFields::label( $tab, $key ) . ': ' . ConfigTransfer::display_value( $change['from'] ?? null ) . ' → ' . ConfigTransfer::display_value( $change['to'] ?? null );
+				$changes[]     = SettingsFields::label( $tab, $key ) . ': ' . \ReviewCaptain\Audit\SettingsChanges::display( $change['from'] ?? null ) . ' → ' . \ReviewCaptain\Audit\SettingsChanges::display( $change['to'] ?? null );
 			}
 			if ( ! $changes && isset( $context['capability'] ) ) {
 				$changes[] = (string) $context['capability'] . ': ' . ConfigTransfer::display_value( $context['from'] ?? null ) . ' → ' . ConfigTransfer::display_value( $context['roles'] ?? null );

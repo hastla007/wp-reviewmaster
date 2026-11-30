@@ -164,12 +164,6 @@ class FormHandler {
 			return $fail( array( $ts_error ) );
 		}
 
-		// SET-RC-11: proof-of-work check and external spam checks. Neutral message, nothing stored.
-		$spam = PowCaptcha::check( 'review', $post );
-		if ( null !== $spam ) {
-			return $fail( array( PowCaptcha::public_code( $spam ) ) );
-		}
-
 		$type = (string) ( $post['rc_context_type'] ?? '' );
 		$cid  = (string) ( $post['rc_context_id'] ?? '' );
 		if ( ! self::verify_context( $type, $cid, (string) ( $post['rc_context_sig'] ?? '' ) ) ) {
@@ -181,6 +175,16 @@ class FormHandler {
 		$limit = (int) $settings->get( 'submissions', 'rate_limit_per_hour', 5 );
 		if ( $this->rate_count() >= $limit || $this->rate_count( 'fails' ) >= 3 * $limit ) {
 			return $fail( array( 'rate_limited' ) );
+		}
+
+		// SET-RC-11: proof-of-work check and external spam checks. Neutral message, nothing stored.
+		// Only after the cheap context and rate checks, so rejected requests leave no single-use entry (P4-9).
+		$spam = PowCaptcha::check( 'review', $post );
+		// A correct but already used solution (double click, back button): only the replay of a
+		// stored submission is answered like the first time; nothing new is stored (P2-16).
+		$replay_only = PowCaptcha::REASON_REPLAYED === $spam;
+		if ( null !== $spam && ! $replay_only ) {
+			return $fail( array( PowCaptcha::public_code( $spam ) ) );
 		}
 
 		// Multi-product form (RC-123): signed list of context IDs, one review per rated context.
@@ -277,6 +281,13 @@ class FormHandler {
 		// Optional photo (RC-121): validated before anything is stored; single-context form only.
 		$photo = null;
 		$file  = isset( $files['rc_photo'] ) && is_array( $files['rc_photo'] ) ? $files['rc_photo'] : null;
+		if ( $replay_only ) {
+			$existing = $errors ? null : $this->find_replay( $settings, $post, $multi, $type, $cid, $rating, $title, $body, $email, $file );
+			if ( null !== $existing ) {
+				return $success( $existing, ReviewStatus::APPROVED === $existing->status ) + array( 'reviews' => array( $existing ) );
+			}
+			return $fail( array( PowCaptcha::public_code( PowCaptcha::REASON_REPLAYED ) ) );
+		}
 		if ( null !== $file && UPLOAD_ERR_NO_FILE !== (int) ( $file['error'] ?? UPLOAD_ERR_NO_FILE ) && null === $multi && $settings->get( 'submissions', 'photos_enabled', false ) ) {
 			$photo_error = PhotoStore::validate( $file, 1024 * (int) $settings->get( 'submissions', 'photo_max_kb', 2048 ), $this->require_upload );
 			if ( null !== $photo_error ) {
@@ -545,6 +556,32 @@ class FormHandler {
 	 */
 	public static function submission_key( string $email, string $type, string $cid ): string {
 		return hash_hmac( 'sha1', strtolower( trim( $email ) ) . '|' . $type . '|' . $cid, wp_salt( 'auth' ) );
+	}
+
+	/**
+	 * The stored review of a resent single-context submission (same form, same content), or null.
+	 *
+	 * @param \ReviewCaptain\Settings\Settings $settings Settings.
+	 * @param array<string, mixed>      $post     Unslashed POST data.
+	 * @param list<string>|null         $multi    Multi-product context IDs.
+	 * @param string                    $type     Context type.
+	 * @param string                    $cid      Context ID.
+	 * @param string                    $rating   Rating as posted.
+	 * @param string                    $title    Title.
+	 * @param string                    $body     Text.
+	 * @param string                    $email    Email address.
+	 * @param array<string, mixed>|null $file     Photo upload.
+	 */
+	private function find_replay( \ReviewCaptain\Settings\Settings $settings, array $post, ?array $multi, string $type, string $cid, string $rating, string $title, string $body, string $email, ?array $file ): ?Review {
+		if ( null !== $multi || ( $settings->get( 'submissions', 'multi_product_enabled', false ) && '' !== $type && '' !== $cid ) ) {
+			return null;
+		}
+		$photo_sum = '';
+		if ( null !== $file && UPLOAD_ERR_OK === (int) ( $file['error'] ?? UPLOAD_ERR_NO_FILE ) && $settings->get( 'submissions', 'photos_enabled', false ) && is_string( $file['tmp_name'] ?? null ) && is_readable( $file['tmp_name'] ) ) {
+			$photo_sum = (string) sha1_file( $file['tmp_name'] );
+		}
+		$key = self::replay_key( (string) ( $post['rc_ts'] ?? '' ), $email, $type, $cid, $rating . '|' . $title . '|' . $body . '|' . $photo_sum );
+		return $this->plugin->reviews()->find_by_submission_key( $key );
 	}
 
 	/**

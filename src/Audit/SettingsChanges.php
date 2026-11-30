@@ -26,7 +26,24 @@ final class SettingsChanges {
 	/**
 	 * Placeholder for values that are never logged.
 	 */
-	public const HIDDEN = '[verborgen]';
+	public const HIDDEN = '[hidden]';
+
+	/**
+	 * Marker of earlier entries (before the English source strings, SET-RC-14).
+	 */
+	public const HIDDEN_LEGACY = '[verborgen]';
+
+	/**
+	 * Display text of a logged value: the hidden marker is shown in the site language (P1-9).
+	 *
+	 * @param mixed $value Logged value.
+	 */
+	public static function display( mixed $value ): string {
+		if ( self::HIDDEN === $value || self::HIDDEN_LEGACY === $value ) {
+			return __( '[hidden]', 'review-captain' );
+		}
+		return \ReviewCaptain\Admin\ConfigTransfer::display_value( $value );
+	}
 
 	/**
 	 * Texts longer than this are shortened.

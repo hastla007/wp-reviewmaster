@@ -48,6 +48,8 @@
 		var running = null;
 		var expires = 0;
 		var waiting = false;
+		var disabled = false;
+		var sent = false;
 
 		function say( key ) {
 			if ( status ) {
@@ -56,6 +58,9 @@
 		}
 
 		function fresh() {
+			if ( disabled ) {
+				return true;
+			}
 			// A minute of margin so a solution does not expire on the way to the server.
 			return '' !== input.value && Date.now() / 1000 < expires - 60;
 		}
@@ -70,6 +75,11 @@
 			input.value = '';
 			say( 'working' );
 			running = fetchChallenge( scope ).then( function ( ch ) {
+				if ( null === ch ) {
+					disabled = true;
+					say( '' );
+					return;
+				}
 				return window.reviewCaptainPow.solve( ch ).then( function ( payload ) {
 					if ( ! payload ) {
 						throw new Error( 'unsolved' );
@@ -95,7 +105,13 @@
 		form.addEventListener( 'pointerdown', warm, { once: true } );
 
 		form.addEventListener( 'submit', function ( event ) {
+			if ( sent ) {
+				// Double click: the first POST is on its way (P2-16).
+				event.preventDefault();
+				return;
+			}
 			if ( fresh() ) {
+				sent = true;
 				return;
 			}
 			event.preventDefault();
@@ -106,11 +122,20 @@
 			say( 'sending' );
 			start().then( function () {
 				waiting = false;
+				sent = true;
 				// form.submit() skips this handler and keeps the normal POST navigation.
 				HTMLFormElement.prototype.submit.call( form );
 			}, function () {
 				waiting = false;
 			} );
+		} );
+		// Back button: a page restored from the browser cache must not reuse a spent solution.
+		window.addEventListener( 'pageshow', function ( event ) {
+			if ( event.persisted ) {
+				sent = false;
+				expires = 0;
+				input.value = '';
+			}
 		} );
 	}
 

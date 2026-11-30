@@ -182,7 +182,7 @@ final class SettingsAuditTest extends AdminTestCase {
 		$diag = new DiagnosticsPage( $this->plugin() );
 		$rows = $diag->settings_audit();
 		$this->assertCount( 1, $rows );
-		$this->assertSame( array( 'Brand or company name: – → [verborgen]' ), $rows[0]['changes'] );
+		$this->assertSame( array( 'Brand or company name: – → [hidden]' ), $rows[0]['changes'] );
 		$this->assertCount( 2, $diag->audit( 20 ) );
 		$this->assertCount( 1, $diag->audit( 20, true ) );
 
@@ -194,7 +194,7 @@ final class SettingsAuditTest extends AdminTestCase {
 		$diag->render();
 		$html = (string) ob_get_clean();
 		$this->assertStringContainsString( 'Changes (old → new)', $html );
-		$this->assertStringContainsString( 'Brand or company name: – → [verborgen]', $html );
+		$this->assertStringContainsString( 'Brand or company name: – → [hidden]', $html );
 		$this->assertStringNotContainsString( 'review.status_changed', $html );
 	}
 }

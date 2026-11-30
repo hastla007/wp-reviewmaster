@@ -1352,9 +1352,34 @@ final class SettingsPage {
 			return SettingsFields::choice_label( $tab, $key, $value );
 		}
 		if ( in_array( $field['type'] ?? '', array( 'string', 'textarea' ), true ) && '' === $value ) {
+			$defaults = \ReviewCaptain\Frontend\PublicTexts::defaults();
+			if ( isset( $defaults[ $tab . '.' . $key ] ) ) {
+				/* translators: %s: default wording of the language file */
+				return sprintf( __( '(default: %s)', 'review-captain' ), $defaults[ $tab . '.' . $key ] );
+			}
 			return __( '(default)', 'review-captain' );
 		}
 		return ConfigTransfer::display_value( $value );
+	}
+
+	/**
+	 * What a shorter retention period deletes at the next clean-up (P3-14): counts where available.
+	 *
+	 * @param string $key  privacy.* key.
+	 * @param int    $days Proposed period.
+	 */
+	private static function retention_note( string $key, int $days ): string {
+		$note = __( 'Data older than the new period is deleted at the next daily clean-up and cannot be restored.', 'review-captain' );
+		if ( 'retention_contact_days' === $key ) {
+			$count = \ReviewCaptain\Maintenance\Retention::preview( $days, 0 );
+			/* translators: 1: number of reviews, 2: number of product questions */
+			$note .= ' ' . sprintf( __( 'Affected now: email addresses of %1$s reviews and %2$s product questions.', 'review-captain' ), number_format_i18n( $count['contacts'] ), number_format_i18n( $count['questions'] ) );
+		} elseif ( 'retention_approved_days' === $key ) {
+			$count = \ReviewCaptain\Maintenance\Retention::preview( 0, $days );
+			/* translators: %s: number of reviews */
+			$note .= ' ' . sprintf( __( 'Affected now: %s approved reviews.', 'review-captain' ), number_format_i18n( $count['approved'] ) );
+		}
+		return $note;
 	}
 
 	/**
@@ -1377,6 +1402,12 @@ final class SettingsPage {
 		}
 		if ( 'weakens_privacy' === $row['held'] ) {
 			return __( 'Would keep data longer or protect it less than now, so it is not ticked by default.', 'review-captain' );
+		}
+		if ( 'weakens_transparency' === $row['held'] ) {
+			return __( 'Would tell visitors less about how reviews are checked than now, so it is not ticked by default.', 'review-captain' );
+		}
+		if ( CountryPresets::shortens_retention( $row['tab'], $row['key'], $row['current'], $row['proposed'] ) ) {
+			return self::retention_note( $row['key'], (int) $row['proposed'] );
 		}
 		return '';
 	}
