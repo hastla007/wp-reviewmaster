@@ -484,7 +484,12 @@ final class SettingsPage {
 			View::redirect( Notices::url( self::tab_url( $tab ), 'saved_invalid', $result['invalid'] ) );
 			return;
 		}
-		View::redirect( Notices::url( self::tab_url( $tab ), $result['changed'] ? 'saved' : 'unchanged' ) );
+		$code = $result['changed'] ? 'saved' : 'unchanged';
+		if ( in_array( 'submissions.captcha_provider', $result['changed'], true ) ) {
+			// Cached pages keep the old form until the page cache is cleared (P2-17).
+			$code = 'saved_captcha_cache';
+		}
+		View::redirect( Notices::url( self::tab_url( $tab ), $code ) );
 	}
 
 	/**
@@ -1485,6 +1490,21 @@ final class SettingsPage {
 		}
 		/* translators: %s: date */
 		echo '<p>' . esc_html( sprintf( __( 'Backup from %s. Restoring backs up the current state first.', 'review-captain' ), View::date( (string) $backup['created_at'], true ) ) ) . '</p>';
+		// P3-11: show what a restore would change before it is done.
+		$diff = (array) $this->transfer()->rollback_preview();
+		if ( ! $diff ) {
+			echo '<p>' . esc_html__( 'The backup matches the current settings; restoring would change nothing.', 'review-captain' ) . '</p>';
+		} else {
+			$tabs = SettingsSchema::tabs();
+			/* translators: %s: number of settings */
+			echo '<details class="rc-admin-rollback-preview"><summary>' . esc_html( sprintf( _n( 'Restoring changes %s setting – show', 'Restoring changes %s settings – show', count( $diff ), 'review-captain' ), number_format_i18n( count( $diff ) ) ) ) . '</summary>';
+			echo '<table class="widefat striped rc-admin-diff"><caption class="screen-reader-text">' . esc_html__( 'Settings changed by restoring the backup', 'review-captain' ) . '</caption><thead><tr><th scope="col">' . esc_html__( 'Section', 'review-captain' ) . '</th><th scope="col">' . esc_html__( 'Setting', 'review-captain' ) . '</th><th scope="col">' . esc_html__( 'Current', 'review-captain' ) . '</th><th scope="col">' . esc_html__( 'Backup', 'review-captain' ) . '</th></tr></thead><tbody>';
+			foreach ( $diff as $row ) {
+				[ $tab, $key ] = array_pad( explode( '.', (string) $row['field'], 2 ), 2, '' );
+				echo '<tr><td>' . esc_html( $tabs[ $tab ] ?? $tab ) . '</td><td>' . esc_html( SettingsFields::label( $tab, $key ) ) . '</td><td>' . esc_html( \ReviewCaptain\Audit\SettingsChanges::display( $row['from'] ) ) . '</td><td><strong>' . esc_html( \ReviewCaptain\Audit\SettingsChanges::display( $row['to'] ) ) . '</strong></td></tr>';
+			}
+			echo '</tbody></table></details>';
+		}
 		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
 		echo View::form_fields( 'rollback_settings' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		echo '<p><button type="submit" class="button">' . esc_html__( 'Restore backup', 'review-captain' ) . '</button></p></form>';

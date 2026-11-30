@@ -5404,3 +5404,20 @@ msgstr "Bitte bestätige das oder entferne die Haken bei den rechtlich nicht gep
 
 msgid "Spam protection: the check could not be loaded. Please check your connection; it is tried again when you submit."
 msgstr "Spam-Schutz: Die Prüfung konnte nicht geladen werden. Bitte prüfe deine Verbindung; beim Absenden wird es erneut versucht."
+
+msgid "Settings saved. The spam protection changed: please clear the page cache (caching plugin, server or CDN), so that cached pages show the forms with the new setting."
+msgstr "Einstellungen gespeichert. Der Spam-Schutz wurde geändert: Bitte leere den Seiten-Cache (Cache-Plugin, Server oder CDN), damit zwischengespeicherte Seiten die Formulare mit der neuen Einstellung zeigen."
+
+msgid "The backup matches the current settings; restoring would change nothing."
+msgstr "Die Sicherung entspricht den aktuellen Einstellungen; Wiederherstellen würde nichts ändern."
+
+msgid "Settings changed by restoring the backup"
+msgstr "Einstellungen, die das Wiederherstellen der Sicherung ändert"
+
+msgid "Backup"
+msgstr "Sicherung"
+
+msgid "Restoring changes %s setting – show"
+msgid_plural "Restoring changes %s settings – show"
+msgstr[0] "Wiederherstellen ändert %s Einstellung – anzeigen"
+msgstr[1] "Wiederherstellen ändert %s Einstellungen – anzeigen"

@@ -234,7 +234,7 @@ msgstr ""
 msgid "Sources & profiles"
 msgstr ""
 
-#: src/Admin/AdminModule.php:108 src/Admin/DiagnosticsPage.php:461 src/Admin/SettingsPage.php:830
+#: src/Admin/AdminModule.php:108 src/Admin/DiagnosticsPage.php:461 src/Admin/SettingsPage.php:835
 msgid "Settings"
 msgstr ""
 
@@ -254,11 +254,11 @@ msgstr ""
 msgid "Feedback links"
 msgstr ""
 
-#: src/Admin/ConfigTransfer.php:291
+#: src/Admin/ConfigTransfer.php:330
 msgid "on"
 msgstr ""
 
-#: src/Admin/ConfigTransfer.php:291
+#: src/Admin/ConfigTransfer.php:330
 msgid "off"
 msgstr ""
 
@@ -274,7 +274,7 @@ msgstr ""
 msgid "The review has been changed in the meantime or the correction is no longer open. Please reload."
 msgstr ""
 
-#: src/Admin/CorrectionsPage.php:72 src/Admin/DashboardPage.php:66 src/Admin/DiagnosticsPage.php:311 src/Admin/FeedbackPage.php:36 src/Admin/QuestionsPage.php:59 src/Admin/ReviewsPage.php:42 src/Admin/SettingsPage.php:816 src/Admin/SourcesPage.php:36 src/Admin/WidgetsPage.php:139 src/ImportExport/ImportExportModule.php:144
+#: src/Admin/CorrectionsPage.php:72 src/Admin/DashboardPage.php:66 src/Admin/DiagnosticsPage.php:311 src/Admin/FeedbackPage.php:36 src/Admin/QuestionsPage.php:59 src/Admin/ReviewsPage.php:42 src/Admin/SettingsPage.php:821 src/Admin/SourcesPage.php:36 src/Admin/WidgetsPage.php:139 src/ImportExport/ImportExportModule.php:144
 msgid "You do not have permission to do this."
 msgstr ""
 
@@ -294,11 +294,11 @@ msgstr ""
 msgid "No open corrections."
 msgstr ""
 
-#: src/Admin/CorrectionsPage.php:81 src/Admin/SettingsPage.php:1331 src/Admin/SettingsPage.php:1461 src/Admin/SettingsPage.php:1338
+#: src/Admin/CorrectionsPage.php:81 src/Admin/SettingsPage.php:1336 src/Admin/SettingsPage.php:1466 src/Admin/SettingsPage.php:1501 src/Admin/SettingsPage.php:1343
 msgid "Current"
 msgstr ""
 
-#: src/Admin/CorrectionsPage.php:81 src/Admin/SettingsPage.php:1461
+#: src/Admin/CorrectionsPage.php:81 src/Admin/SettingsPage.php:1466
 msgid "New"
 msgstr ""
 
@@ -556,7 +556,7 @@ msgstr ""
 msgid "No changes to settings or roles logged yet."
 msgstr ""
 
-#: src/Admin/DiagnosticsPage.php:442 src/Admin/SettingsPage.php:1461
+#: src/Admin/DiagnosticsPage.php:442 src/Admin/SettingsPage.php:1466 src/Admin/SettingsPage.php:1501
 msgid "Section"
 msgstr ""
 
@@ -669,7 +669,7 @@ msgstr ""
 msgid "QR code not available."
 msgstr ""
 
-#: src/Admin/FeedbackPage.php:75 src/Admin/ReviewsPage.php:249 src/Admin/ReviewsPage.php:351 src/Admin/SettingsPage.php:1299 src/Admin/WidgetsPage.php:189
+#: src/Admin/FeedbackPage.php:75 src/Admin/ReviewsPage.php:249 src/Admin/ReviewsPage.php:351 src/Admin/SettingsPage.php:1304 src/Admin/WidgetsPage.php:189
 msgid "Profile"
 msgstr ""
 
@@ -677,7 +677,7 @@ msgstr ""
 msgid "Settings saved."
 msgstr ""
 
-#: src/Admin/Notices.php:49 src/Admin/SettingsPage.php:970
+#: src/Admin/Notices.php:49 src/Admin/SettingsPage.php:975
 msgid "Some values were not saved because they are invalid. All other changes are saved. Please check:"
 msgstr ""
 
@@ -686,270 +686,274 @@ msgid "No changes – nothing was saved."
 msgstr ""
 
 #: src/Admin/Notices.php:51
-msgid "You do not have permission for this section. Nothing was saved."
+msgid "Settings saved. The spam protection changed: please clear the page cache (caching plugin, server or CDN), so that cached pages show the forms with the new setting."
 msgstr ""
 
 #: src/Admin/Notices.php:52
-msgid "Settings have been reset to defaults. Reviews, profiles, and history remain unchanged. The previous state was backed up."
+msgid "You do not have permission for this section. Nothing was saved."
 msgstr ""
 
 #: src/Admin/Notices.php:53
-msgid "Please confirm the action using the checkbox."
+msgid "Settings have been reset to defaults. Reviews, profiles, and history remain unchanged. The previous state was backed up."
 msgstr ""
 
 #: src/Admin/Notices.php:54
-msgid "Preview created. Check the changes and confirm the import."
+msgid "Please confirm the action using the checkbox."
 msgstr ""
 
 #: src/Admin/Notices.php:55
+msgid "Preview created. Check the changes and confirm the import."
+msgstr ""
+
+#: src/Admin/Notices.php:56
 msgid "The file could not be imported: not a valid Review Captain configuration export or unsupported version."
 msgstr ""
 
-#: src/Admin/Notices.php:56 src/Cli/Commands.php:674
+#: src/Admin/Notices.php:57 src/Cli/Commands.php:674
 msgid "The import contains no changes compared to the current settings."
 msgstr ""
 
-#: src/Admin/Notices.php:57
+#: src/Admin/Notices.php:58
 msgid "The import preview has expired. Please upload the file again."
 msgstr ""
 
-#: src/Admin/Notices.php:58
+#: src/Admin/Notices.php:59
 msgid "Configuration imported. The previous state was backed up and can be restored. Credentials may need to be reconnected."
 msgstr ""
 
-#: src/Admin/Notices.php:59
+#: src/Admin/Notices.php:60
 msgid "Import discarded. Nothing was changed."
 msgstr ""
 
-#: src/Admin/Notices.php:60
+#: src/Admin/Notices.php:61
 msgid "The backed-up settings have been restored."
 msgstr ""
 
-#: src/Admin/Notices.php:61
+#: src/Admin/Notices.php:62
 msgid "No backup is available."
 msgstr ""
 
-#: src/Admin/Notices.php:63
+#: src/Admin/Notices.php:64
 msgid "Country profile applied. The previous settings were backed up and can be restored under “Advanced”; data deleted because of shorter retention periods cannot be restored. Changed settings:"
 msgstr ""
 
-#: src/Admin/Notices.php:64
+#: src/Admin/Notices.php:65
 msgid "Nothing was changed: the selected values already match or may not be changed by you."
 msgstr ""
 
-#: src/Admin/Notices.php:65
+#: src/Admin/Notices.php:66
 msgid "Nothing was applied: please tick at least one value."
 msgstr ""
 
-#: src/Admin/Notices.php:66
+#: src/Admin/Notices.php:67
 msgid "Nothing was applied: please confirm that you have noted the values that are not legally reviewed, or untick them."
 msgstr ""
 
-#: src/Admin/Notices.php:67
+#: src/Admin/Notices.php:68
 msgid "Unknown country profile."
 msgstr ""
 
-#: src/Admin/Notices.php:68
+#: src/Admin/Notices.php:69
 msgid "Entry created."
 msgstr ""
 
-#: src/Admin/Notices.php:69
+#: src/Admin/Notices.php:70
 msgid "Changes saved."
 msgstr ""
 
-#: src/Admin/Notices.php:70
+#: src/Admin/Notices.php:71
 msgid "No changes."
 msgstr ""
 
-#: src/Admin/Notices.php:71
+#: src/Admin/Notices.php:72
 msgid "The entry was not saved. Please check:"
 msgstr ""
 
-#: src/Admin/Notices.php:72 src/Admin/ReviewsPage.php:51
+#: src/Admin/Notices.php:73 src/Admin/ReviewsPage.php:51
 msgid "The entry was not found."
 msgstr ""
 
-#: src/Admin/Notices.php:73
+#: src/Admin/Notices.php:74
 msgid "The entry has since been changed by someone else. Your changes were not saved – please check the current state and save again."
 msgstr ""
 
-#: src/Admin/Notices.php:74
+#: src/Admin/Notices.php:75
 msgid "Tags saved."
 msgstr ""
 
-#: src/Admin/Notices.php:75
+#: src/Admin/Notices.php:76
 msgid "Photo deleted."
 msgstr ""
 
-#: src/Admin/Notices.php:76
+#: src/Admin/Notices.php:77
 msgid "Question updated."
 msgstr ""
 
-#: src/Admin/Notices.php:77
+#: src/Admin/Notices.php:78
 msgid "The question was not changed (not found or changed in the meantime)."
 msgstr ""
 
-#: src/Admin/Notices.php:78
+#: src/Admin/Notices.php:79
 msgid "Feedback link created."
 msgstr ""
 
-#: src/Admin/Notices.php:79
+#: src/Admin/Notices.php:80
 msgid "The feedback link was not created. Please check:"
 msgstr ""
 
-#: src/Admin/Notices.php:80
+#: src/Admin/Notices.php:81
 msgid "Feedback link deleted."
 msgstr ""
 
-#: src/Admin/Notices.php:81
+#: src/Admin/Notices.php:82
 msgid "Status changed."
 msgstr ""
 
-#: src/Admin/Notices.php:82
+#: src/Admin/Notices.php:83
 msgid "This status change is not allowed or the entry has been changed in the meantime."
 msgstr ""
 
-#: src/Admin/Notices.php:83
+#: src/Admin/Notices.php:84
 msgid "Please provide a reason for rejecting or archiving."
 msgstr ""
 
-#: src/Admin/Notices.php:84
+#: src/Admin/Notices.php:85
 msgid "Bulk action completed. Changed entries:"
 msgstr ""
 
-#: src/Admin/Notices.php:85
+#: src/Admin/Notices.php:86
 msgid "No entries changed (nothing selected or status change not allowed)."
 msgstr ""
 
-#: src/Admin/Notices.php:86
+#: src/Admin/Notices.php:87
 msgid "Profile saved."
 msgstr ""
 
-#: src/Admin/Notices.php:87
+#: src/Admin/Notices.php:88
 msgid "The profile was not saved. Please check:"
 msgstr ""
 
-#: src/Admin/Notices.php:88
+#: src/Admin/Notices.php:89
 msgid "Profile deleted. Assigned reviews are kept."
 msgstr ""
 
-#: src/Admin/Notices.php:89
+#: src/Admin/Notices.php:90
 msgid "Setup step updated."
 msgstr ""
 
-#: src/Admin/Notices.php:100
+#: src/Admin/Notices.php:101
 msgid "Platform missing"
 msgstr ""
 
-#: src/Admin/Notices.php:101
+#: src/Admin/Notices.php:102
 msgid "Original rating missing"
 msgstr ""
 
-#: src/Admin/Notices.php:102
+#: src/Admin/Notices.php:103
 msgid "Text missing"
 msgstr ""
 
-#: src/Admin/Notices.php:103
+#: src/Admin/Notices.php:104
 msgid "Date missing or invalid"
 msgstr ""
 
-#: src/Admin/Notices.php:104
+#: src/Admin/Notices.php:105
 msgid "Profile/original link missing"
 msgstr ""
 
-#: src/Admin/Notices.php:105
+#: src/Admin/Notices.php:106
 msgid "Link must start with https://"
 msgstr ""
 
-#: src/Admin/Notices.php:106
+#: src/Admin/Notices.php:107
 msgid "Source attribution missing"
 msgstr ""
 
-#: src/Admin/Notices.php:107
+#: src/Admin/Notices.php:108
 msgid "Name missing"
 msgstr ""
 
-#: src/Admin/Notices.php:108
+#: src/Admin/Notices.php:109
 msgid "Rating is outside the scale"
 msgstr ""
 
-#: src/Admin/Notices.php:109
+#: src/Admin/Notices.php:110
 msgid "Invalid scale"
 msgstr ""
 
-#: src/Admin/Notices.php:110
+#: src/Admin/Notices.php:111
 msgid "Text or rating missing"
 msgstr ""
 
-#: src/Admin/Notices.php:111
+#: src/Admin/Notices.php:112
 msgid "Invalid context"
 msgstr ""
 
-#: src/Admin/Notices.php:112
+#: src/Admin/Notices.php:113
 msgid "Testimonials are always site-owned"
 msgstr ""
 
-#: src/Admin/Notices.php:113
+#: src/Admin/Notices.php:114
 msgid "Verification does not match the source"
 msgstr ""
 
-#: src/Admin/Notices.php:114
+#: src/Admin/Notices.php:115
 msgid "Replies to platform reviews are not possible here"
 msgstr ""
 
-#: src/Admin/Notices.php:115
+#: src/Admin/Notices.php:116
 msgid "Reply is too long (at most 5000 characters)"
 msgstr ""
 
-#: src/Admin/Notices.php:116
+#: src/Admin/Notices.php:117
 msgid "Label missing"
 msgstr ""
 
-#: src/Admin/Notices.php:117
+#: src/Admin/Notices.php:118
 msgid "Invalid platform"
 msgstr ""
 
-#: src/Admin/Notices.php:118
+#: src/Admin/Notices.php:119
 msgid "Profile URL must start with https://"
 msgstr ""
 
-#: src/Admin/Notices.php:119
+#: src/Admin/Notices.php:120
 msgid "“Leave a review” link must start with https://"
 msgstr ""
 
-#: src/Admin/Notices.php:120
+#: src/Admin/Notices.php:121
 msgid "Enter at least one URL"
 msgstr ""
 
-#: src/Admin/Notices.php:121
+#: src/Admin/Notices.php:122
 msgid "Saving failed"
 msgstr ""
 
-#: src/Admin/Notices.php:122
+#: src/Admin/Notices.php:123
 msgid "Reason missing"
 msgstr ""
 
-#: src/Admin/Notices.php:123
+#: src/Admin/Notices.php:124
 msgid "Label missing or too long (maximum 80 characters)"
 msgstr ""
 
-#: src/Admin/Notices.php:124
+#: src/Admin/Notices.php:125
 msgid "Profile not found or has no https review link"
 msgstr ""
 
-#: src/Admin/Notices.php:125
+#: src/Admin/Notices.php:126
 msgid "Target page must be an https address on this site"
 msgstr ""
 
-#: src/Admin/Notices.php:126
+#: src/Admin/Notices.php:127
 msgid "WhatsApp number: 8–15 digits in international format without a leading 0"
 msgstr ""
 
-#: src/Admin/Notices.php:127
+#: src/Admin/Notices.php:128
 msgid "WhatsApp text is too long (maximum 300 characters)"
 msgstr ""
 
-#: src/Admin/Notices.php:128
+#: src/Admin/Notices.php:129
 msgid "Maximum number of feedback links reached"
 msgstr ""
 
@@ -1333,7 +1337,7 @@ msgstr ""
 msgid "Original link"
 msgstr ""
 
-#: src/Admin/ReviewsPage.php:374 src/Admin/SettingsPage.php:912
+#: src/Admin/ReviewsPage.php:374 src/Admin/SettingsPage.php:917
 msgid "Save changes"
 msgstr ""
 
@@ -2426,7 +2430,7 @@ msgstr ""
 msgid "Uninstall"
 msgstr ""
 
-#: src/Admin/SettingsFields.php:201 src/Admin/SettingsPage.php:989 src/Admin/SettingsPage.php:991
+#: src/Admin/SettingsFields.php:201 src/Admin/SettingsPage.php:994 src/Admin/SettingsPage.php:996
 msgid "Rights per role"
 msgstr ""
 
@@ -2595,346 +2599,364 @@ msgstr ""
 msgid "More features in Review Captain Pro"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:848
+#: src/Admin/SettingsPage.php:853
 msgid "Only users who can assign user roles can change roles."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:848
+#: src/Admin/SettingsPage.php:853
 msgid "Only users with the “Manage privacy” permission can change these settings."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:896
+#: src/Admin/SettingsPage.php:901
 msgid "More options"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1013 src/Cli/Commands.php:496
+#: src/Admin/SettingsPage.php:1018 src/Cli/Commands.php:496
 msgid "%1$s: %2$s"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1043
+#: src/Admin/SettingsPage.php:1048
 msgid "Always applies: at most one invitation per actual experience and recipient, no sending without known consent, unsubscribes block any further invitation, no filtering by satisfaction."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1046
+#: src/Admin/SettingsPage.php:1051
 msgid "These values only take effect when a source is synced automatically (Review Captain Pro or a connector). Manage profiles and links under “Sources & profiles”."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1049
+#: src/Admin/SettingsPage.php:1054
 msgid "Default for new widgets. Source attribution for external reviews is always shown and cannot be turned off."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1052
+#: src/Admin/SettingsPage.php:1057
 msgid "Consent to publication is not requested. Make sure the legal basis is covered another way."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1055
+#: src/Admin/SettingsPage.php:1060
 msgid "WP-Cron is disabled. Set up a server cron, e.g. “wp cron event run --due-now” every 5 minutes."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1071
+#: src/Admin/SettingsPage.php:1076
 msgid "No retention period is set for the email addresses of reviews and product questions; they are stored without a time limit. New installations remove them after 365 days. Please have the right period reviewed legally."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1079
+#: src/Admin/SettingsPage.php:1084
 msgid "Multisite: These settings apply only to this site. Each site in the network has its own settings, roles, and data; network administrators change them per site."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1191 src/Admin/SettingsPage.php:1423
+#: src/Admin/SettingsPage.php:1196 src/Admin/SettingsPage.php:1428
 msgid "Managed by an extension; cannot be changed right now."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1250
+#: src/Admin/SettingsPage.php:1255
 msgid "Confirmed on %s. Deleting the plugin removes all Review Captain data of this site."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1295
+#: src/Admin/SettingsPage.php:1300
 msgid "Last applied: %1$s (%2$s) on %3$s. Values may have been changed since."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1323
+#: src/Admin/SettingsPage.php:1328
 msgid "Proposal: %s"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1344 src/Cli/Commands.php:711
+#: src/Admin/SettingsPage.php:1349 src/Cli/Commands.php:711
 msgid "released on %s"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1383
+#: src/Admin/SettingsPage.php:1388
 msgid "(default: %s)"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1385
+#: src/Admin/SettingsPage.php:1390
 msgid "(default)"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1397
+#: src/Admin/SettingsPage.php:1402
 msgid "Data older than the new period is deleted at the next daily clean-up and cannot be restored."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1401
+#: src/Admin/SettingsPage.php:1406
 msgid "Affected now: email addresses of %1$s reviews and %2$s product questions."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1405
+#: src/Admin/SettingsPage.php:1410
 msgid "Affected now: %s approved reviews."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1420
+#: src/Admin/SettingsPage.php:1425
 msgid "Needs the “Manage privacy” permission."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1426
+#: src/Admin/SettingsPage.php:1431
 msgid "Your own text is kept unless you tick this row."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1429
+#: src/Admin/SettingsPage.php:1434
 msgid "Would keep data longer or protect it less than now, so it is not ticked by default."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1432
+#: src/Admin/SettingsPage.php:1437
 msgid "Would tell visitors less about how reviews are checked than now, so it is not ticked by default."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1459 src/Cli/Commands.php:662
+#: src/Admin/SettingsPage.php:1464 src/Cli/Commands.php:662
 msgid "Not applied, previous values are kept: %1$s. %2$s"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1487
+#: src/Admin/SettingsPage.php:1492
 msgid "Backup from %s. Restoring backs up the current state first."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:855
+#: src/Admin/SettingsPage.php:860
 msgid "Settings of extensions appear here."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:905
+#: src/Admin/SettingsPage.php:910
 msgid "Show advanced"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:990
+#: src/Admin/SettingsPage.php:995
 msgid "Tick which role gets which right. Administrators always keep all rights. You can neither grant nor revoke rights you do not hold yourself; every change is logged."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:991
+#: src/Admin/SettingsPage.php:996
 msgid "Role"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:996
+#: src/Admin/SettingsPage.php:1001
 msgid "(read only)"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1015 src/Admin/SettingsPage.php:1233
+#: src/Admin/SettingsPage.php:1020 src/Admin/SettingsPage.php:1238
 msgid "(always)"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1147
+#: src/Admin/SettingsPage.php:1152
 msgid "Active"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1183
+#: src/Admin/SettingsPage.php:1188
 msgid "Error:"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1254
+#: src/Admin/SettingsPage.php:1259
 msgid "Switched on but not confirmed yet: the data is kept on uninstall until you type DELETE and save."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1256
+#: src/Admin/SettingsPage.php:1261
 msgid "Type DELETE to confirm (only needed when switching on)"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1264 src/Admin/SettingsPage.php:1273
+#: src/Admin/SettingsPage.php:1269 src/Admin/SettingsPage.php:1278
 msgid "Reset settings"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1265
+#: src/Admin/SettingsPage.php:1270
 msgid "Resets settings to their defaults. Reviews, profiles, history, and logs are kept. The previous state is backed up and can be restored under “Advanced”."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1269
+#: src/Admin/SettingsPage.php:1274
 msgid "Scope"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1270
+#: src/Admin/SettingsPage.php:1275
 msgid "Only “Privacy & retention”"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1271
+#: src/Admin/SettingsPage.php:1276
 msgid "All settings (Pro settings remain unchanged)"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1272
+#: src/Admin/SettingsPage.php:1277
 msgid "I want to reset the settings."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1275
+#: src/Admin/SettingsPage.php:1280
 msgid "Delete all plugin data"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1276
+#: src/Admin/SettingsPage.php:1281
 msgid "Reviews, profiles, history, and settings are not deleted here. All Review Captain data on this site is only fully deleted if “Remove all data when the plugin is deleted” is enabled and you then deactivate and delete the plugin under “Plugins”. Export your reviews first."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1277
+#: src/Admin/SettingsPage.php:1282
 msgid "Handle erasure requests for individual people under"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1277
+#: src/Admin/SettingsPage.php:1282
 msgid "Tools › Erase Personal Data"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1290
+#: src/Admin/SettingsPage.php:1295
 msgid "Country profile"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1291
+#: src/Admin/SettingsPage.php:1296
 msgid "A country profile proposes values for the date format, retention periods, texts and display. It is only a proposal: nothing changes until you tick values and apply them. Values marked “not legally reviewed” have not been checked by a lawyer for that country yet."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1303
+#: src/Admin/SettingsPage.php:1308
 msgid "Show proposal"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1327
+#: src/Admin/SettingsPage.php:1332
 msgid "Please tick at least one value."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1330
+#: src/Admin/SettingsPage.php:1335
 msgid "Proposed values of the country profile"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1331
+#: src/Admin/SettingsPage.php:1336
 msgid "Apply"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1331 src/Admin/SettingsPage.php:1461 src/Seo/SeoStatus.php:71
+#: src/Admin/SettingsPage.php:1336 src/Admin/SettingsPage.php:1466 src/Admin/SettingsPage.php:1501 src/Seo/SeoStatus.php:71
 msgid "Setting"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1331 src/Admin/SettingsPage.php:1339
+#: src/Admin/SettingsPage.php:1336 src/Admin/SettingsPage.php:1344
 msgid "Proposed"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1331 src/Admin/SettingsPage.php:1339
+#: src/Admin/SettingsPage.php:1336 src/Admin/SettingsPage.php:1344
 msgid "Legal review"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1331 src/Admin/SettingsPage.php:1348 src/ImportExport/ImportExportModule.php:355 src/Seo/SeoStatus.php:106
+#: src/Admin/SettingsPage.php:1336 src/Admin/SettingsPage.php:1353 src/ImportExport/ImportExportModule.php:355 src/Seo/SeoStatus.php:106
 msgid "Note"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1339 src/Cli/Commands.php:763
+#: src/Admin/SettingsPage.php:1344 src/Cli/Commands.php:763
 msgid "unchanged"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1341 src/Cli/Commands.php:708
+#: src/Admin/SettingsPage.php:1346 src/Cli/Commands.php:708
 msgid "not legally reviewed"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1346 src/Cli/Commands.php:711
+#: src/Admin/SettingsPage.php:1351 src/Cli/Commands.php:711
 msgid "not needed"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1358
+#: src/Admin/SettingsPage.php:1363
 msgid "I have noted that values marked “not legally reviewed” are proposals without a legal review for this country and that I am responsible for them."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1360
+#: src/Admin/SettingsPage.php:1365
 msgid "Please confirm this, or untick the values that are not legally reviewed."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1363
+#: src/Admin/SettingsPage.php:1368
 msgid "Only ticked values are applied. A backup is made first, and the change log records old and new values."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1364
+#: src/Admin/SettingsPage.php:1369
 msgid "Apply selected values"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1444
+#: src/Admin/SettingsPage.php:1449
 msgid "Export configuration"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1445
+#: src/Admin/SettingsPage.php:1450
 msgid "Downloads the settings as a JSON file – without credentials or personal data. Reviews are not included."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1448
+#: src/Admin/SettingsPage.php:1453
 msgid "Export with contact details"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1449
+#: src/Admin/SettingsPage.php:1454
 msgid "Includes the notification recipients, the brand name and the sender details in the file. Without the tick these fields are left out; an import then leaves them unchanged. Credentials are never exported."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1450
+#: src/Admin/SettingsPage.php:1455
 msgid "Download configuration"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1454
+#: src/Admin/SettingsPage.php:1459
 msgid "Import configuration"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1456
+#: src/Admin/SettingsPage.php:1461
 msgid "The following values will be changed. All other settings remain unchanged."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1469
+#: src/Admin/SettingsPage.php:1474
 msgid "Apply import"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1470
+#: src/Admin/SettingsPage.php:1475
 msgid "Discard"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1472
+#: src/Admin/SettingsPage.php:1477
 msgid "Upload an export or paste its contents. Before applying, you’ll see a preview of all changes; invalid values are corrected as when saving."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1475
+#: src/Admin/SettingsPage.php:1480
 msgid "File (JSON)"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1476
+#: src/Admin/SettingsPage.php:1481
 msgid "or paste contents"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1477
+#: src/Admin/SettingsPage.php:1482
 msgid "Show preview"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1481 src/Admin/SettingsPage.php:1490
+#: src/Admin/SettingsPage.php:1486 src/Admin/SettingsPage.php:1510
 msgid "Restore backup"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1483
+#: src/Admin/SettingsPage.php:1488
 msgid "No backup yet. One is created automatically before every import and reset."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:837
+#: src/Admin/SettingsPage.php:1496
+msgid "The backup matches the current settings; restoring would change nothing."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:1501
+msgid "Settings changed by restoring the backup"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:1501
+msgid "Backup"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:842
 msgid "Settings sections"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1257
+#: src/Admin/SettingsPage.php:1262
 msgctxt "confirmation word; must be DELETE, LÖSCHEN or LOESCHEN"
 msgid "DELETE"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1064
+#: src/Admin/SettingsPage.php:1069
 msgid "Contact address: the next clean-up removes the email address from %s review. The review stays."
 msgid_plural "Contact address: the next clean-up removes the email address from %s reviews. The reviews stay."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Admin/SettingsPage.php:1067
+#: src/Admin/SettingsPage.php:1072
 msgid "Contact address: the next clean-up also removes the email address from %s product question. The question stays."
 msgid_plural "Contact address: the next clean-up also removes the email address from %s product questions. The questions stay."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Admin/SettingsPage.php:1075
+#: src/Admin/SettingsPage.php:1080
 msgid "Approved reviews: the next clean-up deletes %s review for good."
 msgid_plural "Approved reviews: the next clean-up deletes %s reviews for good."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Admin/SettingsPage.php:1500
+msgid "Restoring changes %s setting – show"
+msgid_plural "Restoring changes %s settings – show"
 msgstr[0] ""
 msgstr[1] ""
 
@@ -4447,23 +4469,23 @@ msgstr ""
 msgid "Check again after recovery."
 msgstr ""
 
-#: src/Media/PhotoStore.php:418
+#: src/Media/PhotoStore.php:417
 msgid "The photo is too large."
 msgstr ""
 
-#: src/Media/PhotoStore.php:419
+#: src/Media/PhotoStore.php:418
 msgid "Please upload a photo in JPG, PNG, or WebP format."
 msgstr ""
 
-#: src/Media/PhotoStore.php:420
+#: src/Media/PhotoStore.php:419
 msgid "The photo could not be read."
 msgstr ""
 
-#: src/Media/PhotoStore.php:421
+#: src/Media/PhotoStore.php:420
 msgid "Photos cannot currently be processed on this website."
 msgstr ""
 
-#: src/Media/PhotoStore.php:422
+#: src/Media/PhotoStore.php:421
 msgid "The photo could not be uploaded."
 msgstr ""
 

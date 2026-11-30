@@ -54,6 +54,15 @@ final class SettingsPageTest extends AdminTestCase {
 		$this->assertSame( array( array( 'field' => 'general.brand_name', 'from' => '', 'to' => '[hidden]' ) ), $context['changes'] );
 	}
 
+	public function test_changing_the_spam_protection_asks_to_clear_the_page_cache(): void {
+		$this->login_with( Capabilities::MANAGE_SETTINGS );
+		$this->post( 'save_settings', array( 'tab' => 'submissions', SettingsPage::INPUT => array( 'submissions' => array( 'captcha_provider' => 'pow' ) ) ) );
+		$this->assertStringContainsString( 'rc_notice=saved_captcha_cache', $this->run_handler( array( $this->page(), 'handle_save' ) ) );
+		$this->assertStringContainsString( 'page cache', \ReviewCaptain\Admin\Notices::render( 'saved_captcha_cache' ) );
+		$this->post( 'save_settings', array( 'tab' => 'submissions', SettingsPage::INPUT => array( 'submissions' => array( 'captcha_provider' => 'pow' ) ) ) );
+		$this->assertStringNotContainsString( 'saved_captcha_cache', $this->run_handler( array( $this->page(), 'handle_save' ) ), 'unchanged provider: normal notice' );
+	}
+
 	public function test_pro_tab_cannot_be_written_without_pro(): void {
 		$stored_requests = array( 'daily_limit' => 50, 'sender_email' => 'a@example.test', 'reminders_enabled' => false );
 		update_option( Settings::OPTION, array( 'requests' => $stored_requests ) );

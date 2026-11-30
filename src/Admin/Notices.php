@@ -48,6 +48,7 @@ final class Notices {
 			'saved'                => array( 'success', __( 'Settings saved.', 'review-captain' ) ),
 			'saved_invalid'        => array( 'error', __( 'Some values were not saved because they are invalid. All other changes are saved. Please check:', 'review-captain' ) ),
 			'unchanged'            => array( 'info', __( 'No changes – nothing was saved.', 'review-captain' ) ),
+			'saved_captcha_cache'  => array( 'warning', __( 'Settings saved. The spam protection changed: please clear the page cache (caching plugin, server or CDN), so that cached pages show the forms with the new setting.', 'review-captain' ) ),
 			'tab_forbidden'        => array( 'error', __( 'You do not have permission for this section. Nothing was saved.', 'review-captain' ) ),
 			'reset_done'           => array( 'success', __( 'Settings have been reset to defaults. Reviews, profiles, and history remain unchanged. The previous state was backed up.', 'review-captain' ) ),
 			'confirm_required'     => array( 'error', __( 'Please confirm the action using the checkbox.', 'review-captain' ) ),

@@ -59,6 +59,16 @@ class Settings {
 	}
 
 	/**
+	 * Effective values of a stored settings array (merged over the defaults), e.g. for a preview.
+	 *
+	 * @param array<string, mixed> $stored Stored values.
+	 * @return array<string, array<string, mixed>>
+	 */
+	public static function with_defaults( array $stored ): array {
+		return self::merge( SettingsSchema::defaults(), $stored );
+	}
+
+	/**
 	 * Get a value.
 	 *
 	 * @param string $tab      Tab.

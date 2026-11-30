@@ -251,22 +251,7 @@ final class ConfigTransfer {
 			return null;
 		}
 		$current  = get_option( Settings::OPTION, array() );
-		$restored = $backup['settings'];
-		if ( (int) ( $backup['version'] ?? 1 ) < SettingsSchema::VERSION ) {
-			// A snapshot from before a settings migration keeps that site's behaviour (E5, P2-13).
-			$restored = \ReviewCaptain\Settings\SettingsMigrator::migrate( $restored, max( 1, (int) ( $backup['version'] ?? 1 ) ) );
-		}
-		// A backup may only switch data deletion off, never on: without the typed word it stays as it is now (P4-8).
-		$current_privacy  = is_array( $current ) && isset( $current['privacy'] ) && is_array( $current['privacy'] ) ? $current['privacy'] : array();
-		$restored_privacy = isset( $restored['privacy'] ) && is_array( $restored['privacy'] ) ? $restored['privacy'] : array();
-		list( $guarded ) = SettingsSchema::guard_uninstall( $restored_privacy, $current_privacy );
-		$restored['privacy'] = array_merge(
-			$restored_privacy,
-			array(
-				'delete_data_on_uninstall' => $guarded['delete_data_on_uninstall'],
-				'delete_data_confirmed_at' => $guarded['delete_data_confirmed_at'],
-			)
-		);
+		$restored = $this->restored_values( $backup, is_array( $current ) ? $current : array() );
 		$changed = $this->settings->save( $restored );
 		// Keep the replaced state as the new backup so a rollback can itself be undone.
 		update_option(
@@ -279,6 +264,60 @@ final class ConfigTransfer {
 			false
 		);
 		return $changed;
+	}
+
+	/**
+	 * Values a rollback would store: the backup, migrated to the current schema, with data deletion
+	 * never switched on by it (P4-8).
+	 *
+	 * @param array<string, mixed> $backup  Backup (get_backup()).
+	 * @param array<string, mixed> $current Stored option now.
+	 * @return array<string, mixed>
+	 */
+	private function restored_values( array $backup, array $current ): array {
+		$restored = (array) $backup['settings'];
+		if ( (int) ( $backup['version'] ?? 1 ) < SettingsSchema::VERSION ) {
+			// A snapshot from before a settings migration keeps that site's behaviour (E5, P2-13).
+			$restored = \ReviewCaptain\Settings\SettingsMigrator::migrate( $restored, max( 1, (int) ( $backup['version'] ?? 1 ) ) );
+		}
+		// A backup may only switch data deletion off, never on: without the typed word it stays as it is now (P4-8).
+		$current_privacy  = isset( $current['privacy'] ) && is_array( $current['privacy'] ) ? $current['privacy'] : array();
+		$restored_privacy = isset( $restored['privacy'] ) && is_array( $restored['privacy'] ) ? $restored['privacy'] : array();
+		list( $guarded )     = SettingsSchema::guard_uninstall( $restored_privacy, $current_privacy );
+		$restored['privacy'] = array_merge(
+			$restored_privacy,
+			array(
+				'delete_data_on_uninstall' => $guarded['delete_data_on_uninstall'],
+				'delete_data_confirmed_at' => $guarded['delete_data_confirmed_at'],
+			)
+		);
+		return $restored;
+	}
+
+	/**
+	 * Preview of a rollback (P3-11): every setting the backup would change, with current and backup
+	 * value (secrets and contact data masked as in the change log). Null without a backup.
+	 *
+	 * @return list<array{field: string, from: mixed, to: mixed}>|null
+	 */
+	public function rollback_preview(): ?array {
+		$backup = $this->get_backup();
+		if ( null === $backup ) {
+			return null;
+		}
+		$current = get_option( Settings::OPTION, array() );
+		$current = is_array( $current ) ? $current : array();
+		$before  = Settings::with_defaults( $current );
+		$after   = Settings::with_defaults( $this->restored_values( $backup, $current ) );
+		$changed = array();
+		foreach ( SettingsSchema::fields() as $tab => $fields ) {
+			foreach ( array_keys( $fields ) as $key ) {
+				if ( ( $before[ $tab ][ $key ] ?? null ) !== ( $after[ $tab ][ $key ] ?? null ) ) {
+					$changed[] = $tab . '.' . $key;
+				}
+			}
+		}
+		return \ReviewCaptain\Audit\SettingsChanges::between( $before, $after, $changed );
 	}
 
 	/**
