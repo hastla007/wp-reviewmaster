@@ -157,7 +157,7 @@ final class IncentivisedRepliesTest extends M7TestCase {
 		$this->review( array( 'author_name' => 'Ohne' ) );
 		$html = $this->shortcode( array( 'v' => '1' ) );
 		$this->assertSame( 1, substr_count( $html, 'rc-badge--incentivised' ) );
-		$this->assertStringContainsString( 'Für diese Bewertung wurde ein Vorteil gewährt', $html );
+		$this->assertStringContainsString( 'A benefit was granted for this review', $html );
 
 		// Custom text.
 		$this->enable( array( 'display' => array( 'label_incentivised' => 'Mit Gutschein belohnt' ) ) );
@@ -168,7 +168,7 @@ final class IncentivisedRepliesTest extends M7TestCase {
 		add_filter( 'review_captain_public_text', static fn( $text, $id ) => 'display.label_incentivised' === $id ? '' : $text, 10, 2 );
 		$this->renderer()->reset_instances();
 		$html = $this->shortcode( array( 'v' => '1' ) );
-		$this->assertStringContainsString( 'Für diese Bewertung wurde ein Vorteil gewährt', $html );
+		$this->assertStringContainsString( 'A benefit was granted for this review', $html );
 
 		// Other display switches do not hide it either.
 		$this->enable( array( 'display' => array( 'show_author' => false, 'show_date' => false, 'show_stars' => false, 'show_unverified_label' => false ) ) );
@@ -186,7 +186,7 @@ final class IncentivisedRepliesTest extends M7TestCase {
 
 		$this->review( array( 'incentivised' => true ) );
 		$html = $this->shortcode( array( 'v' => '1' ) );
-		$this->assertMatchesRegularExpression( '#<article class="rc-card"><p class="rc-badge rc-badge--incentivised">Für diese Bewertung wurde ein Vorteil gewährt</p>#', $html );
+		$this->assertMatchesRegularExpression( '#<article class="rc-card"><p class="rc-badge rc-badge--incentivised">A benefit was granted for this review</p>#', $html );
 		unlink( $file );
 		rmdir( $dir );
 	}
@@ -219,7 +219,7 @@ final class IncentivisedRepliesTest extends M7TestCase {
 		$this->review( array( 'reply_body' => "Danke für das Lob!\n\n<b>Bis bald</b>", 'reply_at' => '2026-10-05 09:00:00' ) );
 		$html = $this->shortcode( array( 'v' => '1' ) );
 		$this->assertStringContainsString( '<section class="rc-reply"', $html );
-		$this->assertStringContainsString( 'Antwort von Muster GmbH', $html );
+		$this->assertStringContainsString( 'Reply from Muster GmbH', $html );
 		$this->assertStringContainsString( 'datetime="2026-10-05T09:00:00+00:00"', $html );
 		$this->assertStringContainsString( '&lt;b&gt;Bis bald&lt;/b&gt;', $html, 'reply is escaped' );
 		$this->assertStringNotContainsString( '<b>Bis bald', $html );
@@ -328,9 +328,9 @@ final class IncentivisedRepliesTest extends M7TestCase {
 		$this->review( array( 'author_email' => 'ina@example.test', 'incentivised' => true, 'reply_body' => 'Danke Ina!', 'reply_at' => '2026-10-02 08:00:00' ) );
 		$service = new PersonalData( Plugin::instance()->reviews(), Plugin::instance()->settings() );
 		$values  = array_column( $service->export( 'ina@example.test' )['data'][0]['data'], 'value', 'name' );
-		$this->assertSame( 'ja', $values['Gegen einen Vorteil erhalten'] );
-		$this->assertSame( 'Danke Ina!', $values['Antwort des Händlers'] );
-		$this->assertSame( '2026-10-02 08:00:00', $values['Antwort am (UTC)'] );
+		$this->assertSame( 'yes', $values['Received in exchange for a benefit'] );
+		$this->assertSame( 'Danke Ina!', $values['Merchant reply'] );
+		$this->assertSame( '2026-10-02 08:00:00', $values['Replied on (UTC)'] );
 
 		$service->erase( 'ina@example.test' );
 		$row = $this->db->get_row( 'SELECT reply_body, reply_at, incentivised FROM ' . Schema::table( 'reviews' ), ARRAY_A );

@@ -132,23 +132,23 @@ namespace ReviewCaptain\Tests\Unit\Frontend {
 			$this->assertStringNotContainsString( 'rc-filter-notice', $plain, 'no filter, no notice' );
 
 			$out = $this->shortcode( array( 'min_rating' => '4' ) );
-			$this->assertStringContainsString( '<p class="rc-filter-notice">Es werden nur Bewertungen ab 4 Sternen angezeigt.</p>', $out );
+			$this->assertStringContainsString( '<p class="rc-filter-notice">Only reviews with 4 stars or more are shown.</p>', $out );
 			$this->assertSame( 2, substr_count( $out, '<article' ) );
-			$this->assertStringContainsString( 'Diese Website: 4 von 5 (3 Bewertungen)', $out, 'summary unaffected by the star filter' );
+			$this->assertStringContainsString( 'This website: 4 out of 5 (3 reviews)', $out, 'summary unaffected by the star filter' );
 			$this->assertLessThan( strpos( $out, 'rc-widget__items' ), strpos( $out, 'rc-filter-notice' ), 'notice above the cards' );
 
-			$this->assertStringContainsString( 'ab 4,5 Sternen', $this->shortcode( array( 'min_rating' => '4.5' ) ) );
+			$this->assertStringContainsString( 'with 4,5 stars or more', $this->shortcode( array( 'min_rating' => '4.5' ) ) );
 			$this->assertStringNotContainsString( 'rc-filter-notice', $this->shortcode( array( 'min_rating' => '1' ) ), '1 star = everything' );
 		}
 
 		public function test_filter_notice_for_platform_custom_text_and_public_text_filter(): void {
 			$this->review( array( 'platform' => Platform::GOOGLE, 'rating_value' => 4.0 ) );
-			$this->assertStringContainsString( 'Es werden nur Bewertungen von Google angezeigt.', $this->shortcode( array( 'platform' => 'google' ) ) );
-			$this->assertStringContainsString( 'Es werden nur Bewertungen von Google ab 3 Sternen angezeigt.', $this->shortcode( array( 'platform' => 'google', 'min_rating' => '3' ) ) );
+			$this->assertStringContainsString( 'Only reviews from Google are shown.', $this->shortcode( array( 'platform' => 'google' ) ) );
+			$this->assertStringContainsString( 'Only reviews from Google with 3 stars or more are shown.', $this->shortcode( array( 'platform' => 'google', 'min_rating' => '3' ) ) );
 
 			$this->enable( array( 'display' => array( 'filter_notice' => 'Auswahl: {platform}, ab {stars} Sternen' ) ) );
 			$this->assertStringContainsString( 'Auswahl: Google, ab 1 Sternen', $this->shortcode( array( 'platform' => 'google' ) ) );
-			$this->assertStringContainsString( 'Auswahl: allen Plattformen, ab 4 Sternen', $this->shortcode( array( 'min_rating' => '4' ) ) );
+			$this->assertStringContainsString( 'Auswahl: all platforms, ab 4 Sternen', $this->shortcode( array( 'min_rating' => '4' ) ) );
 
 			add_filter(
 				'review_captain_public_text',
@@ -203,7 +203,7 @@ namespace ReviewCaptain\Tests\Unit\Frontend {
 			$form = $this->module->shortcode_form( array( 'context_type' => 'product', 'context_id' => '42' ) );
 			$this->assertStringNotContainsString( '<form', $form );
 			$this->assertStringContainsString( 'rc-form--disabled', $form );
-			$this->assertStringContainsString( 'melden Sie sich mit Ihrem Kundenkonto an', $form );
+			$this->assertStringContainsString( 'log in with your customer account', $form );
 
 			$before = $this->rows( 'reviews' );
 			$result = $this->form()->process( $this->form_post( array(), 'product', '42' ) );
@@ -215,11 +215,11 @@ namespace ReviewCaptain\Tests\Unit\Frontend {
 			\RC_Test_State::$user_id = 7;
 			$this->order( 41 );
 			$form = $this->module->shortcode_form( array( 'context_type' => 'product', 'context_id' => '42' ) );
-			$this->assertStringContainsString( 'kein bestätigter Kauf vor', $form, 'logged in, but bought another product' );
+			$this->assertStringContainsString( 'no confirmed purchase', $form, 'logged in, but bought another product' );
 			$result = $this->form()->process( $this->form_post( array(), 'product', '42' ) );
 			$this->assertSame( array( 'purchase_required' ), $result['errors'] );
 
-			$this->assertStringContainsString( 'kein bestätigter Kauf vor', $this->module->shortcode_form( array() ), 'form without product only via invitation' );
+			$this->assertStringContainsString( 'no confirmed purchase', $this->module->shortcode_form( array() ), 'form without product only via invitation' );
 			$this->assertSame( $before, $this->rows( 'reviews' ) );
 		}
 
@@ -230,7 +230,7 @@ namespace ReviewCaptain\Tests\Unit\Frontend {
 
 			$form = $this->module->shortcode_form( array( 'context_type' => 'product', 'context_id' => '42' ) );
 			$this->assertStringContainsString( 'name="rc_rating"', $form );
-			$this->assertStringContainsString( '„Verifizierter Kauf“', $form, 'verification notice names the confirmed level' );
+			$this->assertStringContainsString( '“Verified purchase”', $form, 'verification notice names the confirmed level' );
 
 			$result = $this->form()->process( $this->form_post( array(), 'product', '42' ) );
 			$this->assertTrue( $result['ok'] );
@@ -248,7 +248,7 @@ namespace ReviewCaptain\Tests\Unit\Frontend {
 
 			$form = $this->module->shortcode_form( array( 'context_type' => 'product', 'context_id' => '42' ) );
 			$this->assertStringNotContainsString( '<form', $form );
-			$this->assertStringContainsString( 'nur bis 30 Tage nach dem Kauf möglich', $form );
+			$this->assertStringContainsString( 'only possible here up to 30 days after the purchase', $form );
 			$result = $this->form()->process( $this->form_post( array(), 'product', '42' ) );
 			$this->assertSame( array( 'purchase_too_old' ), $result['errors'] );
 
