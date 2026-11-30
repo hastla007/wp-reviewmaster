@@ -60,7 +60,7 @@ final class Notices {
 			'rollback_done'        => array( 'success', __( 'The backed-up settings have been restored.', 'review-captain' ) ),
 			'rollback_missing'     => array( 'error', __( 'No backup is available.', 'review-captain' ) ),
 			// SET-RC-15: country profiles.
-			'country_profile_applied'     => array( 'success', __( 'Country profile applied. The previous state was backed up and can be restored under “Advanced”. Changed settings:', 'review-captain' ) ),
+			'country_profile_applied'     => array( 'success', __( 'Country profile applied. The previous settings were backed up and can be restored under “Advanced”; data deleted because of shorter retention periods cannot be restored. Changed settings:', 'review-captain' ) ),
 			'country_profile_empty'       => array( 'info', __( 'Nothing was changed: the selected values already match or may not be changed by you.', 'review-captain' ) ),
 			'country_profile_none'        => array( 'error', __( 'Nothing was applied: please tick at least one value.', 'review-captain' ) ),
 			'country_profile_unconfirmed' => array( 'error', __( 'Nothing was applied: please confirm that you have noted the values that are not legally reviewed, or untick them.', 'review-captain' ) ),

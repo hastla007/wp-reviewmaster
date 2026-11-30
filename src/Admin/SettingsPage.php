@@ -760,20 +760,27 @@ final class SettingsPage {
 			View::redirect( Notices::url( self::tab_url( 'general' ), 'country_profile_unknown' ) );
 			return;
 		}
-		$back = self::tab_url( 'general', array( 'country_profile' => $profile ) );
+		// Errors come back with the visitor's own selection and at the form (P5-13).
+		$back = self::tab_url(
+			'general',
+			array(
+				'country_profile' => $profile,
+				'rows'            => implode( ',', $ids ),
+			)
+		);
 		if ( ! $ids ) {
-			View::redirect( Notices::url( $back, 'country_profile_none' ) );
+			View::redirect( Notices::url( $back, 'country_profile_none' ) . '#rc-country-profile-form' );
 			return;
 		}
 		foreach ( $ids as $id ) {
 			if ( isset( $data['rows'][ $id ] ) && CountryPresets::unreviewed( $data['rows'][ $id ] ) && ! $ack ) {
-				View::redirect( Notices::url( $back, 'country_profile_unconfirmed' ) );
+				View::redirect( Notices::url( $back, 'country_profile_unconfirmed' ) . '#rc-country-profile-form' );
 				return;
 			}
 		}
 		$result = $this->apply_country_profile( $profile, $ids );
 		if ( null === $result || ! $result['changed'] ) {
-			View::redirect( Notices::url( $back, 'country_profile_empty' ) );
+			View::redirect( Notices::url( $back, 'country_profile_empty' ) . '#rc-country-profile-form' );
 			return;
 		}
 		View::redirect( Notices::url( self::tab_url( 'general' ), 'country_profile_applied', array(), count( $result['changed'] ) ) );
@@ -1281,7 +1288,7 @@ final class SettingsPage {
 		$data   = '' === $chosen ? null : CountryPresets::get( $chosen );
 
 		echo '<hr /><h2 id="rc-country-profile">' . esc_html__( 'Country profile', 'review-captain' ) . '</h2>';
-		echo '<p>' . esc_html__( 'A country profile proposes values for the date format, retention periods, texts and display. It is only a proposal: nothing changes until you tick values and apply them. Values marked “not legally reviewed” have not been checked by a lawyer for that country yet.', 'review-captain' ) . '</p>';
+		echo '<p id="rc-country-profile-help">' . esc_html__( 'A country profile proposes values for the date format, retention periods, texts and display. It is only a proposal: nothing changes until you tick values and apply them. Values marked “not legally reviewed” have not been checked by a lawyer for that country yet.', 'review-captain' ) . '</p>';
 		if ( '' !== $applied ) {
 			$at = (string) $this->settings()->get( 'general', 'country_profile_applied_at', '' );
 			/* translators: 1: country profile, 2: key, 3: date and time */
@@ -1289,7 +1296,7 @@ final class SettingsPage {
 		}
 		echo '<form method="get" action="' . esc_url( admin_url( 'admin.php' ) ) . '">';
 		echo '<input type="hidden" name="page" value="' . esc_attr( self::SLUG ) . '" /><input type="hidden" name="tab" value="general" />';
-		echo '<p><label for="rc-country-profile-select">' . esc_html__( 'Profile', 'review-captain' ) . '</label> <select id="rc-country-profile-select" name="country_profile">';
+		echo '<p><label for="rc-country-profile-select">' . esc_html__( 'Profile', 'review-captain' ) . '</label> <select id="rc-country-profile-select" name="country_profile" aria-describedby="rc-country-profile-help">';
 		foreach ( CountryPresets::KEYS as $key ) {
 			echo '<option value="' . esc_attr( $key ) . '"' . selected( $key, null !== $data ? $data['key'] : $applied, false ) . '>' . esc_html( CountryPresets::label( $key ) ) . '</option>';
 		}
@@ -1299,14 +1306,28 @@ final class SettingsPage {
 		}
 
 		$rows    = (array) CountryPresets::preview( $data['key'], $this->settings()->all(), array( self::class, 'can_write_tab' ), self::pro_field_gate() );
+		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- display only.
+		$notice = View::req( $_GET, Notices::PARAM );
+		$kept   = isset( $_GET['rows'] ) ? array_filter( explode( ',', View::req( $_GET, 'rows' ) ) ) : null;
+		// phpcs:enable
+		if ( null !== $kept ) {
+			foreach ( $rows as $i => $row ) {
+				$rows[ $i ]['selected'] = $row['changes'] && $row['writable'] && in_array( $row['id'], $kept, true );
+			}
+		}
+		$ack_error  = 'country_profile_unconfirmed' === $notice;
+		$none_error = 'country_profile_none' === $notice;
 		$tabs    = SettingsSchema::tabs();
 		$pending = array_filter( $rows, static fn( array $row ): bool => $row['changes'] && $row['writable'] && CountryPresets::unreviewed( $row ) );
 		/* translators: %s: country profile */
 		echo '<h3>' . esc_html( sprintf( __( 'Proposal: %s', 'review-captain' ), $data['label'] ) ) . '</h3>';
-		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
+		echo '<form method="post" id="rc-country-profile-form" tabindex="-1" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
 		echo View::form_fields( 'country_profile' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		if ( $none_error ) {
+			echo '<p class="rc-admin-field-error" id="rc-country-profile-none" role="alert" tabindex="-1" autofocus>' . esc_html__( 'Please tick at least one value.', 'review-captain' ) . '</p>';
+		}
 		echo '<input type="hidden" name="profile" value="' . esc_attr( $data['key'] ) . '" />';
-		echo '<div class="rc-admin-matrix-wrap"><table class="widefat striped rc-admin-profile-table"><caption class="screen-reader-text">' . esc_html__( 'Proposed values of the country profile', 'review-captain' ) . '</caption><thead><tr>';
+		echo '<div class="rc-admin-matrix-wrap" role="region" tabindex="0" aria-label="' . esc_attr__( 'Proposed values of the country profile', 'review-captain' ) . '"><table class="widefat striped rc-admin-profile-table"><caption class="screen-reader-text">' . esc_html__( 'Proposed values of the country profile', 'review-captain' ) . '</caption><thead><tr>';
 		echo '<th scope="col">' . esc_html__( 'Apply', 'review-captain' ) . '</th><th scope="col">' . esc_html__( 'Setting', 'review-captain' ) . '</th><th scope="col">' . esc_html__( 'Current', 'review-captain' ) . '</th><th scope="col">' . esc_html__( 'Proposed', 'review-captain' ) . '</th><th scope="col">' . esc_html__( 'Legal review', 'review-captain' ) . '</th><th scope="col">' . esc_html__( 'Note', 'review-captain' ) . '</th></tr></thead><tbody>';
 		foreach ( $rows as $row ) {
 			$id    = 'rc-profile-' . sanitize_html_class( str_replace( '.', '-', $row['id'] ) );
@@ -1314,8 +1335,8 @@ final class SettingsPage {
 			$can   = $row['changes'] && $row['writable'];
 			echo '<tr><td><input type="checkbox" id="' . esc_attr( $id ) . '" name="rows[]" value="' . esc_attr( $row['id'] ) . '"' . checked( $row['selected'], true, false ) . ( $can ? '' : ' disabled="disabled"' ) . ' /></td>';
 			echo '<th scope="row"><label for="' . esc_attr( $id ) . '">' . esc_html( $label ) . '</label></th>';
-			echo '<td>' . esc_html( self::profile_value( $row['tab'], $row['key'], $row['current'] ) ) . '</td>';
-			echo '<td>' . ( $row['changes'] ? '<strong>' . esc_html( self::profile_value( $row['tab'], $row['key'], $row['proposed'] ) ) . '</strong>' : esc_html__( 'unchanged', 'review-captain' ) ) . '</td><td>';
+			echo '<td data-label="' . esc_attr__( 'Current', 'review-captain' ) . '">' . esc_html( self::profile_value( $row['tab'], $row['key'], $row['current'] ) ) . '</td>';
+			echo '<td data-label="' . esc_attr__( 'Proposed', 'review-captain' ) . '">' . ( $row['changes'] ? '<strong>' . esc_html( self::profile_value( $row['tab'], $row['key'], $row['proposed'] ) ) . '</strong>' : esc_html__( 'unchanged', 'review-captain' ) ) . '</td><td data-label="' . esc_attr__( 'Legal review', 'review-captain' ) . '">';
 			if ( CountryPresets::unreviewed( $row ) ) {
 				echo '<span class="rc-admin-badge-unreviewed">' . esc_html__( 'not legally reviewed', 'review-captain' ) . '</span>';
 			} elseif ( $row['legal'] ) {
@@ -1324,7 +1345,7 @@ final class SettingsPage {
 			} else {
 				echo esc_html__( 'not needed', 'review-captain' );
 			}
-			echo '</td><td>' . esc_html( $row['hint'] );
+			echo '</td><td data-label="' . esc_attr__( 'Note', 'review-captain' ) . '">' . esc_html( $row['hint'] );
 			$note = self::profile_note( $row );
 			if ( '' !== $note ) {
 				echo ( '' !== $row['hint'] ? '<br />' : '' ) . '<em>' . esc_html( $note ) . '</em>';
@@ -1333,7 +1354,11 @@ final class SettingsPage {
 		}
 		echo '</tbody></table></div>';
 		if ( $pending ) {
-			echo '<p><label><input type="checkbox" name="acknowledge_unreviewed" value="1" /> ' . esc_html__( 'I have noted that values marked “not legally reviewed” are proposals without a legal review for this country and that I am responsible for them.', 'review-captain' ) . '</label></p>';
+			$ack_attrs = $ack_error ? ' aria-invalid="true" aria-describedby="rc-country-profile-ack-error"' : '';
+			echo '<p><label><input type="checkbox" id="rc-country-profile-ack" name="acknowledge_unreviewed" value="1"' . $ack_attrs . ' /> ' . esc_html__( 'I have noted that values marked “not legally reviewed” are proposals without a legal review for this country and that I am responsible for them.', 'review-captain' ) . '</label></p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed attributes.
+			if ( $ack_error ) {
+				echo '<p class="rc-admin-field-error" id="rc-country-profile-ack-error" role="alert" tabindex="-1" autofocus>' . esc_html__( 'Please confirm this, or untick the values that are not legally reviewed.', 'review-captain' ) . '</p>';
+			}
 		}
 		echo '<p>' . esc_html__( 'Only ticked values are applied. A backup is made first, and the change log records old and new values.', 'review-captain' ) . '</p>';
 		echo '<p><button type="submit" class="button button-primary">' . esc_html__( 'Apply selected values', 'review-captain' ) . '</button></p></form>';
@@ -1352,9 +1377,34 @@ final class SettingsPage {
 			return SettingsFields::choice_label( $tab, $key, $value );
 		}
 		if ( in_array( $field['type'] ?? '', array( 'string', 'textarea' ), true ) && '' === $value ) {
+			$defaults = \ReviewCaptain\Frontend\PublicTexts::defaults();
+			if ( isset( $defaults[ $tab . '.' . $key ] ) ) {
+				/* translators: %s: default wording of the language file */
+				return sprintf( __( '(default: %s)', 'review-captain' ), $defaults[ $tab . '.' . $key ] );
+			}
 			return __( '(default)', 'review-captain' );
 		}
 		return ConfigTransfer::display_value( $value );
+	}
+
+	/**
+	 * What a shorter retention period deletes at the next clean-up (P3-14): counts where available.
+	 *
+	 * @param string $key  privacy.* key.
+	 * @param int    $days Proposed period.
+	 */
+	private static function retention_note( string $key, int $days ): string {
+		$note = __( 'Data older than the new period is deleted at the next daily clean-up and cannot be restored.', 'review-captain' );
+		if ( 'retention_contact_days' === $key ) {
+			$count = \ReviewCaptain\Maintenance\Retention::preview( $days, 0 );
+			/* translators: 1: number of reviews, 2: number of product questions */
+			$note .= ' ' . sprintf( __( 'Affected now: email addresses of %1$s reviews and %2$s product questions.', 'review-captain' ), number_format_i18n( $count['contacts'] ), number_format_i18n( $count['questions'] ) );
+		} elseif ( 'retention_approved_days' === $key ) {
+			$count = \ReviewCaptain\Maintenance\Retention::preview( 0, $days );
+			/* translators: %s: number of reviews */
+			$note .= ' ' . sprintf( __( 'Affected now: %s approved reviews.', 'review-captain' ), number_format_i18n( $count['approved'] ) );
+		}
+		return $note;
 	}
 
 	/**
@@ -1377,6 +1427,12 @@ final class SettingsPage {
 		}
 		if ( 'weakens_privacy' === $row['held'] ) {
 			return __( 'Would keep data longer or protect it less than now, so it is not ticked by default.', 'review-captain' );
+		}
+		if ( 'weakens_transparency' === $row['held'] ) {
+			return __( 'Would tell visitors less about how reviews are checked than now, so it is not ticked by default.', 'review-captain' );
+		}
+		if ( CountryPresets::shortens_retention( $row['tab'], $row['key'], $row['current'], $row['proposed'] ) ) {
+			return self::retention_note( $row['key'], (int) $row['proposed'] );
 		}
 		return '';
 	}

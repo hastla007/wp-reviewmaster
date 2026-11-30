@@ -84,7 +84,7 @@ final class SettingsCommandsTest extends TestCase {
 		$rows = $c->settings_list( array(), array( 'tab' => 'privacy', 'format' => 'json' ) );
 		$byk  = array_column( $rows, null, 'key' );
 		$this->assertSame( 365, $byk['privacy.retention_audit_days']['value'] );
-		$this->assertSame( 'core (intern)', $byk['privacy.delete_data_confirmed_at']['owner'] );
+		$this->assertSame( 'core (internal)', $byk['privacy.delete_data_confirmed_at']['owner'] );
 		$this->assertArrayNotHasKey( 'general.brand_name', $byk );
 
 		$this->assertSame( 20, $c->settings_get( array( 'submissions.min_text_length' ), array() ) );
@@ -130,7 +130,7 @@ final class SettingsCommandsTest extends TestCase {
 
 		$rows = $this->db->get_results( $this->db->prepare( 'SELECT context FROM ' . Schema::table( 'audit_log' ) . ' WHERE event = %s ORDER BY id ASC', 'settings.changed' ), ARRAY_A );
 		$ctx  = json_decode( $rows[0]['context'], true );
-		$this->assertSame( array( array( 'field' => 'general.brand_name', 'from' => '', 'to' => '[verborgen]' ) ), $ctx['changes'] );
+		$this->assertSame( array( array( 'field' => 'general.brand_name', 'from' => '', 'to' => '[hidden]' ) ), $ctx['changes'] );
 	}
 
 	public function test_set_roles_and_confirmation_word(): void {

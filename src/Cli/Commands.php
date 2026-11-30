@@ -402,7 +402,7 @@ class Commands {
 					'value'   => $raw ? $value : ConfigTransfer::display_value( $value ),
 					'default' => $raw ? $field['default'] : ConfigTransfer::display_value( $field['default'] ),
 					'type'    => (string) $field['type'],
-					'owner'   => (string) $field['owner'] . ( ! empty( $field['internal'] ) ? ' (intern)' : '' ),
+					'owner'   => (string) $field['owner'] . ( ! empty( $field['internal'] ) ? ' (internal)' : '' ),
 				);
 			}
 		}

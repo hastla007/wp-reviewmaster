@@ -5113,10 +5113,6 @@ msgctxt "block keyword"
 msgid "stars"
 msgstr "sterne"
 
-#: src/Admin/Notices.php:63
-msgid "Country profile applied. The previous state was backed up and can be restored under “Advanced”. Changed settings:"
-msgstr "Länderprofil angewendet. Der vorherige Stand wurde gesichert und kann unter „Erweitert“ wiederhergestellt werden. Geänderte Einstellungen:"
-
 #: src/Admin/Notices.php:64
 msgid "Nothing was changed: the selected values already match or may not be changed by you."
 msgstr "Nichts geändert: Die ausgewählten Werte stimmen schon oder du darfst sie nicht ändern."
@@ -5345,10 +5341,6 @@ msgstr "Kein Gravatar, also keine Übermittlung an Dritte. Ein Profil schaltet e
 msgid "Shows the date itself instead of “3 days ago”."
 msgstr "Zeigt das Datum selbst statt „vor 3 Tagen“."
 
-#: src/Settings/CountryPresets.php:120
-msgid "Proposal: remove the email address after 12 months (decision S9)."
-msgstr "Vorschlag: E-Mail-Adresse nach 12 Monaten entfernen (Entscheidung S9)."
-
 #: src/Settings/CountryPresets.php:121
 msgid "0 = published reviews stay until consent is withdrawn."
 msgstr "0 = veröffentlichte Bewertungen bleiben bis zum Widerruf der Einwilligung."
@@ -5380,3 +5372,36 @@ msgstr "Plattform-Bewertungen, die die Quelle nicht mehr bestätigt, werden nach
 #: src/Settings/CountryPresets.php:128
 msgid "On an erasure request the review stays without personal data."
 msgstr "Bei einer Löschanfrage bleibt die Bewertung ohne personenbezogene Daten erhalten."
+
+msgid "Country profile applied. The previous settings were backed up and can be restored under “Advanced”; data deleted because of shorter retention periods cannot be restored. Changed settings:"
+msgstr "Länderprofil angewendet. Die vorherigen Einstellungen wurden gesichert und können unter „Erweitert“ wiederhergestellt werden; Daten, die wegen kürzerer Aufbewahrungsfristen gelöscht wurden, lassen sich nicht wiederherstellen. Geänderte Einstellungen:"
+
+msgid "Proposal: remove the email address after 12 months."
+msgstr "Vorschlag: E-Mail-Adresse nach 12 Monaten entfernen."
+
+msgid "(default: %s)"
+msgstr "(Standard: %s)"
+
+msgid "Data older than the new period is deleted at the next daily clean-up and cannot be restored."
+msgstr "Daten, die älter als die neue Frist sind, werden bei der nächsten täglichen Bereinigung gelöscht und lassen sich nicht wiederherstellen."
+
+msgid "Affected now: email addresses of %1$s reviews and %2$s product questions."
+msgstr "Derzeit betroffen: E-Mail-Adressen von %1$s Bewertungen und %2$s Produktfragen."
+
+msgid "Affected now: %s approved reviews."
+msgstr "Derzeit betroffen: %s freigegebene Bewertungen."
+
+msgid "Would tell visitors less about how reviews are checked than now, so it is not ticked by default."
+msgstr "Würde Besucher weniger als jetzt darüber informieren, wie Bewertungen geprüft werden, daher nicht vorausgewählt."
+
+msgid "[hidden]"
+msgstr "[verborgen]"
+
+msgid "Please tick at least one value."
+msgstr "Bitte hake mindestens einen Wert an."
+
+msgid "Please confirm this, or untick the values that are not legally reviewed."
+msgstr "Bitte bestätige das oder entferne die Haken bei den rechtlich nicht geprüften Werten."
+
+msgid "Spam protection: the check could not be loaded. Please check your connection; it is tried again when you submit."
+msgstr "Spam-Schutz: Die Prüfung konnte nicht geladen werden. Bitte prüfe deine Verbindung; beim Absenden wird es erneut versucht."

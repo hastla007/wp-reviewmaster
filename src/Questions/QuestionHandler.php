@@ -100,10 +100,6 @@ class QuestionHandler {
 		if ( null !== $ts ) {
 			return $out( false, array( $ts ) );
 		}
-		$spam = PowCaptcha::check( 'question', $post );
-		if ( null !== $spam ) {
-			return $out( false, array( PowCaptcha::public_code( $spam ) ) );
-		}
 		$type = (string) ( $post['rc_context_type'] ?? '' );
 		$cid  = (string) ( $post['rc_context_id'] ?? '' );
 		if ( '' === $type || '' === $cid || ! FormHandler::verify_context( $type, $cid, (string) ( $post['rc_context_sig'] ?? '' ) ) ) {
@@ -112,6 +108,13 @@ class QuestionHandler {
 		$limiter = new RateLimiter( 'question' );
 		if ( $limiter->count() >= (int) $settings->get( 'submissions', 'rate_limit_per_hour', 5 ) ) {
 			return $out( false, array( 'rate_limited' ) );
+		}
+		// Proof-of-work only after the cheap context and rate checks (P4-9).
+		$spam = PowCaptcha::check( 'question', $post );
+		// Correct but already used solution: only a replay of a stored question passes (P2-16).
+		$replay_only = PowCaptcha::REASON_REPLAYED === $spam;
+		if ( null !== $spam && ! $replay_only ) {
+			return $out( false, array( PowCaptcha::public_code( $spam ) ) );
 		}
 
 		$question = sanitize_textarea_field( (string) ( $post['rc_question'] ?? '' ) );
@@ -138,6 +141,10 @@ class QuestionHandler {
 		// the same ID, the UNIQUE uuid key stores it once.
 		$key  = FormHandler::replay_key( (string) ( $post['rc_ts'] ?? '' ), $email, $type, $cid, 'question|' . $name . '|' . $question );
 		$uuid = substr( $key, 0, 8 ) . '-' . substr( $key, 8, 4 ) . '-4' . substr( $key, 13, 3 ) . '-a' . substr( $key, 17, 3 ) . '-' . substr( $key, 20, 12 );
+		if ( $replay_only ) {
+			$existing = $this->repository()->find_by_uuid( $uuid );
+			return null !== $existing ? $out( true, array(), $existing ) : $out( false, array( PowCaptcha::public_code( PowCaptcha::REASON_REPLAYED ) ) );
+		}
 		$row  = $this->repository()->insert(
 			array(
 				'context_type' => $type,
@@ -194,7 +201,7 @@ class QuestionHandler {
 		}
 		$d = WidgetDefinition::from_atts( is_array( $atts ) ? $atts : array(), 'qa' );
 		if ( ! $d->compatible || null === $d->context_type || null === $d->context_id ) {
-			return '<!-- Review Captain: Q&A benötigt v="1", context_type und context_id. -->';
+			return '<!-- Review Captain: Q&A needs v="1", context_type and context_id. -->';
 		}
 		++$this->instances;
 		$errors = array();

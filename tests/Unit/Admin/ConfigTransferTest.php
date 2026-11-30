@@ -207,6 +207,42 @@ final class ConfigTransferTest extends AdminTestCase {
 		$this->assertFalse( $this->plugin()->settings()->get( 'display', 'show_avatar' ) );
 	}
 
+	public function test_rollback_never_switches_on_data_deletion(): void {
+		$on = array(
+			'delete_data_on_uninstall' => true,
+			'delete_data_confirmed_at' => '2026-11-01 10:00:00',
+		);
+		update_option( Settings::OPTION, array( 'privacy' => $on ) );
+		$transfer = new ConfigTransfer( new Settings() );
+		$transfer->apply( array( 'privacy' => $on, 'general' => array( 'date_format' => 'd.m.Y' ) ) );
+		// Operator switches deletion off after the backup was taken.
+		update_option( Settings::OPTION, array( 'privacy' => array( 'delete_data_on_uninstall' => false ) ) );
+
+		$transfer->rollback();
+		$stored = get_option( Settings::OPTION );
+		$this->assertFalse( $stored['privacy']['delete_data_on_uninstall'], 'a backup never switches deletion back on' );
+		$this->assertSame( '', $stored['privacy']['delete_data_confirmed_at'] );
+
+		// The undo of that rollback (deletion was off before) keeps it off as well.
+		$transfer->rollback();
+		$stored = get_option( Settings::OPTION );
+		$this->assertFalse( $stored['privacy']['delete_data_on_uninstall'] );
+	}
+
+	public function test_rollback_keeps_confirmed_deletion_that_is_still_on(): void {
+		$on = array(
+			'delete_data_on_uninstall' => true,
+			'delete_data_confirmed_at' => '2026-11-01 10:00:00',
+		);
+		update_option( Settings::OPTION, array( 'privacy' => $on ) );
+		$transfer = new ConfigTransfer( new Settings() );
+		$transfer->apply( array( 'privacy' => $on ) );
+		$transfer->rollback();
+		$stored = get_option( Settings::OPTION );
+		$this->assertTrue( $stored['privacy']['delete_data_on_uninstall'] );
+		$this->assertSame( '2026-11-01 10:00:00', $stored['privacy']['delete_data_confirmed_at'] );
+	}
+
 	public function test_import_rejects_invalid_document_and_discard_changes_nothing(): void {
 		$this->login_with( Capabilities::MANAGE_SETTINGS );
 		$page = new SettingsPage( $this->plugin() );

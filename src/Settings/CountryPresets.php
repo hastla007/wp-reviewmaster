@@ -46,8 +46,10 @@ final class CountryPresets {
 	 * Settings that only ever move in one direction through a profile (key => the only value allowed).
 	 */
 	private const ONE_WAY = array(
-		'submissions.require_consent' => true,
-		'display.show_avatar'         => false,
+		'submissions.require_consent'      => true,
+		'display.show_avatar'              => false,
+		// Transparency notice (P3-12): a profile may propose it, never switch it off.
+		'display.verification_notice_show' => true,
 	);
 
 	/**
@@ -117,7 +119,7 @@ final class CountryPresets {
 			'display.filter_notice'                => $row( '', true, $default ),
 			'display.show_avatar'                  => $row( false, true, __( 'No Gravatar, so no transfer to a third party. A profile never switches it on.', 'review-captain' ) ),
 			'display.date_style'                   => $row( 'absolute', false, __( 'Shows the date itself instead of “3 days ago”.', 'review-captain' ) ),
-			'privacy.retention_contact_days'       => $row( 365, true, __( 'Proposal: remove the email address after 12 months (decision S9).', 'review-captain' ) ),
+			'privacy.retention_contact_days'       => $row( 365, true, __( 'Proposal: remove the email address after 12 months.', 'review-captain' ) ),
 			'privacy.retention_approved_days'      => $row( 0, true, __( '0 = published reviews stay until consent is withdrawn.', 'review-captain' ) ),
 			'privacy.retention_rejected_days'      => $row( 90, true, __( 'Rejected submissions are deleted after this period.', 'review-captain' ) ),
 			'privacy.retention_corrections_days'   => $row( 90, true, __( 'Earlier versions of corrected reviews are deleted after this period.', 'review-captain' ) ),
@@ -162,6 +164,13 @@ final class CountryPresets {
 			$rows    = array();
 			foreach ( (array) ( $profile['rows'] ?? array() ) as $id => $row ) {
 				$normal = self::normalise_row( (string) $id, $row, $schema );
+				if ( null !== $normal && isset( $profiles[ $key ]['rows'][ (string) $id ] ) ) {
+					// Built-in rows keep their legal weight; a filter may only release them via `reviewed` (P3-12).
+					$normal['legal'] = $profiles[ $key ]['rows'][ (string) $id ]['legal'] || $normal['legal'];
+					if ( $normal['legal'] ) {
+						$normal['reviewed'] = is_array( $row ) && is_string( $row['reviewed'] ?? null ) && preg_match( '/^\d{4}-\d{2}-\d{2}$/', $row['reviewed'] ) ? $row['reviewed'] : '';
+					}
+				}
 				if ( null !== $normal ) {
 					$rows[ (string) $id ] = $normal;
 				}
@@ -253,7 +262,7 @@ final class CountryPresets {
 	 * Preview of a profile against the current values: one entry per row with current and proposed
 	 * value. A row is ticked by default (`selected`) only if it changes something, may be written,
 	 * is preselected by the profile, keeps the operator's own texts and does not weaken privacy
-	 * (`held` names the reason otherwise: custom_text, weakens_privacy, not_preselected).
+	 * (`held` names the reason otherwise: custom_text, weakens_privacy, weakens_transparency, not_preselected).
 	 *
 	 * @param string               $profile   Profile key.
 	 * @param array<string, mixed> $current   Current settings (Settings::all()).
@@ -287,6 +296,8 @@ final class CountryPresets {
 				$held = 'custom_text';
 			} elseif ( self::weakens_privacy( $tab, $key, $old, $row['value'] ) ) {
 				$held = 'weakens_privacy';
+			} elseif ( self::weakens_transparency( $tab, $key, $old, $row['value'] ) ) {
+				$held = 'weakens_transparency';
 			}
 			$out[] = array(
 				'id'       => (string) $id,
@@ -326,6 +337,42 @@ final class CountryPresets {
 			return true;
 		}
 		return 'general.new_review_status' === $tab . '.' . $key && 'pending' === $current && 'pending' !== $proposed;
+	}
+
+	/**
+	 * Whether a proposed value would tell visitors less about how reviews are checked than now (P3-13).
+	 *
+	 * @param string $tab      Tab.
+	 * @param string $key      Key.
+	 * @param mixed  $current  Current value.
+	 * @param mixed  $proposed Proposed value.
+	 */
+	public static function weakens_transparency( string $tab, string $key, mixed $current, mixed $proposed ): bool {
+		switch ( $tab . '.' . $key ) {
+			case 'display.allow_min_rating':
+				return false === $current && true === $proposed;
+			case 'display.show_unverified_label':
+			case 'display.verification_notice_show':
+				return true === $current && false === $proposed;
+			case 'display.verification_notice_position':
+				return 'above' === $current && 'above' !== $proposed;
+		}
+		return false;
+	}
+
+	/**
+	 * Whether a proposed retention period deletes data sooner than now (0 = unlimited).
+	 *
+	 * @param string $tab      Tab.
+	 * @param string $key      Key.
+	 * @param mixed  $current  Current value.
+	 * @param mixed  $proposed Proposed value.
+	 */
+	public static function shortens_retention( string $tab, string $key, mixed $current, mixed $proposed ): bool {
+		if ( 'privacy' !== $tab || ! str_starts_with( $key, 'retention_' ) || ! is_int( $current ) || ! is_int( $proposed ) || $proposed <= 0 ) {
+			return false;
+		}
+		return 0 === $current || $proposed < $current;
 	}
 
 	/**

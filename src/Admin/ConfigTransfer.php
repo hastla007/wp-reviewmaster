@@ -256,6 +256,17 @@ final class ConfigTransfer {
 			// A snapshot from before a settings migration keeps that site's behaviour (E5, P2-13).
 			$restored = \ReviewCaptain\Settings\SettingsMigrator::migrate( $restored, max( 1, (int) ( $backup['version'] ?? 1 ) ) );
 		}
+		// A backup may only switch data deletion off, never on: without the typed word it stays as it is now (P4-8).
+		$current_privacy  = is_array( $current ) && isset( $current['privacy'] ) && is_array( $current['privacy'] ) ? $current['privacy'] : array();
+		$restored_privacy = isset( $restored['privacy'] ) && is_array( $restored['privacy'] ) ? $restored['privacy'] : array();
+		list( $guarded ) = SettingsSchema::guard_uninstall( $restored_privacy, $current_privacy );
+		$restored['privacy'] = array_merge(
+			$restored_privacy,
+			array(
+				'delete_data_on_uninstall' => $guarded['delete_data_on_uninstall'],
+				'delete_data_confirmed_at' => $guarded['delete_data_confirmed_at'],
+			)
+		);
 		$changed = $this->settings->save( $restored );
 		// Keep the replaced state as the new backup so a rollback can itself be undone.
 		update_option(

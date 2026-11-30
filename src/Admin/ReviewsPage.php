@@ -362,13 +362,13 @@ final class ReviewsPage {
 			$this->row_text( 'title', __( 'Title', 'review-captain' ), $val( 'title', $review->title ) );
 			$this->row_textarea( 'body', __( 'Text', 'review-captain' ), $val( 'body', $review->body ), true );
 			$this->row_text( 'author_name', __( 'Name', 'review-captain' ), $val( 'author_name', $review->author_name ), true );
-			$this->row_date( 'published_at', __( 'Date', 'review-captain' ), $val( 'published_at', null !== $review->published_at ? substr( $review->published_at, 0, 10 ) : '' ) );
+			$this->row_date( 'published_at', __( 'Date', 'review-captain' ), $val( 'published_at', ReviewEditor::local_day( $review->published_at ) ) );
 			$this->row_text( 'language', __( 'Language', 'review-captain' ), $val( 'language', $review->language ) );
 		}
 		$this->row_context( $val( 'context_type', (string) $review->context_type ), $val( 'context_id', (string) $review->context_id ) );
 		$this->row_incentivised( '1' === $val( 'incentivised', $review->incentivised ? '1' : '0' ) );
 		if ( ! $external ) {
-			$this->row_reply( $val( 'reply_body', (string) $review->reply_body ), $val( 'reply_at', null !== $review->reply_at ? substr( $review->reply_at, 0, 10 ) : '' ) );
+			$this->row_reply( $val( 'reply_body', (string) $review->reply_body ), $val( 'reply_at', ReviewEditor::local_day( $review->reply_at ) ) );
 		}
 		echo '</tbody></table>';
 		echo '<p class="submit"><button type="submit" class="button button-primary">' . esc_html__( 'Save changes', 'review-captain' ) . '</button></p>';

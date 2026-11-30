@@ -763,7 +763,7 @@ class Renderer {
 			if ( current_user_can( Capabilities::MODERATE ) ) {
 				return '<p class="rc-cta rc-cta--missing">' . esc_html__( 'Review Captain: The review profile for this call to action was not found or has no valid https URL.', 'review-captain' ) . '</p>';
 			}
-			return WidgetRegistry::comment( 'Review Captain: CTA-Profil nicht verfügbar.' );
+			return WidgetRegistry::comment( 'Review Captain: CTA profile not available.' );
 		}
 		$platform = Platform::tryFrom( $profile['platform'] ) ?? Platform::OTHER;
 		$name     = Platform::OTHER === $platform && '' !== $profile['label'] ? $profile['label'] : $platform->label();

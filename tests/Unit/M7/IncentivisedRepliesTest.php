@@ -259,7 +259,8 @@ final class IncentivisedRepliesTest extends M7TestCase {
 
 		[ , $errors ] = ReviewEditor::apply_edit( $r, array( 'reply_body' => 'Danke!', 'reply_at' => '2026-10-07' ) );
 		$this->assertSame( array(), $errors );
-		$this->assertSame( '2026-10-07 00:00:00', $r->reply_at );
+		$this->assertSame( '2026-10-06 22:00:00', $r->reply_at, 'midnight in the site time zone, stored as UTC (P2-19)' );
+		$this->assertSame( '2026-10-07', ReviewEditor::local_day( $r->reply_at ) );
 
 		[ $fields ] = ReviewEditor::apply_edit( $r, array( 'incentivised' => '0', 'reply_body' => '' ) );
 		$this->assertFalse( $r->incentivised );
