@@ -41,6 +41,8 @@ class AuditLog {
 		'capability',
 		'roles',
 		'changes',
+		'profile',
+		'unreviewed',
 	);
 
 	/**

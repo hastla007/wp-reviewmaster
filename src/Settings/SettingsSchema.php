@@ -75,6 +75,21 @@ final class SettingsSchema {
 				),
 				// SET-RC-06: grey hint lines for Review Captain Pro and the dashboard info (off = none at all).
 				'show_pro_hints'    => array( 'type' => 'bool', 'default' => true ),
+				// SET-RC-15 (S8): last applied country profile and when (UTC). Display only, written by
+				// SettingsPage::apply_country_profile(); never exported, imported or set from input.
+				'country_profile'            => array(
+					'type'     => 'enum',
+					'default'  => '',
+					'choices'  => array( '', 'DE', 'AT', 'CH', 'EU', 'OTHER' ),
+					'internal' => true,
+					'export'   => false,
+				),
+				'country_profile_applied_at' => array(
+					'type'     => 'string',
+					'default'  => '',
+					'internal' => true,
+					'export'   => false,
+				),
 			),
 			'sources'     => array(
 				'sync_window_start'       => array( 'type' => 'time', 'default' => '02:00' ),

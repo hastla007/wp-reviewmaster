@@ -30,6 +30,8 @@ final class SettingsFields {
 				'date_format'       => array( __( 'Date format', 'review-captain' ), __( 'PHP date format, e.g. d.m.Y. Empty = WordPress date format. The WordPress time zone applies.', 'review-captain' ) ),
 				'new_review_status' => array( __( 'Status of new reviews', 'review-captain' ), __( 'Applies to submissions via the form. “Approve immediately” publishes unverified texts – recommended only with active moderation.', 'review-captain' ) ),
 				'show_pro_hints'    => array( __( 'Show Pro hints', 'review-captain' ), __( 'Shows grey hint lines about Review Captain Pro features at the end of some settings sections and the box “In Review Captain Pro” on the dashboard. Off = no hints. This does not change any features.', 'review-captain' ) ),
+				'country_profile'            => array( __( 'Applied country profile', 'review-captain' ), __( 'Set when a country profile is applied below and cannot be changed directly. Display only.', 'review-captain' ) ),
+				'country_profile_applied_at' => array( __( 'Country profile applied on (UTC)', 'review-captain' ), __( 'Set when a country profile is applied below and cannot be changed directly.', 'review-captain' ) ),
 			),
 			'sources'     => array(
 				'sync_window_start'       => array( __( 'Sync from', 'review-captain' ), __( 'Start of the time window for automatic syncs (site time).', 'review-captain' ) ),

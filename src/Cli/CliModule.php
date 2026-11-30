@@ -302,6 +302,53 @@ final class CliModule implements Module {
 					),
 				),
 			),
+			// SET-RC-15: country profiles (proposal with preview; applied only with --yes).
+			'settings profile list'  => array(
+				'method'    => 'settings_profile_list',
+				'shortdesc' => __( 'List the country profiles (DE, AT, CH, EU, OTHER).', 'review-captain' ),
+				'synopsis'  => array( $format ),
+			),
+			'settings profile show'  => array(
+				'method'    => 'settings_profile_show',
+				'shortdesc' => __( 'Show the values a country profile proposes, with current value and legal review status.', 'review-captain' ),
+				'synopsis'  => array(
+					array(
+						'type'        => 'positional',
+						'name'        => 'profile',
+						'description' => __( 'Profile key: DE, AT, CH, EU or OTHER.', 'review-captain' ),
+					),
+					$format,
+				),
+			),
+			'settings profile apply' => array(
+				'method'    => 'settings_profile_apply',
+				'shortdesc' => __( 'Apply a country profile: --dry-run shows the changes, --yes applies them (needs --user).', 'review-captain' ),
+				'synopsis'  => array(
+					array(
+						'type'        => 'positional',
+						'name'        => 'profile',
+						'description' => __( 'Profile key: DE, AT, CH, EU or OTHER.', 'review-captain' ),
+					),
+					array(
+						'type'        => 'assoc',
+						'name'        => 'rows',
+						'optional'    => true,
+						'description' => __( 'Only these settings, separated by commas (section.key). Default: the values ticked by default in the preview.', 'review-captain' ),
+					),
+					array(
+						'type'     => 'flag',
+						'name'     => 'dry-run',
+						'optional' => true,
+					),
+					array(
+						'type'        => 'flag',
+						'name'        => 'yes',
+						'optional'    => true,
+						'description' => __( 'Apply, including values that are not legally reviewed.', 'review-captain' ),
+					),
+					$format,
+				),
+			),
 		);
 	}
 }

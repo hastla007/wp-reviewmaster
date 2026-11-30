@@ -5111,3 +5111,271 @@ msgstr "testimonials"
 msgctxt "block keyword"
 msgid "stars"
 msgstr "sterne"
+
+#: src/Admin/Notices.php:63
+msgid "Country profile applied. The previous state was backed up and can be restored under “Advanced”. Changed settings:"
+msgstr "Länderprofil angewendet. Der vorherige Stand wurde gesichert und kann unter „Erweitert“ wiederhergestellt werden. Geänderte Einstellungen:"
+
+#: src/Admin/Notices.php:64
+msgid "Nothing was changed: the selected values already match or may not be changed by you."
+msgstr "Nichts geändert: Die ausgewählten Werte stimmen schon oder du darfst sie nicht ändern."
+
+#: src/Admin/Notices.php:65
+msgid "Nothing was applied: please tick at least one value."
+msgstr "Nichts übernommen: Bitte hake mindestens einen Wert an."
+
+#: src/Admin/Notices.php:66
+msgid "Nothing was applied: please confirm that you have noted the values that are not legally reviewed, or untick them."
+msgstr "Nichts übernommen: Bitte bestätige, dass du die rechtlich nicht geprüften Werte zur Kenntnis genommen hast, oder entferne ihre Haken."
+
+#: src/Admin/Notices.php:67
+msgid "Unknown country profile."
+msgstr "Unbekanntes Länderprofil."
+
+#: src/Admin/SettingsFields.php:33
+msgid "Applied country profile"
+msgstr "Angewendetes Länderprofil"
+
+#: src/Admin/SettingsFields.php:33
+msgid "Set when a country profile is applied below and cannot be changed directly. Display only."
+msgstr "Wird beim Anwenden eines Länderprofils (unten) gesetzt und lässt sich nicht direkt ändern. Nur zur Anzeige."
+
+#: src/Admin/SettingsFields.php:34
+msgid "Country profile applied on (UTC)"
+msgstr "Länderprofil angewendet am (UTC)"
+
+#: src/Admin/SettingsFields.php:34
+msgid "Set when a country profile is applied below and cannot be changed directly."
+msgstr "Wird beim Anwenden eines Länderprofils (unten) gesetzt und lässt sich nicht direkt ändern."
+
+#: src/Admin/SettingsPage.php:1287
+msgid "Last applied: %1$s (%2$s) on %3$s. Values may have been changed since."
+msgstr "Zuletzt angewendet: %1$s (%2$s) am %3$s. Werte können seitdem geändert worden sein."
+
+#: src/Admin/SettingsPage.php:1304
+msgid "Proposal: %s"
+msgstr "Vorschlag: %s"
+
+#: src/Admin/SettingsPage.php:1322 src/Cli/Commands.php:711
+msgid "released on %s"
+msgstr "freigegeben am %s"
+
+#: src/Admin/SettingsPage.php:1354
+msgid "(default)"
+msgstr "(Standard)"
+
+#: src/Admin/SettingsPage.php:1369
+msgid "Needs the “Manage privacy” permission."
+msgstr "Braucht das Recht „Datenschutz verwalten“."
+
+#: src/Admin/SettingsPage.php:1375
+msgid "Your own text is kept unless you tick this row."
+msgstr "Dein eigener Text bleibt, solange du diese Zeile nicht anhakst."
+
+#: src/Admin/SettingsPage.php:1378
+msgid "Would keep data longer or protect it less than now, so it is not ticked by default."
+msgstr "Würde Daten länger aufbewahren oder schwächer schützen als jetzt, daher nicht vorausgewählt."
+
+#: src/Admin/SettingsPage.php:1282
+msgid "Country profile"
+msgstr "Länderprofil"
+
+#: src/Admin/SettingsPage.php:1283
+msgid "A country profile proposes values for the date format, retention periods, texts and display. It is only a proposal: nothing changes until you tick values and apply them. Values marked “not legally reviewed” have not been checked by a lawyer for that country yet."
+msgstr "Ein Länderprofil schlägt Werte für Datumsformat, Aufbewahrungsfristen, Texte und Darstellung vor. Es ist nur ein Vorschlag: Nichts ändert sich, bevor du Werte anhakst und anwendest. Werte mit „rechtlich nicht geprüft“ wurden für dieses Land noch nicht juristisch geprüft."
+
+#: src/Admin/SettingsPage.php:1295
+msgid "Show proposal"
+msgstr "Vorschlag anzeigen"
+
+#: src/Admin/SettingsPage.php:1308
+msgid "Proposed values of the country profile"
+msgstr "Vorgeschlagene Werte des Länderprofils"
+
+#: src/Admin/SettingsPage.php:1309
+msgid "Apply"
+msgstr "Übernehmen"
+
+#: src/Admin/SettingsPage.php:1309
+msgid "Proposed"
+msgstr "Vorschlag"
+
+#: src/Admin/SettingsPage.php:1309
+msgid "Legal review"
+msgstr "Rechtsprüfung"
+
+#: src/Admin/SettingsPage.php:1317 src/Cli/Commands.php:763
+msgid "unchanged"
+msgstr "unverändert"
+
+#: src/Admin/SettingsPage.php:1319 src/Cli/Commands.php:708
+msgid "not legally reviewed"
+msgstr "rechtlich nicht geprüft"
+
+#: src/Admin/SettingsPage.php:1324 src/Cli/Commands.php:711
+msgid "not needed"
+msgstr "nicht nötig"
+
+#: src/Admin/SettingsPage.php:1335
+msgid "I have noted that values marked “not legally reviewed” are proposals without a legal review for this country and that I am responsible for them."
+msgstr "Ich habe zur Kenntnis genommen, dass Werte mit „rechtlich nicht geprüft“ Vorschläge ohne Rechtsprüfung für dieses Land sind und ich für sie verantwortlich bin."
+
+#: src/Admin/SettingsPage.php:1337
+msgid "Only ticked values are applied. A backup is made first, and the change log records old and new values."
+msgstr "Nur angehakte Werte werden übernommen. Vorher wird eine Sicherung angelegt; das Änderungsprotokoll hält alte und neue Werte fest."
+
+#: src/Admin/SettingsPage.php:1338
+msgid "Apply selected values"
+msgstr "Ausgewählte Werte übernehmen"
+
+#: src/Cli/CliModule.php:308
+msgid "List the country profiles (DE, AT, CH, EU, OTHER)."
+msgstr "Länderprofile auflisten (DE, AT, CH, EU, OTHER)."
+
+#: src/Cli/CliModule.php:313
+msgid "Show the values a country profile proposes, with current value and legal review status."
+msgstr "Vorgeschlagene Werte eines Länderprofils mit aktuellem Wert und Stand der Rechtsprüfung anzeigen."
+
+#: src/Cli/CliModule.php:318 src/Cli/CliModule.php:330
+msgid "Profile key: DE, AT, CH, EU or OTHER."
+msgstr "Profilschlüssel: DE, AT, CH, EU oder OTHER."
+
+#: src/Cli/CliModule.php:325
+msgid "Apply a country profile: --dry-run shows the changes, --yes applies them (needs --user)."
+msgstr "Länderprofil anwenden: --dry-run zeigt die Änderungen, --yes übernimmt sie (braucht --user)."
+
+#: src/Cli/CliModule.php:336
+msgid "Only these settings, separated by commas (section.key). Default: the values ticked by default in the preview."
+msgstr "Nur diese Einstellungen, durch Kommas getrennt (bereich.schluessel). Standard: die in der Vorschau vorausgewählten Werte."
+
+#: src/Cli/CliModule.php:347
+msgid "Apply, including values that are not legally reviewed."
+msgstr "Übernehmen, auch rechtlich nicht geprüfte Werte."
+
+#: src/Cli/Commands.php:747
+msgid "Unknown country profile “%s”. Known: DE, AT, CH, EU, OTHER."
+msgstr "Unbekanntes Länderprofil „%s“. Bekannt: DE, AT, CH, EU, OTHER."
+
+#: src/Cli/Commands.php:814
+msgid "Apply the profile only with --yes, or show the changes with --dry-run."
+msgstr "Profil nur mit --yes übernehmen oder mit --dry-run die Änderungen anzeigen."
+
+#: src/Cli/Commands.php:835
+msgid "Skipped (not in the profile, unchanged or without permission): %s"
+msgstr "Übersprungen (nicht im Profil, unverändert oder ohne Berechtigung): %s"
+
+#: src/Cli/Commands.php:840
+msgid "The profile contains no changes compared to the current settings."
+msgstr "Das Profil enthält keine Änderungen gegenüber den aktuellen Einstellungen."
+
+#: src/Cli/Commands.php:847
+msgid "Not legally reviewed: %s"
+msgstr "Rechtlich nicht geprüft: %s"
+
+#: src/Cli/Commands.php:861
+msgid "%1$d settings changed by the country profile %2$s. The previous state was backed up."
+msgstr "%1$d Einstellungen durch das Länderprofil %2$s geändert. Der vorherige Stand wurde gesichert."
+
+#: src/Settings/CountryPresets.php:70
+msgid "Germany"
+msgstr "Deutschland"
+
+#: src/Settings/CountryPresets.php:71
+msgid "Austria"
+msgstr "Österreich"
+
+#: src/Settings/CountryPresets.php:72
+msgid "Switzerland"
+msgstr "Schweiz"
+
+#: src/Settings/CountryPresets.php:73
+msgid "EU (general)"
+msgstr "EU (allgemein)"
+
+#: src/Settings/CountryPresets.php:74
+msgid "Other countries"
+msgstr "Andere Länder"
+
+#: src/Settings/CountryPresets.php:87
+msgid "Empty = default text of the language file. No fixed wording until the text is legally released."
+msgstr "Leer = Standardtext der Sprachdatei. Kein fester Wortlaut, solange der Text nicht rechtlich freigegeben ist."
+
+#: src/Settings/CountryPresets.php:99
+msgid "Day.month.year, as usual in German-speaking countries."
+msgstr "Tag.Monat.Jahr, wie im deutschsprachigen Raum üblich."
+
+#: src/Settings/CountryPresets.php:100
+msgid "Empty = date format of WordPress."
+msgstr "Leer = Datumsformat von WordPress."
+
+#: src/Settings/CountryPresets.php:101
+msgid "New reviews wait for moderation before they appear."
+msgstr "Neue Bewertungen warten auf Moderation, bevor sie erscheinen."
+
+#: src/Settings/CountryPresets.php:102
+msgid "Asks for consent to publication. A profile never switches it off."
+msgstr "Fragt die Einwilligung zur Veröffentlichung ab. Ein Profil schaltet das nie aus."
+
+#: src/Settings/CountryPresets.php:106
+msgid "Built-in check without third parties. The form then needs JavaScript, so this row is not ticked by default."
+msgstr "Eingebaute Prüfung ohne Dritte. Das Formular braucht dann JavaScript, daher ist die Zeile nicht vorausgewählt."
+
+#: src/Settings/CountryPresets.php:107
+msgid "Tells visitors whether and how reviews are checked (transparency)."
+msgstr "Informiert Besucher, ob und wie Bewertungen geprüft werden (Transparenz)."
+
+#: src/Settings/CountryPresets.php:110
+msgid "Position of the notice next to the list."
+msgstr "Position des Hinweises an der Liste."
+
+#: src/Settings/CountryPresets.php:111
+msgid "The notice explains the levels; no extra label on every card."
+msgstr "Der Hinweis erklärt die Stufen; keine zusätzliche Kennzeichnung an jeder Karte."
+
+#: src/Settings/CountryPresets.php:116
+msgid "The star filter stays allowed and is disclosed by the filter notice."
+msgstr "Der Sternefilter bleibt erlaubt und wird durch den Filterhinweis offengelegt."
+
+#: src/Settings/CountryPresets.php:118
+msgid "No Gravatar, so no transfer to a third party. A profile never switches it on."
+msgstr "Kein Gravatar, also keine Übermittlung an Dritte. Ein Profil schaltet es nie ein."
+
+#: src/Settings/CountryPresets.php:119
+msgid "Shows the date itself instead of “3 days ago”."
+msgstr "Zeigt das Datum selbst statt „vor 3 Tagen“."
+
+#: src/Settings/CountryPresets.php:120
+msgid "Proposal: remove the email address after 12 months (decision S9)."
+msgstr "Vorschlag: E-Mail-Adresse nach 12 Monaten entfernen (Entscheidung S9)."
+
+#: src/Settings/CountryPresets.php:121
+msgid "0 = published reviews stay until consent is withdrawn."
+msgstr "0 = veröffentlichte Bewertungen bleiben bis zum Widerruf der Einwilligung."
+
+#: src/Settings/CountryPresets.php:122
+msgid "Rejected submissions are deleted after this period."
+msgstr "Abgelehnte Einreichungen werden nach dieser Frist gelöscht."
+
+#: src/Settings/CountryPresets.php:123
+msgid "Earlier versions of corrected reviews are deleted after this period."
+msgstr "Frühere Fassungen korrigierter Bewertungen werden nach dieser Frist gelöscht."
+
+#: src/Settings/CountryPresets.php:124
+msgid "Logs without content are deleted after this period."
+msgstr "Protokolle ohne Inhalte werden nach dieser Frist gelöscht."
+
+#: src/Settings/CountryPresets.php:125
+msgid "Proof of settings and role changes."
+msgstr "Nachweis von Einstellungs- und Rechteänderungen."
+
+#: src/Settings/CountryPresets.php:126
+msgid "Finished background tasks are deleted after this period."
+msgstr "Erledigte Hintergrundaufgaben werden nach dieser Frist gelöscht."
+
+#: src/Settings/CountryPresets.php:127
+msgid "Platform reviews no longer confirmed by the source are deleted after this period."
+msgstr "Plattform-Bewertungen, die die Quelle nicht mehr bestätigt, werden nach dieser Frist gelöscht."
+
+#: src/Settings/CountryPresets.php:128
+msgid "On an erasure request the review stays without personal data."
+msgstr "Bei einer Löschanfrage bleibt die Bewertung ohne personenbezogene Daten erhalten."
