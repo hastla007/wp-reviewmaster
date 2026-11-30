@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace ReviewCaptain\Tests\Unit\Admin;
 
 use ReviewCaptain\Admin\ConfigTransfer;
+use ReviewCaptain\Audit\SettingsChanges;
 use ReviewCaptain\Admin\SettingsPage;
 use ReviewCaptain\Security\Capabilities;
 use ReviewCaptain\Settings\Settings;
@@ -201,6 +202,14 @@ final class ConfigTransferTest extends AdminTestCase {
 		$this->assertNotEmpty( get_option( ConfigTransfer::BACKUP_OPTION ) );
 		$this->assertCount( 1, $this->audit_rows( 'settings.imported' ) );
 
+		// P3-11: the Advanced tab shows what a restore would change before it is done.
+		$_GET = array( 'page' => SettingsPage::SLUG, 'tab' => 'advanced' );
+		ob_start();
+		$page->render();
+		$html = (string) ob_get_clean();
+		$this->assertStringContainsString( 'rc-admin-rollback-preview', $html );
+		$this->assertStringContainsString( 'Restoring changes 1 setting', $html );
+
 		$this->post( 'rollback_settings', array() );
 		$this->assertStringContainsString( 'rollback_done', $this->run_handler( array( $page, 'handle_rollback' ) ) );
 		$this->plugin()->settings()->flush();
@@ -227,6 +236,19 @@ final class ConfigTransferTest extends AdminTestCase {
 		$transfer->rollback();
 		$stored = get_option( Settings::OPTION );
 		$this->assertFalse( $stored['privacy']['delete_data_on_uninstall'] );
+	}
+
+	public function test_rollback_preview_lists_what_a_restore_changes_and_changes_nothing(): void {
+		update_option( Settings::OPTION, array( 'display' => array( 'show_avatar' => false ), 'general' => array( 'brand_name' => 'Alt' ) ) );
+		$transfer = new ConfigTransfer( new Settings() );
+		$this->assertNull( $transfer->rollback_preview() );
+		$transfer->apply( array( 'display' => array( 'show_avatar' => false ), 'general' => array( 'brand_name' => 'Alt' ) ) );
+		update_option( Settings::OPTION, array( 'display' => array( 'show_avatar' => true ), 'general' => array( 'brand_name' => 'Neu' ), 'privacy' => array( 'delete_data_on_uninstall' => false ) ) );
+
+		$preview = array_column( (array) $transfer->rollback_preview(), null, 'field' );
+		$this->assertSame( array( 'from' => true, 'to' => false ), array_intersect_key( $preview['display.show_avatar'], array( 'from' => 1, 'to' => 1 ) ) );
+		$this->assertSame( SettingsChanges::HIDDEN, $preview['general.brand_name']['to'], 'contact data masked as in the log' );
+		$this->assertTrue( get_option( Settings::OPTION )['display']['show_avatar'], 'the preview stores nothing' );
 	}
 
 	public function test_rollback_keeps_confirmed_deletion_that_is_still_on(): void {

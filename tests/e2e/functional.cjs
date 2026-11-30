@@ -165,6 +165,21 @@ async function submitForm(page, url, data) {
     }
   }
 
+  // P5-14: no horizontal page scroll on any settings tab on phones (logged-in admin, 390 and 320 px).
+  const state = await admin.storageState();
+  for (const width of [390, 320]) {
+    const mobile = await browser.newContext({ viewport: { width, height: 800 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, storageState: state });
+    const m = await mobile.newPage();
+    const wide = [];
+    for (const tab of ['general', 'sources', 'requests', 'submissions', 'display', 'privacy', 'access', 'advanced']) {
+      await m.goto(`${BASE}/wp-admin/admin.php?page=review-captain-settings&tab=${tab}`);
+      const sw = await m.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      if (sw > 1) wide.push(`${tab}+${sw}px`);
+    }
+    rec(`settings.mobile_${width}`, wide.length === 0, wide.length ? `seitlicher Bildlauf: ${wide.join(', ')}` : 'alle 8 Reiter ohne seitlichen Bildlauf');
+    await mobile.close();
+  }
+
   fs.writeFileSync(path.join(E2E_DIR, 'results-functional.json'), JSON.stringify({ run: RUN, results }, null, 2));
   await browser.close();
 })().catch((e) => { console.error(e); fs.writeFileSync(path.join(E2E_DIR, 'results-functional.json'), JSON.stringify({ error: String(e), results }, null, 2)); process.exit(1); });
