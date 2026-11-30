@@ -24,6 +24,7 @@ use ReviewCaptain\Maintenance\Reconciler;
 use ReviewCaptain\Plugin;
 use ReviewCaptain\Security\Capabilities;
 use ReviewCaptain\Security\Crypto;
+use ReviewCaptain\Settings\CountryPresets;
 use ReviewCaptain\Settings\SettingsSchema;
 use ReviewCaptain\Support\Requirements;
 
@@ -693,6 +694,173 @@ class Commands {
 		$this->out->success( sprintf( __( '%d settings imported. The previous state was backed up.', 'review-captain' ), count( $changed ) ) );
 		return array(
 			'diff'    => $rows,
+			'changed' => $changed,
+		);
+	}
+
+	/**
+	 * Legal review status of a profile row for output.
+	 *
+	 * @param array<string, mixed> $row Preview row.
+	 */
+	private static function profile_review_status( array $row ): string {
+		if ( CountryPresets::unreviewed( $row ) ) {
+			return __( 'not legally reviewed', 'review-captain' );
+		}
+		/* translators: %s: date */
+		return $row['legal'] ? sprintf( __( 'released on %s', 'review-captain' ), (string) $row['reviewed'] ) : __( 'not needed', 'review-captain' );
+	}
+
+	/**
+	 * `settings profile list [--format=<f>]`.
+	 *
+	 * @param list<string>          $args  Args.
+	 * @param array<string, string> $assoc Assoc args.
+	 * @return list<array<string, mixed>>
+	 */
+	public function settings_profile_list( array $args, array $assoc ): array {
+		$rows = array();
+		foreach ( CountryPresets::all() as $key => $profile ) {
+			$open   = count( array_filter( $profile['rows'], array( CountryPresets::class, 'unreviewed' ) ) );
+			$rows[] = array(
+				'profile'      => $key,
+				'label'        => $profile['label'],
+				'values'       => count( $profile['rows'] ),
+				'not_reviewed' => $open,
+			);
+		}
+		$this->out->table( $rows, array( 'profile', 'label', 'values', 'not_reviewed' ), (string) ( $assoc['format'] ?? 'table' ) );
+		return $rows;
+	}
+
+	/**
+	 * Preview rows of a profile for output, or null (error printed) for an unknown key.
+	 *
+	 * @param string $profile Profile key.
+	 * @return list<array<string, mixed>>|null
+	 */
+	private function profile_preview( string $profile ): ?array {
+		$check = get_current_user_id() > 0 ? array( SettingsPage::class, 'can_write_tab' ) : null;
+		$rows  = CountryPresets::preview( $profile, $this->plugin->settings()->all(), $check, SettingsPage::pro_field_gate() );
+		if ( null === $rows ) {
+			/* translators: %s: profile key */
+			$this->out->error( sprintf( __( 'Unknown country profile “%s”. Known: DE, AT, CH, EU, OTHER.', 'review-captain' ), $profile ) );
+		}
+		return $rows;
+	}
+
+	/**
+	 * Output form of preview rows.
+	 *
+	 * @param list<array<string, mixed>> $rows Preview rows.
+	 * @return list<array<string, string>>
+	 */
+	private static function profile_table( array $rows ): array {
+		$out = array();
+		foreach ( $rows as $row ) {
+			$field = SettingsSchema::fields()[ $row['tab'] ][ $row['key'] ] ?? array();
+			if ( ! $row['changes'] ) {
+				$state = __( 'unchanged', 'review-captain' );
+			} elseif ( '' !== $row['locked'] ) {
+				$state = 'locked:' . $row['locked'];
+			} else {
+				$state = $row['selected'] ? 'yes' : 'no' . ( '' !== $row['held'] ? ':' . $row['held'] : '' );
+			}
+			$out[] = array(
+				'key'      => $row['id'],
+				'current'  => ConfigTransfer::display_value( self::settings_output_value( (string) $row['key'], $field, $row['current'] ) ),
+				'proposed' => ConfigTransfer::display_value( self::settings_output_value( (string) $row['key'], $field, $row['proposed'] ) ),
+				'review'   => self::profile_review_status( $row ),
+				'selected' => $state,
+			);
+		}
+		return $out;
+	}
+
+	/**
+	 * `settings profile show <KEY> [--format=<f>]` – changes nothing.
+	 *
+	 * @param list<string>          $args  Args.
+	 * @param array<string, string> $assoc Assoc args.
+	 * @return list<array<string, string>>
+	 */
+	public function settings_profile_show( array $args, array $assoc ): array {
+		$rows = $this->profile_preview( (string) ( $args[0] ?? '' ) );
+		if ( null === $rows ) {
+			return array();
+		}
+		$table = self::profile_table( $rows );
+		$this->out->table( $table, array( 'key', 'current', 'proposed', 'review', 'selected' ), (string) ( $assoc['format'] ?? 'table' ) );
+		return $table;
+	}
+
+	/**
+	 * `settings profile apply <KEY> [--rows=<keys>] [--dry-run] [--yes]` – same rules as the button on
+	 * the settings page: only the default selection (or --rows), validation, rights, backup, audit.
+	 * --yes is the explicit confirmation, also for values that are not legally reviewed.
+	 *
+	 * @param list<string>          $args  Args.
+	 * @param array<string, string> $assoc Assoc args.
+	 * @return array{diff: list<array<string, string>>, changed: list<string>}
+	 */
+	public function settings_profile_apply( array $args, array $assoc ): array {
+		$none    = array(
+			'diff'    => array(),
+			'changed' => array(),
+		);
+		$profile = strtoupper( (string) ( $args[0] ?? '' ) );
+		$dry     = ! empty( $assoc['dry-run'] );
+		if ( ! $dry && empty( $assoc['yes'] ) ) {
+			$this->out->error( __( 'Apply the profile only with --yes, or show the changes with --dry-run.', 'review-captain' ) );
+			return $none;
+		}
+		if ( ! $this->settings_require_writer( array() ) ) {
+			return $none;
+		}
+		$rows = $this->profile_preview( $profile );
+		if ( null === $rows ) {
+			return $none;
+		}
+		$wanted = isset( $assoc['rows'] ) ? array_values( array_filter( array_map( 'trim', explode( ',', (string) $assoc['rows'] ) ), 'strlen' ) ) : null;
+		$take   = array_values(
+			array_filter(
+				$rows,
+				static fn( array $row ): bool => $row['changes'] && $row['writable'] && ( null === $wanted ? $row['selected'] : in_array( $row['id'], $wanted, true ) )
+			)
+		);
+		if ( null !== $wanted ) {
+			$unknown = array_diff( $wanted, array_column( $take, 'id' ) );
+			if ( $unknown ) {
+				/* translators: %s: settings keys */
+				$this->out->warning( sprintf( __( 'Skipped (not in the profile, unchanged or without permission): %s', 'review-captain' ), implode( ', ', $unknown ) ) );
+			}
+		}
+		$table = self::profile_table( $take );
+		if ( ! $take ) {
+			$this->out->success( __( 'The profile contains no changes compared to the current settings.', 'review-captain' ) );
+			return $none;
+		}
+		$this->out->table( $table, array( 'key', 'current', 'proposed', 'review' ), (string) ( $assoc['format'] ?? 'table' ) );
+		$open = array_column( array_filter( $take, array( CountryPresets::class, 'unreviewed' ) ), 'id' );
+		if ( $open ) {
+			/* translators: %s: settings keys */
+			$this->out->warning( sprintf( __( 'Not legally reviewed: %s', 'review-captain' ), implode( ', ', $open ) ) );
+		}
+		if ( $dry ) {
+			/* translators: %d: number of changes */
+			$this->out->success( sprintf( __( 'Dry run: %d changes, nothing saved.', 'review-captain' ), count( $take ) ) );
+			return array(
+				'diff'    => $table,
+				'changed' => array(),
+			);
+		}
+		$result = $this->settings_page()->apply_country_profile( $profile, array_column( $take, 'id' ) );
+		$this->plugin->settings()->flush();
+		$changed = null === $result ? array() : $result['changed'];
+		/* translators: 1: number of settings, 2: profile key */
+		$this->out->success( sprintf( __( '%1$d settings changed by the country profile %2$s. The previous state was backed up.', 'review-captain' ), count( $changed ), $profile ) );
+		return array(
+			'diff'    => $table,
 			'changed' => $changed,
 		);
 	}

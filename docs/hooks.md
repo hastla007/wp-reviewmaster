@@ -4,16 +4,17 @@
 
 Erfasst sind alle Aufrufe von `do_action()`/`apply_filters()` (inkl. `_ref_array`/`_deprecated`) mit Hook-Namen, die mit `review_captain_` beginnen, in `src/`, `templates/`, `blocks/`, `review-captain.php` und `uninstall.php`. Als Klassenkonstante angegebene Namen sind aufgelöst. Parameter stammen aus dem Docblock direkt über dem Aufruf, sonst aus den Argumenten. Welche Hooks öffentliche, versionierte Verträge sind, regelt [ADR-0007](adr/0007-oeffentliche-hooks-v1.md) bzw. die Hook-Tabelle in [conventions.md](architecture/conventions.md); alle übrigen sind Erweiterungspunkte ohne Stabilitätszusage ([ADR-0002](adr/0002-hook-praefix-review-captain.md)). Interne Cron-Hooks (`review_captain_run_jobs`, `review_captain_daily_maintenance`) werden von WP-Cron/Action Scheduler ausgelöst und erscheinen hier daher nicht.
 
-Anzahl: 65 Aufrufstellen, 62 Hooks.
+Anzahl: 66 Aufrufstellen, 63 Hooks.
 
 | Name | Typ | Parameter | Datei:Zeile |
 |---|---|---|---|
 | `review_captain_allow_min_rating` | filter | `bool $allowed` – Value of display.allow_min_rating | `src/Widgets/WidgetDefinition.php:296` |
-| `review_captain_audit_allowed_keys` | filter | `self::ALLOWED_KEYS` | `src/Audit/AuditLog.php:87` |
+| `review_captain_audit_allowed_keys` | filter | `self::ALLOWED_KEYS` | `src/Audit/AuditLog.php:89` |
 | `review_captain_blocked_email_domains` | filter | `list<string> $domains` – Domains | `src/Frontend/FormHandler.php:471` |
 | `review_captain_budget_warning` | action | `string $scope` – Scope<br>`int $used` – Used units<br>`int $limit` – Limit | `src/Jobs/Budget.php:89` |
 | `review_captain_connector_runtime_v1` | filter | `bool $enabled` – Default false<br>`string $key` – Connector key | `src/Connectors/Registry.php:223` |
 | `review_captain_connectors_v1` | action | `Registry $registry` – Registry | `src/Connectors/Registry.php:82` |
+| `review_captain_country_presets_v1` | filter | `array<string, array{label: string, rows: array<string, array{value: mixed, legal?: bool, reviewed?: string, hint?: string, preselect?: bool}>}> $profiles` – Profiles by key; rows by 'tab.key' | `src/Settings/CountryPresets.php:154` |
 | `review_captain_debug_log_line` | filter | `string $line` – Line without personal data | `src/Jobs/Runner.php:424` |
 | `review_captain_diagnostics_sections` | filter | `array()` | `src/Admin/DiagnosticsPage.php:239` |
 | `review_captain_embed_hosts` | filter | `list<string> $hosts` – Hosts | `src/Security/EmbedPolicy.php:48` |
@@ -32,9 +33,9 @@ Anzahl: 65 Aufrufstellen, 62 Hooks.
 | `review_captain_pow_max_number_v1` | filter | `int $max_number` – Upper bound | `src/Security/PowCaptcha.php:88` |
 | `review_captain_privacy_personal_meta_keys` | filter | `list<string> $keys` – Keys | `src/Privacy/PersonalData.php:252` |
 | `review_captain_privacy_policy_url` | filter | `string $url` – URL ('' = no link) | `src/Frontend/PublicTexts.php:194` |
-| `review_captain_pro_field_writable` | filter | `bool $writable` – Default: answer of `review_captain_pro_settings_writable`<br>`string $tab` – Tab key<br>`string $key` – Field key | `src/Admin/SettingsPage.php:118` |
+| `review_captain_pro_field_writable` | filter | `bool $writable` – Default: answer of `review_captain_pro_settings_writable`<br>`string $tab` – Tab key<br>`string $key` – Field key | `src/Admin/SettingsPage.php:119` |
 | `review_captain_pro_info_items` | filter | `array<string, string> $items` – Id (DashboardPage::PRO_INFO_*) => label | `src/Admin/DashboardPage.php:195` |
-| `review_captain_pro_settings_writable` | filter | `bool $writable` – Default false | `src/Admin/SettingsPage.php:96` |
+| `review_captain_pro_settings_writable` | filter | `bool $writable` – Default false | `src/Admin/SettingsPage.php:97` |
 | `review_captain_process_job_v1` | filter | `array\|null $result` – null = not handled<br>`string $type` – Job type<br>`array $payload` – Payload | `src/Jobs/Runner.php:326` |
 | `review_captain_providers_v1` | action | `ProviderRegistry $registry` – Registry | `src/Providers/ProviderRegistry.php:65` |
 | `review_captain_public_text` | filter | `string $text` – Text (setting or translated default)<br>`string $id` – "tab.key", e.g. "submissions.consent_text" or "display.label_unverified" | `src/Frontend/PublicTexts.php:78` |
@@ -56,10 +57,10 @@ Anzahl: 65 Aufrufstellen, 62 Hooks.
 | `review_captain_schema_eligible` | filter | `bool $eligible` – Always true here<br>`Review $r` – Review<br>`array<string, mixed> $ctx` – Context | `src/Seo/SchemaEligibility.php:139` |
 | `review_captain_schema_min_reviews` | filter | `int $min` – Minimum from the setting | `src/Seo/SeoModule.php:143` |
 | `review_captain_schema_post_item_type` | filter | `$type`<br>`$r` | `src/Seo/SchemaBuilder.php:126` |
-| `review_captain_settings_cross_check` | filter | `list<array{fields: list<string>, message: string}> $out` – Failed checks<br>`string $tab` – Tab<br>`array<string, mixed> $values` – Tab values | `src/Settings/SettingsSchema.php:673` |
+| `review_captain_settings_cross_check` | filter | `list<array{fields: list<string>, message: string}> $out` – Failed checks<br>`string $tab` – Tab<br>`array<string, mixed> $values` – Tab values | `src/Settings/SettingsSchema.php:688` |
 | `review_captain_settings_hint_link` | filter | `string $link` – Default ''<br>`string $id` – Hint id | `src/Admin/SettingsHints.php:70` |
 | `review_captain_settings_hints` | filter | `list<array{id: string, tab: string, title: string, text: string, link: string}> $hints` – Hint lines | `src/Admin/SettingsHints.php:94` |
-| `review_captain_settings_schema` | filter | `array $core` – Schema | `src/Settings/SettingsSchema.php:391` |
+| `review_captain_settings_schema` | filter | `array $core` – Schema | `src/Settings/SettingsSchema.php:406` |
 | `review_captain_setup_checklist_detected` | filter | `array<string, bool> $detected` – Detected steps | `src/Admin/SetupChecklist.php:112` |
 | `review_captain_show_pro_info` | filter | `bool $show` – Default: setting general.show_pro_hints (on); the Pro add-on returns | `src/Admin/DashboardPage.php:222` |
 | `review_captain_side_effect_free_job_prefixes` | filter | `self::SIDE_EFFECT_FREE_PREFIXES` | `src/Jobs/Runner.php:235` |

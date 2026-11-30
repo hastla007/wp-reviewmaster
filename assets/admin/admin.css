@@ -80,3 +80,7 @@
 .rc-admin-matrix-help dd { margin-left: 0; }
 .rc-admin-field-error { color: #b32d2e; margin: .4em 0 0; }
 .rc-admin-errors:focus { outline: 2px solid var(--wp-admin-theme-color, #2271b1); }
+
+/* SET-RC-15: country profile preview. Warning badge for values without legal review (text, not colour alone). */
+.rc-admin-profile-table td, .rc-admin-profile-table th { vertical-align: top; }
+.rc-admin-badge-unreviewed { display: inline-block; padding: 0 6px; border: 1px solid #996800; border-radius: 3px; background: #fcf9e8; color: #614200; font-size: 12px; line-height: 20px; }

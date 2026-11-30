@@ -19,6 +19,8 @@ Legende
 | `general.date_format` | Wie werden Daten angezeigt? | Einstellungen › Allgemein | global (Widget darf überschreiben) | Core | `''` → WP-Format | manage_settings | S |
 | `general.new_review_status` | Sollen neue eingereichte Reviews sofort sichtbar sein? | Einstellungen › Allgemein | global | Core | `pending` | manage_settings | S |
 | `general.show_pro_hints` | Sollen graue Hinweise auf Review Captain Pro erscheinen? (SET-RC-06) | Einstellungen › Allgemein | global | Core | `true` | manage_settings | S |
+| `general.country_profile` | intern: zuletzt angewendetes Länderprofil (SET-RC-15) | – (nur Anzeige „Zuletzt angewendet …“) | global (site) | Core | `''` | – | S |
+| `general.country_profile_applied_at` | intern: Zeitpunkt des Anwendens (UTC) | – (nur Anzeige) | global (site) | Core | `''` | – | S |
 | `sources.sync_window_start` | Wann darf synchronisiert werden (Beginn)? | Einstellungen › Quellen & Synchronisierung | global (Profil darf einschränken) | Core | `02:00` | manage_settings | S |
 | `sources.sync_window_end` | … (Ende)? | Einstellungen › Quellen & Synchronisierung | global | Core | `05:00` | manage_settings | S |
 | `sources.max_pages_per_run` | Wie viel wird pro Lauf höchstens abgerufen? | Einstellungen › Quellen & Synchronisierung | global (Profil darf senken) | Core | `5` | manage_settings | S |
