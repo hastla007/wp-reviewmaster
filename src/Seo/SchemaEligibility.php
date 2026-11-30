@@ -34,6 +34,7 @@ final class SchemaEligibility {
 		'external_platform',
 		'not_review',
 		'not_approved',
+		'incentivised',
 		'self_serving',
 		'context_not_supported',
 		'context_disabled',
@@ -83,6 +84,10 @@ final class SchemaEligibility {
 		// E3 – status.
 		if ( ReviewStatus::APPROVED !== $r->status ) {
 			return self::no( 'not_approved' );
+		}
+		// E3b – received in exchange for a benefit (SET-RC-12): shown with its label, never marked up.
+		if ( $r->incentivised ) {
+			return self::no( 'incentivised' );
 		}
 		// E4 – context. Organization/LocalBusiness reviews never get markup; there is no switch for it.
 		if ( null === $r->context_type || '' === $r->context_type || 'organization' === $r->context_type ) {
@@ -161,6 +166,7 @@ final class SchemaEligibility {
 			'external_platform'     => __( 'External platform review – displayed but never marked up.', 'review-captain' ),
 			'not_review'            => __( 'Testimonial – no review markup.', 'review-captain' ),
 			'not_approved'          => __( 'Not approved.', 'review-captain' ),
+			'incentivised'          => __( 'Received in exchange for a benefit – shown with a label, but never marked up.', 'review-captain' ),
 			'self_serving'          => __( 'Review of your own business – self-serving, no markup.', 'review-captain' ),
 			'context_not_supported' => __( 'Context is not supported for review markup.', 'review-captain' ),
 			'context_disabled'      => __( 'Markup for this content type is switched off in the settings.', 'review-captain' ),

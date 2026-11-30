@@ -260,12 +260,18 @@ final class CliModule implements Module {
 			),
 			'settings export'    => array(
 				'method'    => 'settings_export',
-				'shortdesc' => __( 'Print the configuration as JSON or write it to a file (without credentials).', 'review-captain' ),
+				'shortdesc' => __( 'Print the configuration as JSON or write it to a file (without credentials; contact details only with --with-contacts).', 'review-captain' ),
 				'synopsis'  => array(
 					array(
 						'type'     => 'assoc',
 						'name'     => 'file',
 						'optional' => true,
+					),
+					array(
+						'type'        => 'flag',
+						'name'        => 'with-contacts',
+						'optional'    => true,
+						'description' => __( 'Export with contact details (recipient addresses, brand name, sender details).', 'review-captain' ),
 					),
 				),
 			),

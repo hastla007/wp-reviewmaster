@@ -26,7 +26,7 @@ use ReviewCaptain\Widgets\WidgetDefinition;
  *
  * Protection: nonce, honeypot, signed render timestamp (min. `submissions.min_seconds`, default
  * 3 s), optional proof-of-work check and external spam checks (SET-RC-11, PowCaptcha), rate limit per IP hash (wp_hash; the plain IP is never stored), signed context, strict
- * field validation, blocked e-mail domains. Moderation rules (hold words, links) only ever hold a
+ * field validation, blocked e-mail domains, optionally a confirmed purchase (SET-RC-32, PurchaseGate). Moderation rules (hold words, links) only ever hold a
  * review for moderation (SET-RC-10); nothing is silently dropped.
  * Result is communicated via redirect back (rc_submitted / rc_error).
  */
@@ -195,6 +195,20 @@ class FormHandler {
 			}
 		}
 
+		// SET-RC-32: only confirmed buyers/participants (trusted source). Clear message, nothing stored.
+		$proofs = array();
+		$gate   = new PurchaseGate( $this->plugin );
+		if ( $gate->required() ) {
+			$invite = PurchaseGate::invite_token( $post );
+			foreach ( null === $multi ? array( $cid ) : $multi as $check_id ) {
+				$check = $gate->check( $type, (string) $check_id, $invite );
+				if ( ! $check['ok'] ) {
+					return $fail( array( $check['code'] ) );
+				}
+				$proofs[ (string) $check_id ] = $check;
+			}
+		}
+
 		// Field validation.
 		$errors  = array();
 		$rating  = (string) ( $post['rc_rating'] ?? '' );
@@ -303,6 +317,11 @@ class FormHandler {
 		foreach ( $targets as $target_id => $item ) {
 			$target_id = (string) $target_id;
 			$review    = $this->build_review( $settings, $item['rating'], $title, $item['body'], $name, $email, $consent, $type, $target_id );
+			if ( isset( $proofs[ $target_id ] ) && null !== $proofs[ $target_id ]['level'] ) {
+				// Level confirmed by a trusted source (SET-RC-32, RC-041) – never by the visitor's input.
+				$review->verification                = $proofs[ $target_id ]['level'];
+				$review->meta['verification_source'] = $proofs[ $target_id ]['source'];
+			}
 			if ( $unique && '' !== $target_id ) {
 				$review->submission_key = self::submission_key( $email, $type, $target_id );
 			} elseif ( null === $multi ) {
@@ -351,6 +370,7 @@ class FormHandler {
 		if ( $settings->get( 'submissions', 'notify_admin', true ) ) {
 			$this->notify_admin( $first );
 		}
+		RequestResponse::record( $this->plugin, $saved, $post ); // P2-10: review over an invitation link.
 		$out            = $success( $first, ReviewStatus::APPROVED === $first->status );
 		$out['reviews'] = $saved;
 		return $out;
@@ -388,6 +408,14 @@ class FormHandler {
 		$review->author_user_id  = is_user_logged_in() ? (int) get_current_user_id() : null;
 		$review->context_type    = '' !== $type ? $type : null;
 		$review->context_id      = '' !== $type && '' !== $cid ? $cid : null;
+		/**
+		 * Whether this submission was received in exchange for a benefit (SET-RC-12), e.g. when an
+		 * invitation campaign of an add-on promised a voucher. Only strict `true` sets the flag.
+		 *
+		 * @param bool   $incentivised Default false.
+		 * @param Review $review       Review (not yet stored).
+		 */
+		$review->incentivised    = true === apply_filters( 'review_captain_submission_incentivised', false, $review );
 		return $review;
 	}
 
@@ -623,6 +651,7 @@ class FormHandler {
 	 * @return array<string, string>
 	 */
 	public static function error_messages(): array {
+		$days = max( 1, ( new PurchaseGate( Plugin::instance() ) )->max_age_days() );
 		return array(
 			'disabled'     => __( 'Reviews cannot be submitted at this time.', 'review-captain' ),
 			'nonce'        => __( 'Your session has expired. Please reload the page and submit the form again.', 'review-captain' ),
@@ -644,6 +673,13 @@ class FormHandler {
 			'item_rating'     => __( 'Please select 1 to 5 stars for each reviewed product.', 'review-captain' ),
 			'item_body_short' => __( 'The text for a reviewed product is too short.', 'review-captain' ),
 			'item_body_long'  => __( 'The text for a reviewed product is too long.', 'review-captain' ),
+			'purchase_login'    => __( 'Only customers with a confirmed purchase can leave a review here. Please log in with your customer account or open the link from your review invitation.', 'review-captain' ),
+			'purchase_required' => __( 'There is no confirmed purchase for this review. Reviews are only possible here after a confirmed purchase or through the link from a review invitation.', 'review-captain' ),
+			'purchase_too_old'  => sprintf(
+				/* translators: %s: number of days */
+				_n( 'Reviews are only possible here up to %s day after the purchase. Your purchase was longer ago.', 'Reviews are only possible here up to %s days after the purchase. Your purchase was longer ago.', $days, 'review-captain' ),
+				number_format_i18n( $days )
+			),
 			'photo_upload'      => PhotoStore::message( 'photo_upload' ),
 			'photo_size'        => PhotoStore::message( 'photo_size' ),
 			'photo_type'        => PhotoStore::message( 'photo_type' ),

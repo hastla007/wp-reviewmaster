@@ -278,6 +278,10 @@ final class ReviewsPage {
 		echo '<tr><th scope="row">' . esc_html__( 'Verification', 'review-captain' ) . '</th><td>';
 		echo esc_html( ReviewEditor::TYPE_EXTERNAL === $type ? __( 'External platform review', 'review-captain' ) : __( 'Unverified', 'review-captain' ) );
 		echo '<p class="description">' . esc_html__( '“Verified purchase” or “Attendance confirmed” can only be set by a connected source, not manually.', 'review-captain' ) . '</p></td></tr>';
+		$this->row_incentivised( ! empty( $draft['incentivised'] ) );
+		if ( ReviewEditor::TYPE_EXTERNAL !== $type ) {
+			$this->row_reply( (string) ( $draft['reply_body'] ?? '' ), (string) ( $draft['reply_at'] ?? '' ) );
+		}
 
 		$this->row_select(
 			'status',
@@ -362,6 +366,10 @@ final class ReviewsPage {
 			$this->row_text( 'language', __( 'Language', 'review-captain' ), $val( 'language', $review->language ) );
 		}
 		$this->row_context( $val( 'context_type', (string) $review->context_type ), $val( 'context_id', (string) $review->context_id ) );
+		$this->row_incentivised( '1' === $val( 'incentivised', $review->incentivised ? '1' : '0' ) );
+		if ( ! $external ) {
+			$this->row_reply( $val( 'reply_body', (string) $review->reply_body ), $val( 'reply_at', null !== $review->reply_at ? substr( $review->reply_at, 0, 10 ) : '' ) );
+		}
 		echo '</tbody></table>';
 		echo '<p class="submit"><button type="submit" class="button button-primary">' . esc_html__( 'Save changes', 'review-captain' ) . '</button></p>';
 		echo '</form>';
@@ -604,6 +612,33 @@ final class ReviewsPage {
 		echo '</select> <label class="screen-reader-text" for="rc-context_id">' . esc_html__( 'Reference ID', 'review-captain' ) . '</label>';
 		echo '<input type="text" id="rc-context_id" name="review[context_id]" class="regular-text" value="' . esc_attr( $id ) . '" placeholder="' . esc_attr__( 'ID, e.g. post or product ID', 'review-captain' ) . '" />';
 		echo '<p class="description">' . esc_html__( 'Optional: Assigns the entry to a page, product, or event (for widgets with filters).', 'review-captain' ) . '</p></td></tr>';
+	}
+
+	/**
+	 * Row: flag "received in exchange for a benefit" (SET-RC-12). The hidden 0 makes an unticked
+	 * box an explicit "no".
+	 *
+	 * @param bool $checked Current value.
+	 */
+	private function row_incentivised( bool $checked ): void {
+		echo '<tr><th scope="row">' . esc_html__( 'Received in exchange for a benefit', 'review-captain' ) . '</th><td>';
+		echo '<input type="hidden" name="review[incentivised]" value="0" />';
+		echo '<label for="rc-incentivised"><input type="checkbox" id="rc-incentivised" name="review[incentivised]" value="1"' . checked( $checked, true, false ) . ' /> ';
+		echo esc_html__( 'The person received a benefit for this review (e.g. voucher, discount, free product, prize draw).', 'review-captain' ) . '</label>';
+		echo '<p class="description">' . esc_html__( 'The review then always shows a label (text under Settings → Display) and gets no review markup for search engines.', 'review-captain' ) . '</p></td></tr>';
+	}
+
+	/**
+	 * Rows: merchant reply and its date (SET-RC-13, own reviews only).
+	 *
+	 * @param string $body Reply text.
+	 * @param string $date Y-m-d or ''.
+	 */
+	private function row_reply( string $body, string $date ): void {
+		echo '<tr><th scope="row"><label for="rc-reply_body">' . esc_html__( 'Your reply', 'review-captain' ) . '</label></th><td>';
+		echo '<textarea id="rc-reply_body" name="review[reply_body]" rows="4" class="large-text" maxlength="' . esc_attr( (string) ReviewEditor::REPLY_MAX_LENGTH ) . '" aria-describedby="rc-reply-help">' . esc_textarea( $body ) . '</textarea>';
+		echo '<p class="description" id="rc-reply-help">' . esc_html__( 'Public reply, shown below the review. Empty = no reply. The reply does not change the review or any averages.', 'review-captain' ) . '</p></td></tr>';
+		$this->row_date( 'reply_at', __( 'Reply date', 'review-captain' ), $date );
 	}
 
 	/**

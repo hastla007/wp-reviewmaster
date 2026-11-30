@@ -59,14 +59,14 @@ final class PrivacyModule implements Module {
 		$plugin = $this->plugin ?? Plugin::instance();
 		$days   = (int) $plugin->settings()->get( 'privacy', 'retention_contact_days', 0 );
 		$result = array(
-			'label'       => __( 'A retention period is set for the contact addresses of reviews', 'review-captain' ),
+			'label'       => __( 'A retention period is set for the contact addresses of reviews and product questions', 'review-captain' ),
 			'status'      => 'good',
 			'badge'       => array(
 				'label' => __( 'Privacy', 'review-captain' ),
 				'color' => 'blue',
 			),
 			/* translators: %s: number of days */
-			'description' => '<p>' . esc_html( sprintf( __( 'Review Captain removes the email address of a review %s days after it was received. The review stays.', 'review-captain' ), number_format_i18n( $days ) ) ) . '</p>',
+			'description' => '<p>' . esc_html( sprintf( __( 'Review Captain removes the email address of a review or product question %s days after receipt. The review and the question stay.', 'review-captain' ), number_format_i18n( $days ) ) ) . '</p>',
 			'actions'     => '',
 			'test'        => 'review_captain_retention',
 		);
@@ -74,9 +74,9 @@ final class PrivacyModule implements Module {
 			return $result;
 		}
 		$result['badge']['color'] = 'orange';
-		$result['label']          = __( 'Review Captain stores the contact addresses of reviews indefinitely', 'review-captain' );
+		$result['label']          = __( 'Review Captain stores contact addresses of reviews and product questions without a time limit', 'review-captain' );
 		$result['status']         = 'recommended';
-		$result['description']    = '<p>' . esc_html__( 'No retention period is set for the email addresses of reviews. Set in the Privacy tab after how many days they are removed; the reviews stay. Please have the period that suits your website checked legally.', 'review-captain' ) . '</p>';
+		$result['description']    = '<p>' . esc_html__( 'No retention period is set for the email addresses of reviews and product questions. Set in the Privacy tab after how many days they are removed; reviews and questions stay. New installations are preset to 365 days. Please have the period that fits your website reviewed legally.', 'review-captain' ) . '</p>';
 		$result['actions']        = '<p><a href="' . esc_url( \ReviewCaptain\Admin\View::page_url( \ReviewCaptain\Admin\SettingsPage::SLUG, array( 'tab' => 'privacy' ) ) ) . '">' . esc_html__( 'Set retention', 'review-captain' ) . '</a></p>';
 		return $result;
 	}
@@ -155,13 +155,13 @@ final class PrivacyModule implements Module {
 			'<p>' . ( $moderated
 				? __( 'If enabled: A photo uploaded with a review is re-encoded before storage, removing image metadata such as the location where it was taken; it is only displayed after moderation and is deleted along with the review. We store product questions with a name and optionally an email address; we store review reports without any information about the reporting person.', 'review-captain' )
 				: __( 'If enabled: a photo uploaded with the review is re-encoded before it is stored, which removes image metadata such as the location where it was taken; it is shown with the review and deleted with it. We store product questions with a name and, optionally, an email address; we store reports of reviews without any details about the person reporting.', 'review-captain' ) ) . '</p>',
-			'<p>' . __( 'Rejected submissions and technical logs are automatically deleted according to the configured retention periods.', 'review-captain' ) . '</p>',
+			'<p>' . __( 'Rejected submissions, reviews you withdrew and technical logs are deleted automatically after the configured retention periods.', 'review-captain' ) . '</p>',
 		);
 		// SET-RC-08: only when the operator set a retention period for the contact address.
 		$contact_days = (int) $settings->get( 'privacy', 'retention_contact_days', 0 );
 		if ( $contact_days > 0 ) {
 			/* translators: %s: number of days */
-			$parts[] = '<p>' . sprintf( __( 'We delete the email address of a review %s days after the review was received; the review itself is kept.', 'review-captain' ), number_format_i18n( $contact_days ) ) . '</p>';
+			$parts[] = '<p>' . sprintf( __( 'We delete the email address of a review or product question %s days after it was received; the review and the question themselves are kept.', 'review-captain' ), number_format_i18n( $contact_days ) ) . '</p>';
 		}
 		// P3: the period for approved own reviews (SET-RC-08) belongs into the suggestion as well.
 		$approved_days = (int) $settings->get( 'privacy', 'retention_approved_days', 0 );

@@ -68,7 +68,7 @@ Alle Trigger werden **nach Commit** aus den Review-Captain-Hooks abgeleitet. Ohn
 | `request.cancelled` | dto. | `status = cancelled` |
 | `request.expired` | dto. | `status = expired` |
 | `request.reminder_sent` | `review_captain_request_reminder_sent_v1` | – |
-| `request.responded` | `review_captain_request_responded_v1` | lokale Review über Anfragelink eingegangen |
+| `request.responded` | `review_captain_request_responded_v1` | lokale Review über Anfragelink eingegangen; Payload `review_captain.request_response.v1` (Core ab Vertrag 1.2.0, request-lifecycle.md „Antwort über den Einladungslink“) |
 | `review.created` | `review_captain_review_created_v1` | – |
 | `review.moderated` | `review_captain_review_status_changed_v1` | neuer Status ∈ {`rejected`, `flagged`, `archived`} |
 | `review.published` | dto. | neuer Status = `approved` |
@@ -140,7 +140,7 @@ Container-Service `workflow` (`Plugin::instance()->get( 'workflow' )` bzw. `->wo
 
 | Methode | Vertrag | Erzwungene Regeln |
 |---|---|---|
-| `create_draft( array $draft ): array` | Eingabe wie `review_captain_create_local_review_v1` (unten): `idempotency_key` (Pflicht, ≤ 191, `[A-Za-z0-9_.:-]`), `rating` 1–5 (Ganzzahl), `review_text` (Längen aus `submissions.min/max_text_length`), `display_name` (≤ 100), optional `title`, `context_type`/`context_id`, `source_plugin`, `source_entry_id`, `review_type`, `verified` (nur `false`), `consent` `{ publish: true, given_at: ISO 8601 }` | Ergebnis immer `kind=review`, `origin=connector`, `platform=local`, `status=pending` (auch bei `general.new_review_status = approved`), `verification=unverified`, `external_id = idempotency_key`. Felder, die Moderation/Verifizierung/Consent umgehen würden (`status`, `approved`, `publish`, `published`, `verification`, `platform`, `origin`, `kind`, `consent_publish`, `consent_at`, `author_email`, `email`, `experience_id`, `profile_id`, `source_url`), führen zu `rc.data.invalid_payload` – sie werden nicht stillschweigend ignoriert. Idempotenz über UNIQUE `dedupe_key` (kein Vorab-SELECT): zweiter Aufruf → `success=true`, `status=duplicate`, gleiche `review_id`/`review_uuid`. Kollidiert der Schlüssel mit einem Nicht-Workflow-Datensatz → `rc.data.duplicate`. Nie Einladung, nie Veröffentlichung. |
+| `create_draft( array $draft ): array` | Eingabe wie `review_captain_create_local_review_v1` (unten): `idempotency_key` (Pflicht, ≤ 191, `[A-Za-z0-9_.:-]`), `rating` 1–5 (Ganzzahl), `review_text` (Längen aus `submissions.min/max_text_length`), `display_name` (≤ 100), optional `title`, `context_type`/`context_id`, `source_plugin`, `source_entry_id`, `review_type`, `verified` (nur `false`), `consent` `{ publish: true, given_at: ISO 8601 }`, `incentivised` (bool, SET-RC-12: die Person erhielt für die Bewertung einen Vorteil, z. B. einen Gutschein; anderer Typ → `rc.data.invalid_payload` mit `field=incentivised`) | Ergebnis immer `kind=review`, `origin=connector`, `platform=local`, `status=pending` (auch bei `general.new_review_status = approved`), `verification=unverified`, `external_id = idempotency_key`. Felder, die Moderation/Verifizierung/Consent umgehen würden (`status`, `approved`, `publish`, `published`, `verification`, `platform`, `origin`, `kind`, `consent_publish`, `consent_at`, `author_email`, `email`, `experience_id`, `profile_id`, `source_url`), führen zu `rc.data.invalid_payload` – sie werden nicht stillschweigend ignoriert. Idempotenz über UNIQUE `dedupe_key` (kein Vorab-SELECT): zweiter Aufruf → `success=true`, `status=duplicate`, gleiche `review_id`/`review_uuid`. Kollidiert der Schlüssel mit einem Nicht-Workflow-Datensatz → `rc.data.duplicate`. Nie Einladung, nie Veröffentlichung. |
 | `cancel_draft( string $uuid ): bool` | – | nur `origin=connector` und nur solange `pending`; CAS-Löschung (`DELETE … WHERE status='pending'`), ein parallel freigegebenes Review bleibt (`false`). Löscht Verlauf, Tags, Meldungen, Fotos mit. |
 | `aggregates( array $filter ): array` | Filter `context_type`, `context_id`, `kind`, `platform` (String/Liste), `period_from`/`period_to` (Y-m-d oder ISO 8601, inklusiv, Bezug `COALESCE(published_at, created_at)`), `granularity` `month` (Standard) \| `year` \| `all`, `min_sample` | `data`: `as_of`, `min_sample`, `granularity`, `by_platform[]` (`platform`, `count`, `rating_value`, `rating_scale_min/max`, `sample_ok`), `buckets[]` (`platform`, `status`, `period`, `count`). Zellen < `min_sample` (mindestens 5, nicht absenkbar) → `"<5"`; ist je Plattform genau eine Zelle maskiert, wird zusätzlich die nächstkleinere maskiert (komplementäre Unterdrückung gegen Differenzbildung mit der Plattformsumme). Durchschnitt nur aus freigegebenen Reviews, je Plattform in Originalskala, nur ab `min_sample`; kein plattformübergreifender Score, keine Texte/Namen/IDs. Keine Tagesauflösung. |
 | `request_capabilities(): array` | – | `{ contract, planner, plan_request, cancel_request, planner_contract, status }`, `status` = `available` \| `source_unavailable` (kein Planer) \| `incompatible_contract` (Planer mit Major ≠ 1). |
@@ -158,41 +158,50 @@ Rückgabe aller Services:
 
 ### `review_captain_plan_request_v1( array $input ): array`
 
-Eingabe:
+Aufruf über `\ReviewCaptain\Plugin::instance()->workflow()->plan_request()` (WorkflowService, Vertrag 1.0); der Core delegiert an den Planer von Review Captain Pro (Filter `review_captain_request_planner_v1`). Stand F-23 (Entscheidung der Inhaberin 23.11.2026, Spezifikation Workflow Captain 1.0.0-draft.9, R-4.29/R-4.30):
 
 ```json
 {
   "contract": "1.0",
-  "experience_id": "pass-captain:1:attendance:T-7781:OCC-55",
-  "recipient_ref": "pass-captain:attendee:9f8e7d6c",
+  "idempotency_key": "wfc:417:88123:plan",
   "campaign_id": 12,
-  "idempotency_key": "workflow-captain:1:run:88123:plan",
-  "requested_by": "workflow:417"
+  "subject": { "product": "woocommerce", "type": "order", "id": "5531", "event_id": "…", "event_type": "order.completed" },
+  "requested_by": "workflow:417",
+  "workflow_id": 417, "run_id": 88123, "step_id": "plan", "authorized_by_user_id": 3
 }
 ```
 
-Erzwungene Prüfungen (identisch zu T1, nicht konfigurierbar durch Workflow):
+- Pflicht: `idempotency_key` (≤ 191 Zeichen, druckbares ASCII, ohne Leerzeichen, `|`, `@`), `campaign_id`, `subject` (`product`, `type`, `id`; `event_id`/`event_type` optional). Übrige Felder optional.
+- **Kein** `experience_id` und **kein** `recipient_ref`: Workflow kennt beide nicht und darf `experience_id` nicht weitergeben (R-4.29). Der Planer ermittelt Erlebnis und Empfänger selbst aus `subject` + Kampagne; werden die Felder trotzdem mitgeschickt, liest er sie nicht.
+- Auflösbare Subjekte (Pro): WooCommerce `order`, Pass Captain `ticket`, Voucher Captain `voucher` (seit 24.11.2026, Entscheidung der Inhaberin). Voucher: `subject {product:'voucher-captain', type:'voucher', id:'<voucher_id>'}`; Pro fragt Voucher Captain über `vcap_review_source_v1` → `open_reference( voucher_id )` nach der offenen Einlösung und braucht dazu ein eigenes abgeschlossenes Erlebnis `voucher-captain:{site}:redemption:{ref}`; ohne offene Einlösung `rc.experience.not_completed`, Voucher Captain inaktiv `rc.source.unavailable`. Andere Subjekte → `rc.source.unavailable`.
+- Gleicher `idempotency_key` → dasselbe Ergebnis wie beim ersten Aufruf, keine zweite Anfrage.
+
+Erzwungene Prüfungen (identisch zur nativen Queue, nicht konfigurierbar durch Workflow):
 
 | Prüfung | Fehlercode |
 |---|---|
 | Entitlements `review.suite_integrations` + `review.review_requests` | `rc.entitlement.missing` |
-| Kampagne existiert, aktiv, `trigger_owner = workflow` (Ownership-Übergabe; native Auslöser ignorieren diese Kampagne) | `rc.request.not_eligible` |
-| Erlebnis existiert in `experiences` mit `state = completed` (aus einem gültigen `experience_completed` einer Quelle) | `rc.experience.not_completed` |
-| Erlebnis nicht `revoked` (Refund, Absage, No-show, Void) | `rc.experience.revoked` |
-| `send_permission` des letzten Ereignisses für diesen Empfänger = `granted` | `rc.consent.missing` |
+| Eingabe gültig; keine Felder, die Workflow nicht setzen darf (Plattform, Vorlage, Verzögerung, Consent, Kontakt) | `rc.data.invalid_payload` |
+| Quelle des Subjekts aktiv und Subjekt auflösbar | `rc.source.unavailable` |
+| Kampagne existiert, aktiv, Quelle an Workflow übergeben (`trigger_owner = workflow`; native Auslöser ignorieren sie) | `rc.request.not_eligible` |
+| Erlebnis abgeschlossen (`completed`) | `rc.experience.not_completed` |
+| Erlebnis nicht widerrufen (Refund, Absage, No-show, Void) | `rc.experience.revoked` |
+| Versanderlaubnis des Empfängers (wie native Queue: `granted` oder bestätigte Rechtsgrundlage der Kampagne) | `rc.consent.missing` |
 | Empfänger nicht supprimiert / Opt-out | `rc.recipient.suppressed` |
-| Einladungsschlüssel + Suite-Sperre frei | `rc.request.duplicate` |
+| Dasselbe Erlebnis + Kampagne schon mit anderem Schlüssel geplant | `rc.data.duplicate` |
+| Einladungsschlüssel/Suite-Sperre durch andere Kampagne oder Quelle belegt | `rc.request.duplicate` |
 | Frequenzgrenze (Vorprüfung; endgültig beim Versand) | `rc.request.frequency_limited` |
+| Kein kompatibler Planer registriert | `rc.contract.unavailable` |
 
-Workflow kann **nicht** setzen: Zielplattform, Vorlage, Verzögerung außerhalb der Kampagne, Consent-Status, Empfängerkontakt, Moderationsstatus. Ergebnis `data`: `{ "request_uuid": "…", "status": "planned", "due_at": "…" }`.
+Workflow kann **nicht** setzen: Zielplattform, Vorlage, Verzögerung außerhalb der Kampagne, Consent-Status, Empfängerkontakt, Moderationsstatus. Ergebnis `data`: `{ "request_uuid": "…", "status": "planned", "due_at": "…" }`. Dauerhaft (keine Wiederholung durch Workflow): `rc.contract.unavailable`, `rc.entitlement.missing` (Verbindung pausiert), `rc.data.duplicate`, `rc.source.unavailable`.
 
 ### `review_captain_cancel_request_v1( array $input ): array`
 
 ```json
-{ "contract": "1.0", "request_uuid": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d", "reason": "workflow_rule", "idempotency_key": "workflow-captain:1:run:88124:cancel", "requested_by": "workflow:417" }
+{ "contract": "1.0", "idempotency_key": "wfc:417:88124:cancel", "campaign_id": 12, "subject": { "product": "woocommerce", "type": "order", "id": "5531" }, "reason": "workflow_rule", "requested_by": "workflow:417" }
 ```
 
-Nur `planned`/`eligible` (T5, `rc.request.cancelled_by_workflow`). Bereits gesendete Anfragen: `rc.request.invalid_transition`. Abbrechen ist immer erlaubt, auch für native Kampagnen (Abbruch kann Regeln nicht umgehen, nur verschärfen).
+Pflicht: `idempotency_key` und entweder `campaign_id` + `subject` (Workflow) oder `request_uuid` (andere Aufrufer). Bricht alle offenen (`planned`/`eligible`) Anfragen dieser Kampagne für das Subjekt ab (T5, Statuscode `rc.request.cancelled_by_workflow`). Nichts offen → `rc.request.not_found`; bereits gesendete Anfragen → `rc.request.invalid_transition`. Abbrechen ist immer erlaubt, auch für native Kampagnen (Abbruch kann Regeln nicht umgehen, nur verschärfen).
 
 ### `review_captain_create_local_review_v1( array $payload ): array`
 
@@ -220,6 +229,7 @@ Nur `planned`/`eligible` (T5, `rc.request.cancelled_by_workflow`). Bereits gesen
 | `rating` | Ganzzahl 1–5, Pflicht |
 | `review_text` | Pflicht, Klartext, Längenlimits wie lokales Formular |
 | `verified` | muss `false` sein, sonst `rc.data.invalid_payload` |
+| `incentivised` | optional, nur `true`/`false` (Standard `false`). Kampagnen mit Belohnung (Gutschein, Rabatt, Gewinnspiel) **müssen** `true` senden: Die Bewertung zeigt dann immer das Kennzeichen „Gegen einen Vorteil erhalten“ und erhält keine strukturierten Daten (SET-RC-12) |
 | Ergebnisfelder | `kind=review`, `origin=connector`, `platform=local`, `status=pending` (erzwungen), `verification=unverified` (erzwungen), `body=review_text`, `author_name=display_name`, `external_id=idempotency_key`, `meta.source_plugin`, `meta.source_entry_id`, `meta.review_type`, `meta.idempotency_key` |
 | Idempotenz | zweiter Aufruf mit gleichem `idempotency_key` → `success=true`, `status=duplicate`, gleiche `review_id` |
 | keine Einladung | erzeugt nie eine Review-Anfrage, nie Plattformimport, nie Veröffentlichung |

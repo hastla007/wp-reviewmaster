@@ -16,6 +16,9 @@ use ReviewCaptain\Settings\SettingsSchema;
  * Pure logic, no output. Export never contains secrets or personal data:
  * fields with privacy 'personal', fields with 'export' => false (the uninstall switch, S10) and
  * keys that look like secrets are omitted; an import never touches them either.
+ * Contact data of the operator (privacy 'config', P1: notification recipients, brand name and
+ * add-on fields such as the sender address) is only exported on request ("mit Kontaktangaben
+ * exportieren", P1-8); an import takes such fields when the file contains them.
  */
 final class ConfigTransfer {
 
@@ -31,12 +34,16 @@ final class ConfigTransfer {
 	public function __construct( private Settings $settings ) {}
 
 	/**
-	 * Whether a field may leave the site in a configuration export.
+	 * Whether a field may leave the site in a configuration export (or be taken from an import).
 	 *
-	 * @param string               $key   Key.
-	 * @param array<string, mixed> $field Field definition.
+	 * @param string               $key           Key.
+	 * @param array<string, mixed> $field         Field definition.
+	 * @param bool                 $with_contacts Include contact data of the operator (privacy 'config', P1-8).
 	 */
-	public static function exportable( string $key, array $field ): bool {
+	public static function exportable( string $key, array $field, bool $with_contacts = true ): bool {
+		if ( ! $with_contacts && self::is_contact( $field ) ) {
+			return false;
+		}
 		if ( 'personal' === ( $field['privacy'] ?? 'none' ) || ! empty( $field['internal'] ) || false === ( $field['export'] ?? true ) ) {
 			return false;
 		}
@@ -47,11 +54,21 @@ final class ConfigTransfer {
 	}
 
 	/**
-	 * Build the export document.
+	 * Whether a field holds contact data of the operator (P1, privacy 'config').
 	 *
+	 * @param array<string, mixed> $field Field definition.
+	 */
+	public static function is_contact( array $field ): bool {
+		return 'config' === ( $field['privacy'] ?? 'none' );
+	}
+
+	/**
+	 * Build the export document. Contact data (privacy 'config') only with $with_contacts (P1-8).
+	 *
+	 * @param bool $with_contacts Include contact data of the operator.
 	 * @return array<string, mixed>
 	 */
-	public function export(): array {
+	public function export( bool $with_contacts = false ): array {
 		$values = $this->settings->all();
 		$out    = array();
 		foreach ( SettingsSchema::fields() as $tab => $fields ) {
@@ -59,7 +76,7 @@ final class ConfigTransfer {
 				continue;
 			}
 			foreach ( $fields as $key => $field ) {
-				if ( ! self::exportable( (string) $key, $field ) ) {
+				if ( ! self::exportable( (string) $key, $field, $with_contacts ) ) {
 					continue;
 				}
 				$out[ $tab ][ $key ] = $values[ $tab ][ $key ] ?? $field['default'];
@@ -70,6 +87,7 @@ final class ConfigTransfer {
 			'schema_version' => SettingsSchema::VERSION,
 			'plugin_version' => defined( 'REVIEW_CAPTAIN_VERSION' ) ? REVIEW_CAPTAIN_VERSION : '',
 			'exported_at'    => gmdate( 'c' ),
+			'with_contacts'  => $with_contacts,
 			'settings'       => $out,
 		);
 	}
@@ -80,16 +98,16 @@ final class ConfigTransfer {
 	 * Rules: schema must match and schema_version must not be newer than ours; only known,
 	 * exportable fields of the allowed tabs are taken; values pass the same sanitizer as the
 	 * settings page; add-on fields (owner 'pro') are only taken while the add-on lets them be
-	 * written ($allow_pro, as on the settings page), otherwise they stay untouched; unknown roles
+	 * written ($allow_pro, per field as on the settings page), otherwise they stay untouched; unknown roles
 	 * are dropped. Fields of a failed cross-field check (SettingsSchema::cross_check(), e.g.
 	 * minimum ≥ maximum text length) keep their current values; `kept` lists those checks.
 	 *
 	 * @param string            $json         JSON document.
 	 * @param list<string>|null $allowed_tabs Tabs the user may write (null = all).
-	 * @param bool              $allow_pro    Whether add-on fields may be written.
+	 * @param bool|callable     $allow_pro    Whether add-on fields may be written (bool or callable(string $tab, string $key): bool).
 	 * @return array{values: array<string, array<string, mixed>>, diff: list<array{tab: string, key: string, old: mixed, new: mixed}>, tabs: list<string>, kept: list<array{tab: string, fields: list<string>, message: string}>}|null
 	 */
-	public function preview( string $json, ?array $allowed_tabs = null, bool $allow_pro = false ): ?array {
+	public function preview( string $json, ?array $allowed_tabs = null, bool|callable $allow_pro = false ): ?array {
 		$doc = json_decode( $json, true );
 		if ( ! is_array( $doc ) || self::SCHEMA !== ( $doc['schema'] ?? null ) ) {
 			return null;
@@ -232,8 +250,13 @@ final class ConfigTransfer {
 		if ( null === $backup ) {
 			return null;
 		}
-		$current = get_option( Settings::OPTION, array() );
-		$changed = $this->settings->save( $backup['settings'] );
+		$current  = get_option( Settings::OPTION, array() );
+		$restored = $backup['settings'];
+		if ( (int) ( $backup['version'] ?? 1 ) < SettingsSchema::VERSION ) {
+			// A snapshot from before a settings migration keeps that site's behaviour (E5, P2-13).
+			$restored = \ReviewCaptain\Settings\SettingsMigrator::migrate( $restored, max( 1, (int) ( $backup['version'] ?? 1 ) ) );
+		}
+		$changed = $this->settings->save( $restored );
 		// Keep the replaced state as the new backup so a rollback can itself be undone.
 		update_option(
 			self::BACKUP_OPTION,

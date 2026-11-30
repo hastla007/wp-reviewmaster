@@ -449,7 +449,7 @@ class Commands {
 			$this->out->error( __( 'This value is set by the plugin and cannot be changed directly.', 'review-captain' ) );
 			return null;
 		}
-		if ( 'pro' === $field['owner'] && ! SettingsPage::pro_writable() ) {
+		if ( 'pro' === $field['owner'] && ! SettingsPage::pro_field_writable( $tab, $key ) ) {
 			$this->out->error( __( 'This setting belongs to an extension and cannot be changed right now.', 'review-captain' ) );
 			return null;
 		}
@@ -579,16 +579,25 @@ class Commands {
 	}
 
 	/**
-	 * `settings export [--file=<path>]`.
+	 * `settings export [--file=<path>] [--with-contacts]` – contact data of the operator only with the flag (P1-8).
 	 *
 	 * @param list<string>          $args  Args.
 	 * @param array<string, string> $assoc Assoc args.
 	 * @return array<string, mixed>
 	 */
 	public function settings_export( array $args, array $assoc ): array {
-		$doc  = ( new ConfigTransfer( $this->plugin->settings() ) )->export();
-		$json = (string) wp_json_encode( $doc, JSON_PRETTY_PRINT );
-		$this->plugin->audit()->record( 'settings.exported', 'settings', 'cli', array( 'version' => SettingsSchema::VERSION ) );
+		$with_contacts = ! empty( $assoc['with-contacts'] );
+		$doc           = ( new ConfigTransfer( $this->plugin->settings() ) )->export( $with_contacts );
+		$json          = (string) wp_json_encode( $doc, JSON_PRETTY_PRINT );
+		$this->plugin->audit()->record(
+			'settings.exported',
+			'settings',
+			'cli',
+			array(
+				'version'       => SettingsSchema::VERSION,
+				'with_contacts' => $with_contacts,
+			)
+		);
 		if ( empty( $assoc['file'] ) ) {
 			$this->out->log( $json );
 			return $doc;
@@ -638,13 +647,13 @@ class Commands {
 		}
 		$tabs     = SettingsPage::writable_tabs();
 		$transfer = new ConfigTransfer( $this->plugin->settings() );
-		$preview  = $transfer->preview( $json, $tabs, SettingsPage::pro_writable() );
+		$preview  = $transfer->preview( $json, $tabs, SettingsPage::pro_field_gate() );
 		if ( null === $preview ) {
 			$this->out->error( __( 'Not a valid Review Captain configuration export, or unsupported version.', 'review-captain' ) );
 			return $none;
 		}
 		if ( SettingsPage::migrate_access( $this->plugin->settings() ) ) {
-			$preview = (array) $transfer->preview( $json, $tabs, SettingsPage::pro_writable() );
+			$preview = (array) $transfer->preview( $json, $tabs, SettingsPage::pro_field_gate() );
 		}
 		foreach ( (array) ( $preview['kept'] ?? array() ) as $kept ) {
 			$names = array_map( static fn( $key ): string => $kept['tab'] . '.' . $key, (array) $kept['fields'] );

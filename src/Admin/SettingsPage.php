@@ -97,6 +97,39 @@ final class SettingsPage {
 	}
 
 	/**
+	 * Whether one add-on field (owner 'pro') may be written. Each add-on feature answers for its
+	 * own fields only; the answer of the shared filter above is the default, so an add-on that
+	 * only knows the shared filter keeps working (decision of 24.11.2026: write permission per field).
+	 *
+	 * @param string    $tab           Tab key.
+	 * @param string    $key           Field key.
+	 * @param bool|null $shared_answer Answer of the shared filter (null = ask it now).
+	 */
+	public static function pro_field_writable( string $tab, string $key, ?bool $shared_answer = null ): bool {
+		/**
+		 * Filter whether one add-on settings field (owner 'pro') may be written – on the settings
+		 * page, by the import (page and WP-CLI) and by `wp review-captain settings set`. The
+		 * manage_settings check and the tab rights stay in force regardless of the answer.
+		 *
+		 * @param bool   $writable Default: answer of `review_captain_pro_settings_writable`.
+		 * @param string $tab      Tab key.
+		 * @param string $key      Field key.
+		 */
+		return (bool) apply_filters( 'review_captain_pro_field_writable', $shared_answer ?? self::pro_writable(), $tab, $key );
+	}
+
+	/**
+	 * Per-field write check for add-on fields as a callable (tab, key) → bool. The shared filter
+	 * is asked once per call of this method; the per-field filter once per field.
+	 *
+	 * @return \Closure(string, string): bool
+	 */
+	public static function pro_field_gate(): \Closure {
+		$shared = self::pro_writable();
+		return static fn( string $tab, string $key ): bool => self::pro_field_writable( $tab, $key, $shared );
+	}
+
+	/**
 	 * Whether the current user may write a tab. Privacy needs manage_privacy, access needs
 	 * promote_users in addition to manage_settings (no privilege escalation via roles tab).
 	 *
@@ -191,7 +224,7 @@ final class SettingsPage {
 		}
 		$fields  = SettingsSchema::fields()[ $tab ] ?? array();
 		$raw     = isset( $input[ $tab ] ) && is_array( $input[ $tab ] ) ? $input[ $tab ] : array();
-		$pro     = self::pro_writable();
+		$pro     = self::pro_field_gate();
 		$current = $this->settings()->all();
 		$values  = $current;
 		$errors  = array();
@@ -199,7 +232,7 @@ final class SettingsPage {
 		$open    = array();
 
 		foreach ( $fields as $key => $field ) {
-			if ( ( 'pro' === $field['owner'] && ! $pro ) || ! empty( $field['internal'] ) ) {
+			if ( ( 'pro' === $field['owner'] && ! $pro( $tab, $key ) ) || ! empty( $field['internal'] ) ) {
 				continue;
 			}
 			$open[] = $key;
@@ -478,8 +511,18 @@ final class SettingsPage {
 	 */
 	public function handle_export(): void {
 		Capabilities::verify_request( Capabilities::MANAGE_SETTINGS, 'export_settings' );
-		$doc = $this->transfer()->export();
-		$this->plugin->audit()->record( 'settings.exported', 'settings', '', array( 'version' => SettingsSchema::VERSION ) );
+		// P1-8: contact data of the operator only when the box was ticked.
+		$with_contacts = '1' === View::req( $_POST, 'with_contacts' ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- verified above.
+		$doc           = $this->transfer()->export( $with_contacts );
+		$this->plugin->audit()->record(
+			'settings.exported',
+			'settings',
+			'',
+			array(
+				'version'       => SettingsSchema::VERSION,
+				'with_contacts' => $with_contacts,
+			)
+		);
 		nocache_headers();
 		header( 'Content-Type: application/json; charset=utf-8' );
 		header( 'Content-Disposition: attachment; filename="review-captain-settings-' . gmdate( 'Y-m-d' ) . '.json"' );
@@ -499,14 +542,14 @@ final class SettingsPage {
 			View::redirect( Notices::url( $back, 'import_invalid' ) );
 			return;
 		}
-		$preview = $this->transfer()->preview( $json, self::writable_tabs(), self::pro_writable() );
+		$preview = $this->transfer()->preview( $json, self::writable_tabs(), self::pro_field_gate() );
 		if ( null === $preview ) {
 			View::redirect( Notices::url( $back, 'import_invalid' ) );
 			return;
 		}
 		if ( self::migrate_access( $this->settings() ) ) {
 			// Role lists missing in the file must keep today's roles, not the defaults.
-			$preview = (array) $this->transfer()->preview( $json, self::writable_tabs(), self::pro_writable() );
+			$preview = (array) $this->transfer()->preview( $json, self::writable_tabs(), self::pro_field_gate() );
 		}
 		if ( ! $preview['diff'] ) {
 			View::redirect( Notices::url( $back, 'import_empty' ) );
@@ -552,13 +595,13 @@ final class SettingsPage {
 		self::migrate_access( $this->settings() );
 		$before  = $this->settings()->all();
 		$current = $before;
-		$pro     = self::pro_writable();
+		$pro     = self::pro_field_gate();
 		$schema  = SettingsSchema::fields();
 		foreach ( $tabs as $tab ) {
 			if ( isset( $values[ $tab ] ) && is_array( $values[ $tab ] ) ) {
 				$current[ $tab ] = $values[ $tab ];
 				foreach ( $schema[ $tab ] ?? array() as $key => $field ) {
-					if ( 'pro' === $field['owner'] && ! $pro && array_key_exists( $key, (array) ( $before[ $tab ] ?? array() ) ) ) {
+					if ( 'pro' === $field['owner'] && ! $pro( $tab, $key ) && array_key_exists( $key, (array) ( $before[ $tab ] ?? array() ) ) ) {
 						// The add-on stopped allowing writes since the preview: keep its stored value.
 						$current[ $tab ][ $key ] = $before[ $tab ][ $key ];
 					}
@@ -660,7 +703,7 @@ final class SettingsPage {
 		$tabs   = SettingsSchema::tabs();
 		$schema = SettingsSchema::fields();
 		$values = $this->settings()->all();
-		$pro    = self::pro_writable();
+		$pro    = self::pro_field_gate();
 
 		$this->field_errors = $this->pending_errors( $tab );
 
@@ -745,7 +788,7 @@ final class SettingsPage {
 			echo '</details>';
 		}
 
-		$any_writable = $writable && array_filter( $fields, static fn( $f ) => 'pro' !== $f['owner'] || $pro );
+		$any_writable = $writable && array_filter( $fields, static fn( $f, $k ) => 'pro' !== $f['owner'] || $pro( $tab, (string) $k ), ARRAY_FILTER_USE_BOTH );
 		if ( $any_writable ) {
 			echo '<p class="submit"><button type="submit" class="button button-primary">' . esc_html__( 'Save changes', 'review-captain' ) . '</button></p>';
 		}
@@ -897,6 +940,13 @@ final class SettingsPage {
 			if ( $contact_days > 0 ) {
 				/* translators: %s: number of reviews */
 				$notes[] = array( 'info', sprintf( _n( 'Contact address: the next clean-up removes the email address from %s review. The review stays.', 'Contact address: the next clean-up removes the email address from %s reviews. The reviews stay.', $preview['contacts'], 'review-captain' ), number_format_i18n( $preview['contacts'] ) ) );
+				if ( $preview['questions'] > 0 ) {
+					/* translators: %s: number of product questions */
+					$notes[] = array( 'info', sprintf( _n( 'Contact address: the next clean-up also removes the email address from %s product question. The question stays.', 'Contact address: the next clean-up also removes the email address from %s product questions. The questions stay.', $preview['questions'], 'review-captain' ), number_format_i18n( $preview['questions'] ) ) );
+				}
+			} else {
+				// S9: remind while no period is set (existing installations keep "unlimited", E5).
+				$notes[] = array( 'warning', __( 'No retention period is set for the email addresses of reviews and product questions; they are stored without a time limit. New installations remove them after 365 days. Please have the right period reviewed legally.', 'review-captain' ) );
 			}
 			if ( $approved_days > 0 ) {
 				/* translators: %s: number of reviews */
@@ -920,17 +970,18 @@ final class SettingsPage {
 	 * @param array<string, array<string, mixed>> $fields   Fields.
 	 * @param array<string, array<string, mixed>> $values   Values.
 	 * @param bool                                $writable Tab writable.
-	 * @param bool                                $pro      Pro fields writable.
+	 * @param \Closure                            $pro      Per-field write check for add-on fields (tab, key) → bool.
 	 */
-	private function render_section( string $heading, string $tab, array $keys, array $fields, array $values, bool $writable, bool $pro ): void {
+	private function render_section( string $heading, string $tab, array $keys, array $fields, array $values, bool $writable, \Closure $pro ): void {
 		if ( '' !== $heading ) {
 			echo '<h2>' . esc_html( $heading ) . '</h2>';
 		}
 		echo '<table class="form-table" role="presentation"><tbody>';
 		foreach ( $keys as $key ) {
 			$field    = $fields[ $key ];
-			$disabled = ! $writable || ( 'pro' === $field['owner'] && ! $pro );
-			$this->render_field( $tab, $key, $field, $values[ $tab ][ $key ] ?? $field['default'], $disabled, 'pro' === $field['owner'] && ! $pro );
+			$locked   = 'pro' === $field['owner'] && ! $pro( $tab, $key );
+			$disabled = ! $writable || $locked;
+			$this->render_field( $tab, $key, $field, $values[ $tab ][ $key ] ?? $field['default'], $disabled, $locked );
 		}
 		echo '</tbody></table>';
 	}
@@ -1112,6 +1163,8 @@ final class SettingsPage {
 		echo '<p>' . esc_html__( 'Downloads the settings as a JSON file – without credentials or personal data. Reviews are not included.', 'review-captain' ) . '</p>';
 		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
 		echo View::form_fields( 'export_settings' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		echo '<p><label><input type="checkbox" name="with_contacts" value="1" aria-describedby="rc-export-contacts-help" /> ' . esc_html__( 'Export with contact details', 'review-captain' ) . '</label></p>';
+		echo '<p class="description" id="rc-export-contacts-help">' . esc_html__( 'Includes the notification recipients, the brand name and the sender details in the file. Without the tick these fields are left out; an import then leaves them unchanged. Credentials are never exported.', 'review-captain' ) . '</p>';
 		echo '<p><button type="submit" class="button">' . esc_html__( 'Download configuration', 'review-captain' ) . '</button></p></form>';
 
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- display only.

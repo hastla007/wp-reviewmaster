@@ -12,7 +12,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Domain: review-captain\n"
 
-#: blocks/form/editor.js:30 blocks/reviews/editor.js:127 src/Integrations/Elementor/ReviewsWidget.php:68 src/Privacy/PersonalData.php:94 src/Privacy/PersonalData.php:296
+#: blocks/form/editor.js:30 blocks/reviews/editor.js:127 src/Integrations/Elementor/ReviewsWidget.php:68 src/Privacy/PersonalData.php:94 src/Privacy/PersonalData.php:301
 msgid "Context"
 msgstr "Kontext"
 
@@ -92,11 +92,11 @@ msgstr "Ausblenden"
 msgid "Data source"
 msgstr "Datenquelle"
 
-#: blocks/reviews/editor.js:83 src/Admin/ReviewsPage.php:111 src/Admin/ReviewsPage.php:244 src/Admin/ReviewsPage.php:326 src/Admin/ReviewsPage.php:482 src/Admin/SourcesPage.php:67 src/Admin/SourcesPage.php:124 src/Admin/WidgetsPage.php:164 src/ImportExport/ImportExportModule.php:287 src/Privacy/PersonalData.php:287
+#: blocks/reviews/editor.js:83 src/Admin/ReviewsPage.php:111 src/Admin/ReviewsPage.php:244 src/Admin/ReviewsPage.php:330 src/Admin/ReviewsPage.php:490 src/Admin/SourcesPage.php:67 src/Admin/SourcesPage.php:124 src/Admin/WidgetsPage.php:164 src/ImportExport/ImportExportModule.php:287 src/Privacy/PersonalData.php:292
 msgid "Platform"
 msgstr "Plattform"
 
-#: blocks/reviews/editor.js:89 src/Admin/DiagnosticsPage.php:400 src/Admin/ReviewsListTable.php:112 src/Admin/ReviewsPage.php:110 src/Admin/ReviewsPage.php:480 src/ImportExport/ImportExportModule.php:286 src/Integrations/Elementor/ReviewsWidget.php:66 src/Privacy/PersonalData.php:286
+#: blocks/reviews/editor.js:89 src/Admin/DiagnosticsPage.php:400 src/Admin/ReviewsListTable.php:112 src/Admin/ReviewsPage.php:110 src/Admin/ReviewsPage.php:488 src/ImportExport/ImportExportModule.php:286 src/Integrations/Elementor/ReviewsWidget.php:66 src/Privacy/PersonalData.php:291
 msgid "Type"
 msgstr "Typ"
 
@@ -136,7 +136,7 @@ msgstr "ab 4 Sternen"
 msgid "5 stars only"
 msgstr "nur 5 Sterne"
 
-#: blocks/reviews/editor.js:111 src/Admin/DashboardPage.php:119 src/Admin/WidgetsPage.php:181
+#: blocks/reviews/editor.js:111 src/Admin/DashboardPage.php:132 src/Admin/WidgetsPage.php:181
 msgid "Number"
 msgstr "Anzahl"
 
@@ -156,7 +156,7 @@ msgstr "Kontexttyp"
 msgid "Layout"
 msgstr "Layout"
 
-#: blocks/reviews/editor.js:145 src/Admin/SettingsFields.php:108 src/Settings/SettingsSchema.php:47
+#: blocks/reviews/editor.js:145 src/Admin/SettingsFields.php:113 src/Settings/SettingsSchema.php:53
 msgid "Appearance"
 msgstr "Darstellung"
 
@@ -164,11 +164,11 @@ msgstr "Darstellung"
 msgid "Default from the settings"
 msgstr "Vorgabe aus den Einstellungen"
 
-#: blocks/reviews/editor.js:149 src/Admin/SettingsFields.php:232 src/Admin/WidgetsPage.php:163 src/Integrations/Elementor/ReviewsWidget.php:62
+#: blocks/reviews/editor.js:149 src/Admin/SettingsFields.php:241 src/Admin/WidgetsPage.php:163 src/Integrations/Elementor/ReviewsWidget.php:62
 msgid "Grid"
 msgstr "Raster"
 
-#: blocks/reviews/editor.js:150 src/Admin/SettingsFields.php:233 src/Admin/WidgetsPage.php:163 src/Integrations/Elementor/ReviewsWidget.php:62
+#: blocks/reviews/editor.js:150 src/Admin/SettingsFields.php:242 src/Admin/WidgetsPage.php:163 src/Integrations/Elementor/ReviewsWidget.php:62
 msgid "List"
 msgstr "Liste"
 
@@ -192,7 +192,7 @@ msgstr "Quelle bei Website-Bewertungen anzeigen"
 msgid "External reviews always show the source and a link to the original."
 msgstr "Externe Bewertungen zeigen Quelle und Link zum Original immer an."
 
-#: blocks/reviews/editor.js:174 src/Admin/ReviewsListTable.php:115 src/Admin/ReviewsPage.php:269 src/Admin/ReviewsPage.php:361 src/Admin/SettingsFields.php:154
+#: blocks/reviews/editor.js:174 src/Admin/ReviewsListTable.php:115 src/Admin/ReviewsPage.php:269 src/Admin/ReviewsPage.php:365 src/Admin/SettingsFields.php:161
 msgid "Date"
 msgstr "Datum"
 
@@ -200,7 +200,7 @@ msgstr "Datum"
 msgid "Author"
 msgstr "Autor"
 
-#: blocks/reviews/editor.js:186 templates/reviews-grid.php:25
+#: blocks/reviews/editor.js:186 templates/reviews-grid.php:30
 msgid "Summary per platform"
 msgstr "Zusammenfassung je Plattform"
 
@@ -237,11 +237,11 @@ msgstr "Widgets"
 msgid "Sources & profiles"
 msgstr "Quellen & Profile"
 
-#: src/Admin/AdminModule.php:107 src/Admin/DiagnosticsPage.php:461 src/Admin/SettingsPage.php:668
+#: src/Admin/AdminModule.php:107 src/Admin/DiagnosticsPage.php:461 src/Admin/SettingsPage.php:711
 msgid "Settings"
 msgstr "Einstellungen"
 
-#: src/Admin/AdminModule.php:108 src/Admin/DashboardPage.php:157 src/Admin/DiagnosticsPage.php:314
+#: src/Admin/AdminModule.php:108 src/Admin/DashboardPage.php:170 src/Admin/DiagnosticsPage.php:314
 msgid "Diagnostics"
 msgstr "Diagnose"
 
@@ -249,7 +249,7 @@ msgstr "Diagnose"
 msgid "Questions & answers"
 msgstr "Fragen & Antworten"
 
-#: src/Admin/AdminModule.php:115 src/Admin/CorrectionsPage.php:65 src/Admin/SettingsFields.php:169
+#: src/Admin/AdminModule.php:115 src/Admin/CorrectionsPage.php:65 src/Admin/SettingsFields.php:177
 msgid "Corrections"
 msgstr "Korrekturen"
 
@@ -257,11 +257,11 @@ msgstr "Korrekturen"
 msgid "Feedback links"
 msgstr "Feedback-Links"
 
-#: src/Admin/ConfigTransfer.php:257
+#: src/Admin/ConfigTransfer.php:280
 msgid "on"
 msgstr "an"
 
-#: src/Admin/ConfigTransfer.php:257
+#: src/Admin/ConfigTransfer.php:280
 msgid "off"
 msgstr "aus"
 
@@ -277,7 +277,7 @@ msgstr "Korrektur abgelehnt. Die bisherige Fassung bleibt veröffentlicht."
 msgid "The review has been changed in the meantime or the correction is no longer open. Please reload."
 msgstr "Die Bewertung wurde inzwischen geändert oder die Korrektur ist nicht mehr offen. Bitte neu laden."
 
-#: src/Admin/CorrectionsPage.php:72 src/Admin/DashboardPage.php:57 src/Admin/DiagnosticsPage.php:311 src/Admin/FeedbackPage.php:36 src/Admin/QuestionsPage.php:59 src/Admin/ReviewsPage.php:42 src/Admin/SettingsPage.php:654 src/Admin/SourcesPage.php:36 src/Admin/WidgetsPage.php:139 src/ImportExport/ImportExportModule.php:144
+#: src/Admin/CorrectionsPage.php:72 src/Admin/DashboardPage.php:66 src/Admin/DiagnosticsPage.php:311 src/Admin/FeedbackPage.php:36 src/Admin/QuestionsPage.php:59 src/Admin/ReviewsPage.php:42 src/Admin/SettingsPage.php:697 src/Admin/SourcesPage.php:36 src/Admin/WidgetsPage.php:139 src/ImportExport/ImportExportModule.php:144
 msgid "You do not have permission to do this."
 msgstr "Dafür fehlt Ihnen die Berechtigung."
 
@@ -297,149 +297,157 @@ msgstr "Von Autorinnen und Autoren eingereichte Änderungen an bereits freigegeb
 msgid "No open corrections."
 msgstr "Keine offenen Korrekturen."
 
-#: src/Admin/CorrectionsPage.php:81 src/Admin/SettingsPage.php:1126
+#: src/Admin/CorrectionsPage.php:81 src/Admin/SettingsPage.php:1179
 msgid "Current"
 msgstr "Bisher"
 
-#: src/Admin/CorrectionsPage.php:81 src/Admin/SettingsPage.php:1126
+#: src/Admin/CorrectionsPage.php:81 src/Admin/SettingsPage.php:1179
 msgid "New"
 msgstr "Neu"
 
-#: src/Admin/CorrectionsPage.php:81 src/Admin/ReviewsPage.php:513 src/ImportExport/ImportExportModule.php:317
+#: src/Admin/CorrectionsPage.php:81 src/Admin/ReviewsPage.php:521 src/ImportExport/ImportExportModule.php:317
 msgid "Action"
 msgstr "Aktion"
 
-#: src/Admin/DashboardPage.php:66 src/Admin/DashboardPage.php:74
+#: src/Admin/DashboardPage.php:75 src/Admin/DashboardPage.php:87
 msgid "Add review"
 msgstr "Review hinzufügen"
 
-#: src/Admin/DashboardPage.php:81
+#: src/Admin/DashboardPage.php:94
 msgid "Awaiting review"
 msgstr "Warten auf Prüfung"
 
-#: src/Admin/DashboardPage.php:81
+#: src/Admin/DashboardPage.php:94
 msgid "Review now"
 msgstr "Jetzt prüfen"
 
-#: src/Admin/DashboardPage.php:81
+#: src/Admin/DashboardPage.php:94
 msgid "All done"
 msgstr "Alles erledigt"
 
-#: src/Admin/DashboardPage.php:82
+#: src/Admin/DashboardPage.php:95
 msgid "Approved (visible)"
 msgstr "Freigegeben (sichtbar)"
 
-#: src/Admin/DashboardPage.php:82 src/Admin/DashboardPage.php:140 src/Admin/ReviewsListTable.php:271
+#: src/Admin/DashboardPage.php:95 src/Admin/DashboardPage.php:153 src/Admin/ReviewsListTable.php:271
 msgid "View"
 msgstr "Ansehen"
 
-#: src/Admin/DashboardPage.php:83
+#: src/Admin/DashboardPage.php:96
 msgid "New (30 days)"
 msgstr "Neu (30 Tage)"
 
-#: src/Admin/DashboardPage.php:83
+#: src/Admin/DashboardPage.php:96
 msgid "Go to list"
 msgstr "Zur Liste"
 
-#: src/Admin/DashboardPage.php:140
+#: src/Admin/DashboardPage.php:153
 msgid "Moderate"
 msgstr "Prüfen"
 
-#: src/Admin/DashboardPage.php:179
+#: src/Admin/DashboardPage.php:183
 msgid "Review requests after real experiences"
 msgstr "Review-Anfragen nach echten Erlebnissen"
 
-#: src/Admin/DashboardPage.php:180
+#: src/Admin/DashboardPage.php:184
 msgid "Analytics per source"
 msgstr "Analytics je Quelle"
 
-#: src/Admin/DashboardPage.php:181
+#: src/Admin/DashboardPage.php:185
 msgid "Automatic sync via official APIs"
 msgstr "Automatische Synchronisierung über offizielle Schnittstellen"
 
-#: src/Admin/DashboardPage.php:182
+#: src/Admin/DashboardPage.php:186
 msgid "Captain Suite integrations and connectors"
 msgstr "Captain-Suite-Integrationen und Connectoren"
 
-#: src/Admin/DashboardPage.php:72
+#: src/Admin/DashboardPage.php:79
+msgid "Contact addresses of reviews and product questions are stored without a time limit. Set a retention period in the Privacy tab (new installations: 365 days) and have it reviewed legally."
+msgstr "Kontaktadressen zu Bewertungen und Produktfragen werden unbegrenzt gespeichert. Legen Sie im Reiter Datenschutz eine Aufbewahrungsfrist fest (neue Installationen: 365 Tage) und lassen Sie sie rechtlich prüfen."
+
+#: src/Admin/DashboardPage.php:79 src/Privacy/PrivacyModule.php:80
+msgid "Set retention"
+msgstr "Aufbewahrung einstellen"
+
+#: src/Admin/DashboardPage.php:85
 msgid "No reviews yet"
 msgstr "Noch keine Reviews"
 
-#: src/Admin/DashboardPage.php:73
+#: src/Admin/DashboardPage.php:86
 msgid "Create your first review or collect reviews with a form on your website."
 msgstr "Legen Sie Ihr erstes Review an oder sammeln Sie Bewertungen mit einem Formular auf Ihrer Website."
 
-#: src/Admin/DashboardPage.php:75
+#: src/Admin/DashboardPage.php:88
 msgid "Embed form"
 msgstr "Formular einbinden"
 
-#: src/Admin/DashboardPage.php:113
+#: src/Admin/DashboardPage.php:126
 msgid "Reviews by source"
 msgstr "Bewertungen nach Quelle"
 
-#: src/Admin/DashboardPage.php:116
+#: src/Admin/DashboardPage.php:129
 msgid "No approved reviews yet."
 msgstr "Noch keine freigegebenen Bewertungen."
 
-#: src/Admin/DashboardPage.php:119
+#: src/Admin/DashboardPage.php:132
 msgid "Source"
 msgstr "Quelle"
 
-#: src/Admin/DashboardPage.php:119
+#: src/Admin/DashboardPage.php:132
 msgid "Average (original scale)"
 msgstr "Durchschnitt (Originalskala)"
 
-#: src/Admin/DashboardPage.php:124
+#: src/Admin/DashboardPage.php:137
 msgid "Values are kept separate per source and based only on stored, approved entries. No cross-platform overall average is calculated, by design."
 msgstr "Werte je Quelle getrennt und nur aus gespeicherten, freigegebenen Einträgen. Es wird bewusst kein plattformübergreifender Gesamtschnitt gebildet."
 
-#: src/Admin/DashboardPage.php:132
+#: src/Admin/DashboardPage.php:145
 msgid "Recently received"
 msgstr "Zuletzt eingegangen"
 
-#: src/Admin/DashboardPage.php:134 src/Admin/DiagnosticsPage.php:469 src/Admin/ReviewsPage.php:510
+#: src/Admin/DashboardPage.php:147 src/Admin/DiagnosticsPage.php:469 src/Admin/ReviewsPage.php:518
 msgid "No entries yet."
 msgstr "Noch keine Einträge."
 
-#: src/Admin/DashboardPage.php:143
+#: src/Admin/DashboardPage.php:156
 msgid "Go to review list"
 msgstr "Zur Review-Liste"
 
-#: src/Admin/DashboardPage.php:150
+#: src/Admin/DashboardPage.php:163
 msgid "Quick actions"
 msgstr "Schnellaktionen"
 
-#: src/Admin/DashboardPage.php:152
+#: src/Admin/DashboardPage.php:165
 msgid "Add profile link"
 msgstr "Profil-Link hinzufügen"
 
-#: src/Admin/DashboardPage.php:154 src/Admin/SetupChecklist.php:62
+#: src/Admin/DashboardPage.php:167 src/Admin/SetupChecklist.php:62
 msgid "Create widget"
 msgstr "Widget erstellen"
 
-#: src/Admin/DashboardPage.php:155
+#: src/Admin/DashboardPage.php:168
 msgid "Import external review"
 msgstr "Externe Bewertung übernehmen"
 
-#: src/Admin/DashboardPage.php:176
+#: src/Admin/DashboardPage.php:229
 msgid "In Review Captain Pro"
 msgstr "In Review Captain Pro"
 
-#: src/Admin/DashboardPage.php:186
+#: src/Admin/DashboardPage.php:234
 msgid "All core features remain fully usable without Pro."
 msgstr "Alle Kernfunktionen bleiben ohne Pro vollständig nutzbar."
 
 #. translators: %s: quoted text
-#: src/Admin/DashboardPage.php:141 src/Frontend/PublicTexts.php:178
+#: src/Admin/DashboardPage.php:154 src/Frontend/PublicTexts.php:206
 msgctxt "quotation marks"
 msgid "“%s”"
 msgstr "„%s“"
 
-#: src/Admin/DiagnosticsPage.php:344 src/Admin/ReviewsPage.php:487 src/Privacy/PersonalData.php:297
+#: src/Admin/DiagnosticsPage.php:344 src/Admin/ReviewsPage.php:495 src/Privacy/PersonalData.php:302 src/Privacy/PersonalData.php:306
 msgid "yes"
 msgstr "ja"
 
-#: src/Admin/DiagnosticsPage.php:345 src/Admin/ReviewsPage.php:487 src/Privacy/PersonalData.php:297
+#: src/Admin/DiagnosticsPage.php:345 src/Admin/ReviewsPage.php:495 src/Privacy/PersonalData.php:306
 msgid "no"
 msgstr "nein"
 
@@ -495,7 +503,7 @@ msgstr "Profile"
 msgid "ID"
 msgstr "ID"
 
-#: src/Admin/DiagnosticsPage.php:400 src/Admin/QuestionsPage.php:89 src/Admin/ReviewsListTable.php:114 src/Admin/ReviewsPage.php:284 src/Admin/ReviewsPage.php:440 src/Admin/SourcesPage.php:67 src/Connectors/ConnectorsModule.php:91 src/ImportExport/ImportExportModule.php:288 src/ImportExport/ImportExportModule.php:317 src/Privacy/PersonalData.php:98
+#: src/Admin/DiagnosticsPage.php:400 src/Admin/QuestionsPage.php:89 src/Admin/ReviewsListTable.php:114 src/Admin/ReviewsPage.php:288 src/Admin/ReviewsPage.php:448 src/Admin/SourcesPage.php:67 src/Connectors/ConnectorsModule.php:91 src/ImportExport/ImportExportModule.php:288 src/ImportExport/ImportExportModule.php:317 src/Privacy/PersonalData.php:98
 msgid "Status"
 msgstr "Status"
 
@@ -507,7 +515,7 @@ msgstr "Versuche"
 msgid "Error code"
 msgstr "Fehlercode"
 
-#: src/Admin/DiagnosticsPage.php:400 src/Admin/DiagnosticsPage.php:442 src/Admin/DiagnosticsPage.php:472 src/Admin/ReviewsPage.php:513
+#: src/Admin/DiagnosticsPage.php:400 src/Admin/DiagnosticsPage.php:442 src/Admin/DiagnosticsPage.php:472 src/Admin/ReviewsPage.php:521
 msgid "Time"
 msgstr "Zeit"
 
@@ -527,7 +535,7 @@ msgstr "Dieser Abschnitt konnte nicht geladen werden."
 msgid "Environment"
 msgstr "Umgebung"
 
-#: src/Admin/DiagnosticsPage.php:381 src/Admin/SettingsFields.php:193
+#: src/Admin/DiagnosticsPage.php:381 src/Admin/SettingsFields.php:202
 msgid "Background tasks"
 msgstr "Hintergrundaufgaben"
 
@@ -551,7 +559,7 @@ msgstr "Der SEO-Status ist nicht verfügbar."
 msgid "No changes to settings or roles logged yet."
 msgstr "Noch keine Änderungen an Einstellungen oder Rollen protokolliert."
 
-#: src/Admin/DiagnosticsPage.php:442 src/Admin/SettingsPage.php:1126
+#: src/Admin/DiagnosticsPage.php:442 src/Admin/SettingsPage.php:1179
 msgid "Section"
 msgstr "Bereich"
 
@@ -664,7 +672,7 @@ msgstr "Anlegen"
 msgid "QR code not available."
 msgstr "QR-Code nicht verfügbar."
 
-#: src/Admin/FeedbackPage.php:75 src/Admin/ReviewsPage.php:249 src/Admin/ReviewsPage.php:347 src/Admin/WidgetsPage.php:189
+#: src/Admin/FeedbackPage.php:75 src/Admin/ReviewsPage.php:249 src/Admin/ReviewsPage.php:351 src/Admin/WidgetsPage.php:189
 msgid "Profile"
 msgstr "Profil"
 
@@ -672,7 +680,7 @@ msgstr "Profil"
 msgid "Settings saved."
 msgstr "Einstellungen gespeichert."
 
-#: src/Admin/Notices.php:49 src/Admin/SettingsPage.php:805
+#: src/Admin/Notices.php:49 src/Admin/SettingsPage.php:848
 msgid "Some values were not saved because they are invalid. All other changes are saved. Please check:"
 msgstr "Einige Werte wurden nicht gespeichert, weil sie ungültig sind. Alle anderen Änderungen sind gespeichert. Bitte prüfen Sie:"
 
@@ -700,7 +708,7 @@ msgstr "Vorschau erstellt. Prüfen Sie die Änderungen und bestätigen Sie den I
 msgid "The file could not be imported: not a valid Review Captain configuration export or unsupported version."
 msgstr "Die Datei konnte nicht importiert werden: kein gültiger Review-Captain-Konfigurationsexport oder nicht unterstützte Version."
 
-#: src/Admin/Notices.php:56 src/Cli/Commands.php:664
+#: src/Admin/Notices.php:56 src/Cli/Commands.php:673
 msgid "The import contains no changes compared to the current settings."
 msgstr "Der Import enthält keine Änderungen gegenüber den aktuellen Einstellungen."
 
@@ -869,54 +877,62 @@ msgid "Verification does not match the source"
 msgstr "Verifizierung passt nicht zur Quelle"
 
 #: src/Admin/Notices.php:108
+msgid "Replies to platform reviews are not possible here"
+msgstr "Antworten auf Plattformbewertungen sind hier nicht möglich"
+
+#: src/Admin/Notices.php:109
+msgid "Reply is too long (at most 5000 characters)"
+msgstr "Antwort ist zu lang (höchstens 5000 Zeichen)"
+
+#: src/Admin/Notices.php:110
 msgid "Label missing"
 msgstr "Bezeichnung fehlt"
 
-#: src/Admin/Notices.php:109
+#: src/Admin/Notices.php:111
 msgid "Invalid platform"
 msgstr "Plattform ungültig"
 
-#: src/Admin/Notices.php:110
+#: src/Admin/Notices.php:112
 msgid "Profile URL must start with https://"
 msgstr "Profil-URL muss mit https:// beginnen"
 
-#: src/Admin/Notices.php:111
+#: src/Admin/Notices.php:113
 msgid "“Leave a review” link must start with https://"
 msgstr "Link „Bewertung abgeben“ muss mit https:// beginnen"
 
-#: src/Admin/Notices.php:112
+#: src/Admin/Notices.php:114
 msgid "Enter at least one URL"
 msgstr "Mindestens eine URL angeben"
 
-#: src/Admin/Notices.php:113
+#: src/Admin/Notices.php:115
 msgid "Saving failed"
 msgstr "Speichern fehlgeschlagen"
 
-#: src/Admin/Notices.php:114
+#: src/Admin/Notices.php:116
 msgid "Reason missing"
 msgstr "Grund fehlt"
 
-#: src/Admin/Notices.php:115
+#: src/Admin/Notices.php:117
 msgid "Label missing or too long (maximum 80 characters)"
 msgstr "Bezeichnung fehlt oder ist zu lang (höchstens 80 Zeichen)"
 
-#: src/Admin/Notices.php:116
+#: src/Admin/Notices.php:118
 msgid "Profile not found or has no https review link"
 msgstr "Profil nicht gefunden oder ohne https-Bewertungslink"
 
-#: src/Admin/Notices.php:117
+#: src/Admin/Notices.php:119
 msgid "Target page must be an https address on this site"
 msgstr "Zielseite muss eine https-Adresse dieser Website sein"
 
-#: src/Admin/Notices.php:118
+#: src/Admin/Notices.php:120
 msgid "WhatsApp number: 8–15 digits in international format without a leading 0"
 msgstr "WhatsApp-Nummer: 8–15 Ziffern im internationalen Format ohne führende 0"
 
-#: src/Admin/Notices.php:119
+#: src/Admin/Notices.php:121
 msgid "WhatsApp text is too long (maximum 300 characters)"
 msgstr "WhatsApp-Text ist zu lang (höchstens 300 Zeichen)"
 
-#: src/Admin/Notices.php:120
+#: src/Admin/Notices.php:122
 msgid "Maximum number of feedback links reached"
 msgstr "Höchstzahl an Feedback-Links erreicht"
 
@@ -944,7 +960,7 @@ msgstr "Keine Fragen in dieser Ansicht."
 msgid "Question"
 msgstr "Frage"
 
-#: src/Admin/QuestionsPage.php:79 src/Admin/ReviewsPage.php:599 src/Admin/WidgetsPage.php:183
+#: src/Admin/QuestionsPage.php:79 src/Admin/ReviewsPage.php:607 src/Admin/WidgetsPage.php:183
 msgid "Reference"
 msgstr "Bezug"
 
@@ -960,23 +976,23 @@ msgstr "Antwort"
 msgid "Save"
 msgstr "Speichern"
 
-#: src/Admin/ReviewEditor.php:46
+#: src/Admin/ReviewEditor.php:53
 msgid "Own review (submitted on this site)"
 msgstr "Eigene Bewertung (auf dieser Website abgegeben)"
 
-#: src/Admin/ReviewEditor.php:47
+#: src/Admin/ReviewEditor.php:54
 msgid "Site testimonial (text testimonial)"
 msgstr "Erfahrungsbericht der Website (Text-Testimonial)"
 
-#: src/Admin/ReviewEditor.php:48
+#: src/Admin/ReviewEditor.php:55
 msgid "Add external review manually (excerpt with source)"
 msgstr "Externe Bewertung manuell übernehmen (Auszug mit Quelle)"
 
-#: src/Admin/ReviewsListTable.php:108 src/Admin/ReviewsPage.php:117 src/Admin/ReviewsPage.php:256 src/Admin/ReviewsPage.php:350 src/Domain/Kind.php:23 src/Privacy/PersonalData.php:288
+#: src/Admin/ReviewsListTable.php:108 src/Admin/ReviewsPage.php:117 src/Admin/ReviewsPage.php:256 src/Admin/ReviewsPage.php:354 src/Domain/Kind.php:23 src/Privacy/PersonalData.php:293
 msgid "Rating"
 msgstr "Bewertung"
 
-#: src/Admin/ReviewsListTable.php:109 src/Admin/ReviewsPage.php:266 src/Admin/ReviewsPage.php:359 src/Admin/ReviewsPage.php:329 src/Moderation/CorrectionHandler.php:146 src/Privacy/PersonalData.php:290
+#: src/Admin/ReviewsListTable.php:109 src/Admin/ReviewsPage.php:266 src/Admin/ReviewsPage.php:363 src/Admin/ReviewsPage.php:333 src/Moderation/CorrectionHandler.php:146 src/Privacy/PersonalData.php:295
 msgid "Text"
 msgstr "Text"
 
@@ -984,7 +1000,7 @@ msgstr "Text"
 msgid "Platform / source"
 msgstr "Plattform / Quelle"
 
-#: src/Admin/ReviewsListTable.php:113 src/Admin/ReviewsPage.php:483 src/Admin/ReviewsPage.php:278 src/Privacy/PersonalData.php:295
+#: src/Admin/ReviewsListTable.php:113 src/Admin/ReviewsPage.php:491 src/Admin/ReviewsPage.php:278 src/Privacy/PersonalData.php:300
 msgid "Verification"
 msgstr "Verifizierung"
 
@@ -1044,7 +1060,7 @@ msgstr "Archivieren …"
 msgid "Open source"
 msgstr "Quelle öffnen"
 
-#: src/Admin/ReviewsListTable.php:293 src/Admin/SourcesPage.php:103 src/Security/EmbedPolicy.php:94 templates/cta.php:16 templates/review-card.php:65
+#: src/Admin/ReviewsListTable.php:293 src/Admin/SourcesPage.php:103 src/Security/EmbedPolicy.php:96 templates/cta.php:16 templates/review-card.php:67
 msgid "(opens in a new tab)"
 msgstr "(öffnet in neuem Tab)"
 
@@ -1104,7 +1120,7 @@ msgstr "Tag"
 msgid "No reference"
 msgstr "Kein Bezug"
 
-#: src/Admin/ReviewsPage.php:206 src/Admin/SettingsFields.php:163
+#: src/Admin/ReviewsPage.php:206 src/Admin/SettingsFields.php:170
 msgid "Form"
 msgstr "Formular"
 
@@ -1116,7 +1132,7 @@ msgstr "Unternehmen"
 msgid "Create new entry"
 msgstr "Neuen Eintrag anlegen"
 
-#: src/Admin/ReviewsPage.php:222 src/Admin/ReviewsPage.php:306
+#: src/Admin/ReviewsPage.php:222 src/Admin/ReviewsPage.php:310
 msgid "← Back to list"
 msgstr "← Zur Liste"
 
@@ -1128,15 +1144,15 @@ msgstr "Ein Erfahrungsbericht wird als Website-eigener Bericht gekennzeichnet �
 msgid "Only add texts you are permitted to use, and always link to the original. The rating stays on its original scale and is not combined with other platforms."
 msgstr "Übernehmen Sie nur Texte, deren Nutzung Ihnen erlaubt ist, und verlinken Sie immer das Original. Die Bewertung bleibt auf ihrer Originalskala und wird nicht mit anderen Plattformen verrechnet."
 
-#: src/Admin/ReviewsPage.php:245 src/Admin/ReviewsPage.php:342
+#: src/Admin/ReviewsPage.php:245 src/Admin/ReviewsPage.php:346
 msgid "– no profile –"
 msgstr "– kein Profil –"
 
-#: src/Admin/ReviewsPage.php:260 src/Admin/ReviewsPage.php:355
+#: src/Admin/ReviewsPage.php:260 src/Admin/ReviewsPage.php:359
 msgid "%d out of 5"
 msgstr "%d von 5"
 
-#: src/Admin/ReviewsPage.php:265 src/Admin/ReviewsPage.php:328 src/Admin/ReviewsPage.php:358 src/Moderation/CorrectionHandler.php:145 src/Privacy/PersonalData.php:289
+#: src/Admin/ReviewsPage.php:265 src/Admin/ReviewsPage.php:332 src/Admin/ReviewsPage.php:362 src/Moderation/CorrectionHandler.php:145 src/Privacy/PersonalData.php:294
 msgid "Title"
 msgstr "Titel"
 
@@ -1148,15 +1164,15 @@ msgstr "Erlaubter Text (Auszug)"
 msgid "Person's name"
 msgstr "Name der Person"
 
-#: src/Admin/ReviewsPage.php:268 src/Admin/ReviewsPage.php:330 src/Admin/ReviewsPage.php:360 src/Privacy/PersonalData.php:86 src/Privacy/PersonalData.php:291
+#: src/Admin/ReviewsPage.php:268 src/Admin/ReviewsPage.php:334 src/Admin/ReviewsPage.php:364 src/Privacy/PersonalData.php:86 src/Privacy/PersonalData.php:296
 msgid "Name"
 msgstr "Name"
 
-#: src/Admin/ReviewsPage.php:269 src/Admin/ReviewsPage.php:331
+#: src/Admin/ReviewsPage.php:269 src/Admin/ReviewsPage.php:335
 msgid "Date of original review"
 msgstr "Datum der Originalbewertung"
 
-#: src/Admin/ReviewsPage.php:270 src/Admin/ReviewsPage.php:362
+#: src/Admin/ReviewsPage.php:270 src/Admin/ReviewsPage.php:366
 msgid "Language"
 msgstr "Sprache"
 
@@ -1172,7 +1188,7 @@ msgstr "Profil-/Original-Link"
 msgid "https links only. Linked as the source on the frontend."
 msgstr "Nur https-Links. Wird im Frontend als Quelle verlinkt."
 
-#: src/Admin/ReviewsPage.php:274 src/Admin/ReviewsPage.php:340
+#: src/Admin/ReviewsPage.php:274 src/Admin/ReviewsPage.php:344
 msgid "Source note"
 msgstr "Quellenhinweis"
 
@@ -1188,73 +1204,77 @@ msgstr "Externe Plattformbewertung"
 msgid "Unverified"
 msgstr "Ungeprüft"
 
-#: src/Admin/ReviewsPage.php:306
+#: src/Admin/ReviewsPage.php:310
 msgid "View review"
 msgstr "Review ansehen"
 
-#: src/Admin/ReviewsPage.php:306
+#: src/Admin/ReviewsPage.php:310
 msgid "Edit review"
 msgstr "Review bearbeiten"
 
-#: src/Admin/ReviewsPage.php:317
+#: src/Admin/ReviewsPage.php:321
 msgid "Site testimonial (text testimonial) – not output as a platform review."
 msgstr "Erfahrungsbericht der Website (Text-Testimonial) – wird nicht als Plattformbewertung ausgegeben."
 
-#: src/Admin/ReviewsPage.php:321
+#: src/Admin/ReviewsPage.php:325
 msgid "Content comes from %s and cannot be changed here. You can change the visibility (status), the profile, and the reference."
 msgstr "Inhalt stammt von %s und kann hier nicht geändert werden. Sie können die Sichtbarkeit (Status), das Profil und den Bezug ändern."
 
-#: src/Admin/ReviewsPage.php:327 src/Admin/ReviewsPage.php:250
+#: src/Admin/ReviewsPage.php:331 src/Admin/ReviewsPage.php:250
 msgid "Original rating"
 msgstr "Originalbewertung"
 
-#: src/Admin/ReviewsPage.php:472
+#: src/Admin/ReviewsPage.php:480
 msgid "Form on this site"
 msgstr "Formular auf dieser Website"
 
-#: src/Admin/ReviewsPage.php:473
+#: src/Admin/ReviewsPage.php:481
 msgid "Created manually"
 msgstr "Manuell angelegt"
 
-#: src/Admin/ReviewsPage.php:474
+#: src/Admin/ReviewsPage.php:482
 msgid "CSV import"
 msgstr "CSV-Import"
 
-#: src/Admin/ReviewsPage.php:475
+#: src/Admin/ReviewsPage.php:483
 msgid "Sync"
 msgstr "Synchronisierung"
 
-#: src/Admin/ReviewsPage.php:476
+#: src/Admin/ReviewsPage.php:484
 msgid "Connector"
 msgstr "Connector"
 
-#: src/Admin/ReviewsPage.php:481
+#: src/Admin/ReviewsPage.php:489
 msgid "Origin"
 msgstr "Ursprung"
 
-#: src/Admin/ReviewsPage.php:484
+#: src/Admin/ReviewsPage.php:492
 msgid "Created"
 msgstr "Angelegt"
 
-#: src/Admin/ReviewsPage.php:487 src/Admin/SettingsFields.php:165
+#: src/Admin/ReviewsPage.php:495 src/Admin/SettingsFields.php:172
 msgid "Consent"
 msgstr "Einwilligung"
 
-#: src/Admin/ReviewsPage.php:489
+#: src/Admin/ReviewsPage.php:497
 msgid "Contact (private)"
 msgstr "Kontakt (privat)"
 
-#: src/Admin/ReviewsPage.php:493
+#: src/Admin/ReviewsPage.php:501
 msgid "Import batch"
 msgstr "Import-Batch"
 
-#: src/Admin/ReviewsPage.php:517
+#: src/Admin/ReviewsPage.php:525
 msgid "created"
 msgstr "erstellt"
 
-#: src/Admin/ReviewsPage.php:519
+#: src/Admin/ReviewsPage.php:527
 msgid "System"
 msgstr "System"
+
+#: src/Admin/ReviewsPage.php:641
+msgid "Reply date"
+msgstr "Datum der Antwort"
 
 #: src/Admin/ReviewsPage.php:105 src/Admin/ReviewsPage.php:107
 msgid "Search reviews"
@@ -1280,7 +1300,7 @@ msgstr "bis"
 msgid "Exactly as shown on the platform (e.g. 4 out of 5 or 9 out of 10)."
 msgstr "Genau so, wie sie auf der Plattform angezeigt wird (z. B. 4 von 5 oder 9 von 10)."
 
-#: src/Admin/ReviewsPage.php:257 src/Admin/ReviewsPage.php:351
+#: src/Admin/ReviewsPage.php:257 src/Admin/ReviewsPage.php:355
 msgid "– no stars –"
 msgstr "– ohne Sterne –"
 
@@ -1288,115 +1308,135 @@ msgstr "– ohne Sterne –"
 msgid "“Verified purchase” or “Attendance confirmed” can only be set by a connected source, not manually."
 msgstr "„Kauf verifiziert“ oder „Teilnahme bestätigt“ kann nur eine angebundene Quelle setzen, nicht manuell."
 
-#: src/Admin/ReviewsPage.php:292
+#: src/Admin/ReviewsPage.php:296
 msgid "Create entry"
 msgstr "Eintrag anlegen"
 
-#: src/Admin/ReviewsPage.php:332
+#: src/Admin/ReviewsPage.php:336
 msgid "Original link"
 msgstr "Original-Link"
 
-#: src/Admin/ReviewsPage.php:366 src/Admin/SettingsPage.php:750
+#: src/Admin/ReviewsPage.php:374 src/Admin/SettingsPage.php:793
 msgid "Save changes"
 msgstr "Änderungen speichern"
 
-#: src/Admin/ReviewsPage.php:390
+#: src/Admin/ReviewsPage.php:398
 msgid "Open reports"
 msgstr "Offene Meldungen"
 
-#: src/Admin/ReviewsPage.php:394
+#: src/Admin/ReviewsPage.php:402
 msgid "A status decision (e.g. approving again or rejecting) closes the reports. Nothing is stored about the reporters."
 msgstr "Mit einer Statusentscheidung (z. B. wieder freigeben oder ablehnen) werden die Meldungen geschlossen. Über Meldende wird nichts gespeichert."
 
-#: src/Admin/ReviewsPage.php:407 src/Admin/SettingsFields.php:58
+#: src/Admin/ReviewsPage.php:415 src/Admin/SettingsFields.php:58
 msgid "Internal tags"
 msgstr "Interne Tags"
 
-#: src/Admin/ReviewsPage.php:411
+#: src/Admin/ReviewsPage.php:419
 msgid "Tags (comma-separated)"
 msgstr "Tags (durch Komma getrennt)"
 
-#: src/Admin/ReviewsPage.php:412
+#: src/Admin/ReviewsPage.php:420
 msgid "Visible internally only. Do not enter personal data."
 msgstr "Nur intern sichtbar. Keine personenbezogenen Daten eintragen."
 
-#: src/Admin/ReviewsPage.php:413
+#: src/Admin/ReviewsPage.php:421
 msgid "Save tags"
 msgstr "Tags speichern"
 
-#: src/Admin/ReviewsPage.php:425 src/Privacy/PersonalData.php:300
+#: src/Admin/ReviewsPage.php:433 src/Privacy/PersonalData.php:309
 msgid "Photo"
 msgstr "Foto"
 
-#: src/Admin/ReviewsPage.php:427
+#: src/Admin/ReviewsPage.php:435
 msgid "Publicly visible only after approval and when “Show photos” is enabled. Removed together with the review or on a privacy erasure."
 msgstr "Öffentlich sichtbar erst nach Freigabe und wenn „Fotos anzeigen“ aktiv ist. Wird mit dem Review bzw. bei einer Datenschutz-Löschung entfernt."
 
-#: src/Admin/ReviewsPage.php:431
+#: src/Admin/ReviewsPage.php:439
 msgid "Delete photo"
 msgstr "Foto löschen"
 
-#: src/Admin/ReviewsPage.php:441
+#: src/Admin/ReviewsPage.php:449
 msgid "Current:"
 msgstr "Aktuell:"
 
-#: src/Admin/ReviewsPage.php:444
+#: src/Admin/ReviewsPage.php:452
 msgid "This entry was removed by the source and can no longer be moderated."
 msgstr "Dieser Eintrag wurde von der Quelle entfernt und kann nicht mehr moderiert werden."
 
-#: src/Admin/ReviewsPage.php:450
+#: src/Admin/ReviewsPage.php:458
 msgid "New status"
 msgstr "Neuer Status"
 
-#: src/Admin/ReviewsPage.php:453
+#: src/Admin/ReviewsPage.php:461
 msgid "Keep approved, close reports"
 msgstr "Freigegeben lassen, Meldungen schließen"
 
-#: src/Admin/ReviewsPage.php:459 src/Admin/ReviewsPage.php:513
+#: src/Admin/ReviewsPage.php:467 src/Admin/ReviewsPage.php:521
 msgid "Reason"
 msgstr "Grund"
 
-#: src/Admin/ReviewsPage.php:460
+#: src/Admin/ReviewsPage.php:468
 msgid "Required for “Rejected” and “Archived”. Stored in the history – do not enter personal data."
 msgstr "Pflicht bei „Abgelehnt“ und „Archiviert“. Wird im Verlauf gespeichert – keine personenbezogenen Daten eintragen."
 
-#: src/Admin/ReviewsPage.php:461
+#: src/Admin/ReviewsPage.php:469
 msgid "Change status"
 msgstr "Status ändern"
 
-#: src/Admin/ReviewsPage.php:478
+#: src/Admin/ReviewsPage.php:486
 msgid "Source details"
 msgstr "Herkunft"
 
-#: src/Admin/ReviewsPage.php:498
+#: src/Admin/ReviewsPage.php:506
 msgid "“Verified purchase” and “Attendance confirmed” are set only by a connected source; this is not possible manually."
 msgstr "„Kauf verifiziert“ und „Teilnahme bestätigt“ setzt nur eine angebundene Quelle; manuell ist das nicht möglich."
 
-#: src/Admin/ReviewsPage.php:508
+#: src/Admin/ReviewsPage.php:516
 msgid "Change history"
 msgstr "Änderungsverlauf"
 
-#: src/Admin/ReviewsPage.php:513
+#: src/Admin/ReviewsPage.php:521
 msgid "User"
 msgstr "Benutzer"
 
-#: src/Admin/ReviewsPage.php:584 src/Admin/SourcesPage.php:125
+#: src/Admin/ReviewsPage.php:592 src/Admin/SourcesPage.php:125
 msgid "– please select –"
 msgstr "– bitte wählen –"
 
-#: src/Admin/ReviewsPage.php:604 src/Admin/WidgetsPage.php:184
+#: src/Admin/ReviewsPage.php:612 src/Admin/WidgetsPage.php:184
 msgid "Reference ID"
 msgstr "Bezugs-ID"
 
-#: src/Admin/ReviewsPage.php:606
+#: src/Admin/ReviewsPage.php:614
 msgid "Optional: Assigns the entry to a page, product, or event (for widgets with filters)."
 msgstr "Optional: Ordnet den Eintrag einer Seite, einem Produkt oder einer Veranstaltung zu (für Widgets mit Filter)."
 
-#: src/Admin/ReviewsPage.php:426
+#: src/Admin/ReviewsPage.php:624 src/Privacy/PersonalData.php:302
+msgid "Received in exchange for a benefit"
+msgstr "Gegen einen Vorteil erhalten"
+
+#: src/Admin/ReviewsPage.php:627
+msgid "The person received a benefit for this review (e.g. voucher, discount, free product, prize draw)."
+msgstr "Die Person hat für diese Bewertung einen Vorteil erhalten (z. B. Gutschein, Rabatt, Gratisprodukt, Gewinnspiel)."
+
+#: src/Admin/ReviewsPage.php:628
+msgid "The review then always shows a label (text under Settings → Display) and gets no review markup for search engines."
+msgstr "Die Bewertung zeigt dann immer ein Kennzeichen (Text unter Einstellungen → Darstellung) und erhält kein Bewertungs-Markup für Suchmaschinen."
+
+#: src/Admin/ReviewsPage.php:638
+msgid "Your reply"
+msgstr "Ihre Antwort"
+
+#: src/Admin/ReviewsPage.php:640
+msgid "Public reply, shown below the review. Empty = no reply. The reply does not change the review or any averages."
+msgstr "Öffentliche Antwort, erscheint unter der Bewertung. Leer = keine Antwort. Die Antwort ändert die Bewertung und Durchschnitte nicht."
+
+#: src/Admin/ReviewsPage.php:434
 msgid "Review photo (moderation preview)"
 msgstr "Foto zur Bewertung (Moderationsvorschau)"
 
-#: src/Admin/ReviewsPage.php:605
+#: src/Admin/ReviewsPage.php:613
 msgid "ID, e.g. post or product ID"
 msgstr "ID, z. B. Beitrags- oder Produkt-ID"
 
@@ -1525,7 +1565,7 @@ msgstr "Bei neuen Bewertungen benachrichtigen"
 msgid "Email with a link to moderation – without review text and without contact details."
 msgstr "E-Mail mit Link zur Moderation – ohne Reviewtext und ohne Kontaktdaten."
 
-#: src/Admin/SettingsFields.php:48 src/Admin/SettingsFields.php:246
+#: src/Admin/SettingsFields.php:48 src/Admin/SettingsFields.php:255
 msgid "Notification recipients"
 msgstr "Empfänger der Benachrichtigungen"
 
@@ -1762,618 +1802,682 @@ msgid "“Built-in computation check” lets the browser compute briefly in the 
 msgstr "„Eingebaute Rechenprüfung“ lässt den Browser im Hintergrund kurz rechnen (Proof of Work), bevor Bewertungen, Meldungen und Fragen angenommen werden. Kein Rätsel, keine Cookies, keine Anfrage an Dritte, keine personenbezogenen Daten. Ohne JavaScript kann das Formular dann nicht abgeschickt werden; Besucher sehen einen Hinweis. Externe Anbieter nur per Filter und nur nach Rechtsprüfung."
 
 #: src/Admin/SettingsFields.php:78
+msgid "Only buyers may review"
+msgstr "Nur Käufer dürfen bewerten"
+
+#: src/Admin/SettingsFields.php:78
+msgid "The form only accepts reviews whose purchase or attendance is confirmed by a trusted source: customers logged in to WooCommerce who bought the product, or the link from a review invitation. Everyone else sees a notice instead of the form; nothing is silently discarded. Such reviews carry the verification level “Verified purchase” or “Attendance confirmed”. Forms without a product then only work through an invitation link."
+msgstr "Das Formular nimmt nur Bewertungen an, deren Kauf oder Teilnahme eine vertrauenswürdige Quelle bestätigt: bei WooCommerce angemeldete Kundinnen und Kunden, die das Produkt gekauft haben, oder der Link aus einer Bewertungseinladung. Alle anderen sehen statt des Formulars einen Hinweis; nichts wird still verworfen. Solche Bewertungen tragen die Prüfstufe „Verifizierter Kauf“ bzw. „Teilnahme bestätigt“. Formulare ohne Produkt funktionieren dann nur über einen Einladungslink."
+
+#: src/Admin/SettingsFields.php:79
+msgid "Purchase at most this many days ago"
+msgstr "Kauf höchstens so viele Tage her"
+
+#: src/Admin/SettingsFields.php:79
+msgid "Only applies with “Only buyers may review”. If the purchase was longer ago, a notice is shown instead of the form. 0 = no limit."
+msgstr "Wirkt nur mit „Nur Käufer dürfen bewerten“. Liegt der Kauf länger zurück, erscheint ein Hinweis statt des Formulars. 0 = keine Frist."
+
+#: src/Admin/SettingsFields.php:80
 msgid "Sender address behind a proxy"
 msgstr "Absenderadresse hinter einem Proxy"
 
-#: src/Admin/SettingsFields.php:78
+#: src/Admin/SettingsFields.php:80
 msgid "Only set this if your site sits behind a reverse proxy or CDN that sets this header itself. Otherwise senders can bypass the rate limit. The last address in the header is used and stored only as a hash."
 msgstr "Nur einstellen, wenn Ihre Website hinter einem Reverse Proxy oder CDN liegt, der diese Kopfzeile selbst setzt. Sonst können Absender die Sendebegrenzung umgehen. Verwendet wird die letzte Adresse der Kopfzeile, gespeichert nur als Hash."
 
-#: src/Admin/SettingsFields.php:81
+#: src/Admin/SettingsFields.php:83
 msgid "Show stars"
 msgstr "Sterne anzeigen"
 
-#: src/Admin/SettingsFields.php:81
+#: src/Admin/SettingsFields.php:83
 msgid "Stars are always also output as text for screen readers."
 msgstr "Sterne werden immer zusätzlich als Text für Screenreader ausgegeben."
 
-#: src/Admin/SettingsFields.php:82 src/Admin/WidgetsPage.php:192
+#: src/Admin/SettingsFields.php:84 src/Admin/WidgetsPage.php:192
 msgid "Show date"
 msgstr "Datum anzeigen"
 
-#: src/Admin/SettingsFields.php:82
+#: src/Admin/SettingsFields.php:84
 msgid "Shows the publication date, otherwise the date received. Individual widgets may differ."
 msgstr "Zeigt das Veröffentlichungsdatum, sonst das Eingangsdatum. Einzelne Widgets können abweichen."
 
-#: src/Admin/SettingsFields.php:83
+#: src/Admin/SettingsFields.php:85
 msgid "Date style"
 msgstr "Datumsstil"
 
-#: src/Admin/SettingsFields.php:83
+#: src/Admin/SettingsFields.php:85
 msgid "Relative (“3 days ago”) goes stale faster on cached pages."
 msgstr "Relativ („vor 3 Tagen“) veraltet in zwischengespeicherten Seiten schneller."
 
-#: src/Admin/SettingsFields.php:84
+#: src/Admin/SettingsFields.php:86
 msgid "Show author"
 msgstr "Autor anzeigen"
 
-#: src/Admin/SettingsFields.php:84
+#: src/Admin/SettingsFields.php:86
 msgid "Personal data."
 msgstr "Personenbezogen."
 
-#: src/Admin/SettingsFields.php:85
+#: src/Admin/SettingsFields.php:87
 msgid "Show profile picture"
 msgstr "Profilbild anzeigen"
 
-#: src/Admin/SettingsFields.php:85
+#: src/Admin/SettingsFields.php:87
 msgid "Personal data; depending on your WordPress settings, Gravatar is contacted."
 msgstr "Personenbezogen; je nach WordPress-Einstellung wird dabei Gravatar kontaktiert."
 
-#: src/Admin/SettingsFields.php:86
+#: src/Admin/SettingsFields.php:88
 msgid "Empty list text"
 msgstr "Text bei leerer Liste"
 
-#: src/Admin/SettingsFields.php:86
+#: src/Admin/SettingsFields.php:88
 msgid "Empty = “No reviews yet.”"
 msgstr "Leer = „Noch keine Bewertungen vorhanden.“"
 
-#: src/Admin/SettingsFields.php:87
+#: src/Admin/SettingsFields.php:89
 msgid "Reduce motion"
 msgstr "Bewegung reduzieren"
 
-#: src/Admin/SettingsFields.php:87
+#: src/Admin/SettingsFields.php:89
 msgid "No automatic animations or carousel rotation. The visitor’s system setting is always respected."
 msgstr "Keine automatischen Animationen oder Karussell-Rotation. Die Systemeinstellung der Besucher wird immer beachtet."
 
-#: src/Admin/SettingsFields.php:88
+#: src/Admin/SettingsFields.php:90
 msgid "Load plugin CSS"
 msgstr "Plugin-CSS laden"
 
-#: src/Admin/SettingsFields.php:88
+#: src/Admin/SettingsFields.php:90
 msgid "Off = your theme must style the output itself (rc-… classes)."
 msgstr "Aus = Ihr Theme muss die Ausgabe selbst gestalten (Klassen rc-…)."
 
-#: src/Admin/SettingsFields.php:89
+#: src/Admin/SettingsFields.php:91
 msgid "Show photos"
 msgstr "Fotos anzeigen"
 
-#: src/Admin/SettingsFields.php:89
+#: src/Admin/SettingsFields.php:91
 msgid "Shows photos of approved reviews in the cards. May contain personal data."
 msgstr "Zeigt Fotos freigegebener Bewertungen in den Karten. Personenbezogen möglich."
 
-#: src/Admin/SettingsFields.php:90
+#: src/Admin/SettingsFields.php:92
 msgid "Output review markup (schema.org)"
 msgstr "Bewertungs-Markup ausgeben (schema.org)"
 
-#: src/Admin/SettingsFields.php:90
+#: src/Admin/SettingsFields.php:92
 msgid "Structured data for approved reviews submitted on this site. External reviews never get markup. Off = no review markup; the visible output stays the same."
 msgstr "Strukturierte Daten für eigene, auf dieser Website abgegebene und freigegebene Bewertungen. Externe Bewertungen erhalten nie Markup. Aus = kein Bewertungs-Markup; die sichtbare Ausgabe bleibt gleich."
 
-#: src/Admin/SettingsFields.php:91
+#: src/Admin/SettingsFields.php:93
 msgid "Show the notice “How we check reviews”"
 msgstr "Hinweis „So prüfen wir Bewertungen“ anzeigen"
 
-#: src/Admin/SettingsFields.php:91
+#: src/Admin/SettingsFields.php:93
 msgid "Expandable notice on every review widget and on the form. Explains whether and how reviews are checked."
 msgstr "Aufklappbarer Hinweis an jedem Bewertungs-Widget und am Formular. Informiert, ob und wie Bewertungen geprüft werden."
 
-#: src/Admin/SettingsFields.php:92
+#: src/Admin/SettingsFields.php:94
 msgid "Notice heading"
 msgstr "Überschrift des Hinweises"
 
-#: src/Admin/SettingsFields.php:92
+#: src/Admin/SettingsFields.php:94
 msgid "Text of the expandable link, e.g. “How we check reviews”. Empty = this default text."
 msgstr "Text des aufklappbaren Links, z. B. „So prüfen wir Bewertungen“. Leer = dieser Standardtext."
 
-#: src/Admin/SettingsFields.php:93
+#: src/Admin/SettingsFields.php:95
 msgid "Text “How we check reviews”"
 msgstr "Text „So prüfen wir Bewertungen“"
 
-#: src/Admin/SettingsFields.php:93
+#: src/Admin/SettingsFields.php:95
 msgid "Legal text – please have it reviewed (transparency duty, per country). Empty = neutral draft that only describes the check levels that occur on your site. Only describe what you actually check."
 msgstr "Rechtstext – bitte prüfen lassen (Transparenzpflicht, je Land). Leer = neutraler Entwurf, der nur die Prüfstufen beschreibt, die auf Ihrer Website vorkommen. Beschreiben Sie nur, was Sie wirklich prüfen."
 
-#: src/Admin/SettingsFields.php:94
+#: src/Admin/SettingsFields.php:96
 msgid "Position of the notice"
 msgstr "Position des Hinweises"
 
-#: src/Admin/SettingsFields.php:94
+#: src/Admin/SettingsFields.php:96
 msgid "Above or below the list or form."
 msgstr "Über oder unter der Liste bzw. dem Formular."
 
-#: src/Admin/SettingsFields.php:95
+#: src/Admin/SettingsFields.php:97
 msgid "Label “Purchase verified”"
 msgstr "Kennzeichen „Kauf verifiziert“"
 
-#: src/Admin/SettingsFields.php:95
+#: src/Admin/SettingsFields.php:97
 msgid "Empty = “Verified purchase”. Only the text can be changed; the level is set only by a connected, trusted source."
 msgstr "Leer = „Verifizierter Kauf“. Nur der Text ist einstellbar; die Stufe setzt allein eine angebundene, vertrauenswürdige Quelle."
 
-#: src/Admin/SettingsFields.php:96
+#: src/Admin/SettingsFields.php:98
 msgid "Label “Attendance confirmed”"
 msgstr "Kennzeichen „Teilnahme bestätigt“"
 
-#: src/Admin/SettingsFields.php:96
+#: src/Admin/SettingsFields.php:98
 msgid "Empty = “Attendance confirmed”. Only the text can be changed; the level is set only by a connected, trusted source."
 msgstr "Leer = „Teilnahme bestätigt“. Nur der Text ist einstellbar; die Stufe setzt allein eine angebundene, vertrauenswürdige Quelle."
 
-#: src/Admin/SettingsFields.php:97
+#: src/Admin/SettingsFields.php:99
 msgid "Label “External platform”"
 msgstr "Kennzeichen „Externe Plattform“"
 
-#: src/Admin/SettingsFields.php:97
+#: src/Admin/SettingsFields.php:99
 msgid "Empty = “External platform review”. Source and link to the original always stay visible."
 msgstr "Leer = „Externe Plattformbewertung“. Quelle und Link zum Original bleiben immer sichtbar."
 
-#: src/Admin/SettingsFields.php:98
+#: src/Admin/SettingsFields.php:100
 msgid "Label “Testimonial”"
 msgstr "Kennzeichen „Erfahrungsbericht“"
 
-#: src/Admin/SettingsFields.php:98
+#: src/Admin/SettingsFields.php:100
 msgid "Empty = “Testimonial from this site”."
 msgstr "Leer = „Erfahrungsbericht dieser Website“."
 
-#: src/Admin/SettingsFields.php:99
+#: src/Admin/SettingsFields.php:101
 msgid "Label “Unverified”"
 msgstr "Kennzeichen „Ungeprüft“"
 
-#: src/Admin/SettingsFields.php:99
+#: src/Admin/SettingsFields.php:101
 msgid "Empty = “Unverified”. Only appears when “Label unverified reviews” is on."
 msgstr "Leer = „Ungeprüft“. Erscheint nur, wenn „Ungeprüfte Bewertungen kennzeichnen“ aktiv ist."
 
-#: src/Admin/SettingsFields.php:100
+#: src/Admin/SettingsFields.php:102
 msgid "Label unverified reviews"
 msgstr "Ungeprüfte Bewertungen kennzeichnen"
 
-#: src/Admin/SettingsFields.php:100
+#: src/Admin/SettingsFields.php:102
 msgid "Visibly shows the label “Unverified” on reviews without proof of purchase or attendance."
 msgstr "Zeigt bei Bewertungen ohne Kauf- oder Teilnahmenachweis sichtbar das Kennzeichen „Ungeprüft“."
 
-#: src/Admin/SettingsFields.php:101
+#: src/Admin/SettingsFields.php:103
+msgid "Label “Received in exchange for a benefit”"
+msgstr "Kennzeichen „Gegen einen Vorteil erhalten“"
+
+#: src/Admin/SettingsFields.php:103
+msgid "Legal text – please have it reviewed. Empty = “A benefit was granted for this review”. Reviews with this flag always show the label; it cannot be hidden. They never get review markup."
+msgstr "Rechtstext – bitte prüfen lassen. Leer = „Für diese Bewertung wurde ein Vorteil gewährt“. Bewertungen mit diesem Merkmal zeigen das Kennzeichen immer; es lässt sich nicht ausblenden. Sie erhalten nie Bewertungs-Markup."
+
+#: src/Admin/SettingsFields.php:104
+msgid "Show replies below reviews"
+msgstr "Antworten unter Bewertungen anzeigen"
+
+#: src/Admin/SettingsFields.php:104
+msgid "Shows your reply to your own reviews below the review. You write the reply in the review's edit screen. It never counts towards averages."
+msgstr "Zeigt Ihre Antwort auf eigene Bewertungen unter der Bewertung. Die Antwort schreiben Sie im Bearbeiten-Fenster der Bewertung. Sie zählt nie in Durchschnitte."
+
+#: src/Admin/SettingsFields.php:105
+msgid "Reply heading"
+msgstr "Überschrift der Antwort"
+
+#: src/Admin/SettingsFields.php:105
+msgid "Placeholder {brand} = brand or company name (otherwise the site title). Empty = “Reply from {brand}”."
+msgstr "Platzhalter {brand} = Marken- bzw. Firmenname (sonst Titel der Website). Leer = „Antwort von {brand}“."
+
+#: src/Admin/SettingsFields.php:106
 msgid "Star colour"
 msgstr "Sternfarbe"
 
-#: src/Admin/SettingsFields.php:101
+#: src/Admin/SettingsFields.php:106
 msgid "Hex colour value, e.g. #e0a800. Empty = colour from the theme or plugin CSS. Make sure the contrast is sufficient."
 msgstr "Hex-Farbwert, z. B. #e0a800. Leer = Farbe aus Theme bzw. Plugin-CSS. Achten Sie auf ausreichenden Kontrast."
 
-#: src/Admin/SettingsFields.php:102
+#: src/Admin/SettingsFields.php:107
 msgid "Accent colour"
 msgstr "Akzentfarbe"
 
-#: src/Admin/SettingsFields.php:102
+#: src/Admin/SettingsFields.php:107
 msgid "For buttons, links and focus outlines. Hex colour value; empty = theme colour."
 msgstr "Für Schaltflächen, Links und Fokusrahmen. Hex-Farbwert; leer = Theme-Farbe."
 
-#: src/Admin/SettingsFields.php:103
+#: src/Admin/SettingsFields.php:108
 msgid "Show rating as"
 msgstr "Bewertung anzeigen als"
 
-#: src/Admin/SettingsFields.php:103
+#: src/Admin/SettingsFields.php:108
 msgid "Screen readers always get the rating as text. Scales other than 1–5 are never converted into stars."
 msgstr "Für Screenreader steht die Bewertung immer als Text da. Andere Skalen als 1–5 werden nie in Sterne umgerechnet."
 
-#: src/Admin/SettingsFields.php:104
+#: src/Admin/SettingsFields.php:109
 msgid "Decimal places for averages"
 msgstr "Nachkommastellen bei Durchschnitten"
 
-#: src/Admin/SettingsFields.php:104
+#: src/Admin/SettingsFields.php:109
 msgid "Applies to averages in the summary. Reviews from this site stay whole stars from 1 to 5."
 msgstr "Gilt für Durchschnittswerte in der Zusammenfassung. Eigene Bewertungen bleiben ganze Sterne von 1 bis 5."
 
-#: src/Admin/SettingsFields.php:105
+#: src/Admin/SettingsFields.php:110
 msgid "Markup for"
 msgstr "Markup für"
 
-#: src/Admin/SettingsFields.php:105
+#: src/Admin/SettingsFields.php:110
 msgid "Structured data is output only for these content types."
 msgstr "Nur für diese Inhaltstypen werden strukturierte Daten ausgegeben."
 
-#: src/Admin/SettingsFields.php:106
+#: src/Admin/SettingsFields.php:111
 msgid "Minimum number of reviews for markup"
 msgstr "Mindestzahl Bewertungen für Markup"
 
-#: src/Admin/SettingsFields.php:106
+#: src/Admin/SettingsFields.php:111
 msgid "Structured data only from this many eligible, visible reviews on the page."
 msgstr "Strukturierte Daten erst ab so vielen geeigneten, sichtbaren Bewertungen auf der Seite."
 
-#: src/Admin/SettingsFields.php:107
+#: src/Admin/SettingsFields.php:112
 msgid "Number of reviews"
 msgstr "Anzahl Bewertungen"
 
-#: src/Admin/SettingsFields.php:107
+#: src/Admin/SettingsFields.php:112
 msgid "Default when a widget, block or shortcode has no number of its own (at most 50)."
 msgstr "Vorgabe, wenn ein Widget, Block oder Shortcode keine eigene Anzahl hat (höchstens 50)."
 
-#: src/Admin/SettingsFields.php:108
+#: src/Admin/SettingsFields.php:113
 msgid "Grid shows reviews as cards side by side, list shows them one below the other. Applies when a widget, block or shortcode has no layout of its own."
 msgstr "Raster zeigt die Bewertungen als Karten nebeneinander, Liste untereinander. Gilt, wenn ein Widget, Block oder Shortcode keine eigene Darstellung hat."
 
-#: src/Admin/SettingsFields.php:109
+#: src/Admin/SettingsFields.php:114
 msgid "Grid columns"
 msgstr "Spalten im Raster"
 
-#: src/Admin/SettingsFields.php:109
+#: src/Admin/SettingsFields.php:114
 msgid "Narrow screens automatically show fewer."
 msgstr "Auf schmalen Bildschirmen werden es automatisch weniger."
 
-#: src/Admin/SettingsFields.php:110 src/Integrations/Elementor/ReviewsWidget.php:70
+#: src/Admin/SettingsFields.php:115 src/Integrations/Elementor/ReviewsWidget.php:70
 msgid "Heading level of the cards"
 msgstr "Überschriftenebene der Karten"
 
-#: src/Admin/SettingsFields.php:110
+#: src/Admin/SettingsFields.php:115
 msgid "h2 to h6. Choose the level that fits the outline of your page."
 msgstr "h2 bis h6. Wählen Sie die Ebene passend zur Gliederung Ihrer Seite."
 
-#: src/Admin/SettingsFields.php:111
+#: src/Admin/SettingsFields.php:116
 msgid "Links to the original in a new tab"
 msgstr "Links zum Original in neuem Tab"
 
-#: src/Admin/SettingsFields.php:111
+#: src/Admin/SettingsFields.php:116
 msgid "Opens links to the review on the platform in a new tab. The link announces this to screen readers."
 msgstr "Öffnet Links zur Bewertung bei der Plattform in einem neuen Tab. Der Link kündigt das für Screenreader an."
 
-#: src/Admin/SettingsFields.php:114
+#: src/Admin/SettingsFields.php:117
+msgid "Allow the “Minimum rating” filter"
+msgstr "Filter „Mindestbewertung“ erlauben"
+
+#: src/Admin/SettingsFields.php:117
+msgid "Widgets may show only reviews from a number of stars upwards. Visitors then always see a notice about the filter; the summary keeps counting all approved reviews. Off = the “Minimum rating” option is ignored in all shortcodes, blocks and Elementor widgets."
+msgstr "Widgets dürfen nur Bewertungen ab einer Sternzahl zeigen. Besucher sehen dann immer den Hinweis auf den Filter; die Zusammenfassung rechnet weiter über alle freigegebenen Bewertungen. Aus = die Einstellung „Mindestbewertung“ wird in allen Shortcodes, Blöcken und Elementor-Widgets ignoriert."
+
+#: src/Admin/SettingsFields.php:118
+msgid "Notice for filtered display"
+msgstr "Hinweis bei gefilterter Anzeige"
+
+#: src/Admin/SettingsFields.php:118
+msgid "Legal text – please have it reviewed. Shown on every widget that filters by stars or platform. Placeholders: {stars} = minimum number of stars (1 without a star filter), {platform} = filtered platforms (“all platforms” without a platform filter). Empty = “Only reviews with {stars} stars or more are shown.” or a matching default text."
+msgstr "Rechtstext – bitte prüfen lassen. Erscheint an jedem Widget, das nach Sternen oder Plattform filtert. Platzhalter: {stars} = Mindeststernzahl (ohne Sternfilter 1), {platform} = gefilterte Plattformen (ohne Plattformfilter „allen Plattformen“). Leer = „Es werden nur Bewertungen ab {stars} Sternen angezeigt.“ bzw. passender Standardtext."
+
+#: src/Admin/SettingsFields.php:121
 msgid "Unconfirmed external reviews (days)"
 msgstr "Externe Reviews ohne Bestätigung (Tage)"
 
-#: src/Admin/SettingsFields.php:114
+#: src/Admin/SettingsFields.php:121
 msgid "How long a platform review stays stored once the source no longer confirms it."
 msgstr "Wie lange ein Plattform-Review gespeichert bleibt, wenn es nicht mehr von der Quelle bestätigt wurde."
 
-#: src/Admin/SettingsFields.php:115
-msgid "Rejected reviews (days)"
-msgstr "Abgelehnte Reviews (Tage)"
+#: src/Admin/SettingsFields.php:122
+msgid "Rejected and withdrawn reviews (days)"
+msgstr "Abgelehnte und zurückgezogene Reviews (Tage)"
 
-#: src/Admin/SettingsFields.php:115
-msgid "Then permanently deleted, including history."
-msgstr "Danach endgültige Löschung inklusive Verlauf."
+#: src/Admin/SettingsFields.php:122
+msgid "Rejected reviews and questions as well as reviews withdrawn by their author are then deleted permanently, including their history."
+msgstr "Abgelehnte Bewertungen und Fragen sowie von der Autorin oder dem Autor zurückgezogene Bewertungen werden danach endgültig gelöscht, inklusive Verlauf."
 
-#: src/Admin/SettingsFields.php:116
+#: src/Admin/SettingsFields.php:123
 msgid "Privacy notice in form"
 msgstr "Datenschutzhinweis im Formular"
 
-#: src/Admin/SettingsFields.php:116
+#: src/Admin/SettingsFields.php:123
 msgid "Empty = short default text with a link to your privacy page."
 msgstr "Leer = kurzer Standardtext mit Link zu Ihrer Datenschutzseite."
 
-#: src/Admin/SettingsFields.php:117
+#: src/Admin/SettingsFields.php:124
 msgid "Erasure request behavior"
 msgstr "Verhalten bei Löschanfragen"
 
-#: src/Admin/SettingsFields.php:117
+#: src/Admin/SettingsFields.php:124
 msgid "What “Erase Personal Data” (Tools) does with reviews from this email address."
 msgstr "Was „Personenbezogene Daten löschen“ (Werkzeuge) mit Reviews dieser E-Mail-Adresse macht."
 
-#: src/Admin/SettingsFields.php:118
+#: src/Admin/SettingsFields.php:125
 msgid "Logs (days)"
 msgstr "Protokolle (Tage)"
 
-#: src/Admin/SettingsFields.php:118
+#: src/Admin/SettingsFields.php:125
 msgid "Logs contain no review texts or credentials."
 msgstr "Protokolle enthalten keine Reviewtexte oder Zugangsdaten."
 
-#: src/Admin/SettingsFields.php:119
+#: src/Admin/SettingsFields.php:126
 msgid "Completed background tasks (days)"
 msgstr "Erledigte Hintergrundaufgaben (Tage)"
 
-#: src/Admin/SettingsFields.php:119
+#: src/Admin/SettingsFields.php:126
 msgid "Completed background tasks are deleted after this. They contain no review texts."
 msgstr "Danach werden abgeschlossene Hintergrundaufgaben gelöscht. Sie enthalten keine Reviewtexte."
 
-#: src/Admin/SettingsFields.php:120
+#: src/Admin/SettingsFields.php:127
 msgid "Settings change log (days)"
 msgstr "Änderungsprotokoll der Einstellungen (Tage)"
 
-#: src/Admin/SettingsFields.php:120
+#: src/Admin/SettingsFields.php:127
 msgid "How long entries about settings and role rights are kept with old and new value. Texts are shortened, email addresses masked, credentials never included."
 msgstr "Wie lange Einträge zu Einstellungen und Rollenrechten mit altem und neuem Wert aufbewahrt werden. Texte sind gekürzt, E-Mail-Adressen maskiert, Zugangsdaten nie enthalten."
 
-#: src/Admin/SettingsFields.php:121
-msgid "Contact address of reviews (days)"
-msgstr "Kontaktadresse zu Bewertungen (Tage)"
+#: src/Admin/SettingsFields.php:128
+msgid "Contact address of reviews and product questions (days)"
+msgstr "Kontaktadresse zu Bewertungen und Produktfragen (Tage)"
 
-#: src/Admin/SettingsFields.php:121
-msgid "After this the email address of the review is removed; the review stays. 0 = unlimited. Without an address, correction links are no longer possible for this review. Please have the period legally reviewed."
-msgstr "Danach wird die E-Mail-Adresse zur Bewertung entfernt; die Bewertung bleibt. 0 = unbegrenzt. Ohne Adresse sind Korrektur-Links für diese Bewertung nicht mehr möglich. Frist bitte rechtlich prüfen lassen."
+#: src/Admin/SettingsFields.php:128
+msgid "After this the email address of the review or product question is removed; the review and the question stay. 0 = unlimited. Default for new installations: 365 days. Without an address, correction links are no longer possible for this review. Please have the period reviewed legally."
+msgstr "Danach wird die E-Mail-Adresse zur Bewertung bzw. Produktfrage entfernt; Bewertung und Frage bleiben. 0 = unbegrenzt. Standard für neue Installationen: 365 Tage. Ohne Adresse sind Korrektur-Links für diese Bewertung nicht mehr möglich. Frist bitte rechtlich prüfen lassen."
 
-#: src/Admin/SettingsFields.php:122
+#: src/Admin/SettingsFields.php:129
 msgid "Approved reviews from this site (days)"
 msgstr "Freigegebene eigene Bewertungen (Tage)"
 
-#: src/Admin/SettingsFields.php:122
+#: src/Admin/SettingsFields.php:129
 msgid "After this, reviews from this site are deleted for good (counted from receipt). 0 = unlimited. Platform reviews are not affected. Please have the period legally reviewed."
 msgstr "Danach werden Bewertungen dieser Website endgültig gelöscht (gerechnet ab Eingang). 0 = unbegrenzt. Plattform-Bewertungen sind nicht betroffen. Frist bitte rechtlich prüfen lassen."
 
-#: src/Admin/SettingsFields.php:123
+#: src/Admin/SettingsFields.php:130
 msgid "Decided correction versions (days)"
 msgstr "Entschiedene Korrekturfassungen (Tage)"
 
-#: src/Admin/SettingsFields.php:123
+#: src/Admin/SettingsFields.php:130
 msgid "Earlier and rejected versions of corrected reviews are deleted after this."
 msgstr "Frühere und abgelehnte Fassungen korrigierter Bewertungen werden danach gelöscht."
 
-#: src/Admin/SettingsFields.php:124
+#: src/Admin/SettingsFields.php:131
 msgid "Remove all data when the plugin is deleted"
 msgstr "Beim Löschen des Plugins alle Daten entfernen"
 
-#: src/Admin/SettingsFields.php:124
+#: src/Admin/SettingsFields.php:131
 msgid "Off (default) = all data is kept. On = when the plugin is deleted, the following is removed from this site: all reviews with photos, replies, correction versions, reports and tags, profiles and sources, questions, imports, background tasks, logs, all settings and the Review Captain capabilities of the roles. To switch it on, type DELETE (or LÖSCHEN); the time of the confirmation is stored. The setting is not exported. Scheduled tasks are always removed on deletion. Data at Google, Trustpilot etc. is never changed."
 msgstr "Aus (Standard) = alle Daten bleiben erhalten. An = beim Löschen des Plugins werden auf dieser Website entfernt: alle Bewertungen mit Fotos, Antworten, Korrekturfassungen, Meldungen und Schlagwörtern, Profile und Quellen, Fragen, Importe, Hintergrundaufgaben, Protokolle, alle Einstellungen und die Review-Captain-Rechte der Rollen. Zum Einschalten tippen Sie LÖSCHEN (oder DELETE) ein; der Zeitpunkt der Bestätigung wird gespeichert. Die Einstellung wird nicht exportiert. Geplante Aufgaben werden beim Löschen immer entfernt. Daten bei Google, Trustpilot usw. werden nie verändert."
 
-#: src/Admin/SettingsFields.php:125
+#: src/Admin/SettingsFields.php:132
 msgid "Deletion confirmed on (UTC)"
 msgstr "Löschung bestätigt am (UTC)"
 
-#: src/Admin/SettingsFields.php:125
+#: src/Admin/SettingsFields.php:132
 msgid "Set when confirming with DELETE and cannot be changed directly."
 msgstr "Wird beim Bestätigen mit LÖSCHEN gesetzt und lässt sich nicht direkt ändern."
 
-#: src/Admin/SettingsFields.php:128
+#: src/Admin/SettingsFields.php:135
 msgid "Moderate reviews"
 msgstr "Reviews moderieren"
 
-#: src/Admin/SettingsFields.php:128
+#: src/Admin/SettingsFields.php:135
 msgid "Check submitted reviews, questions and corrections. Moderators see submitted reviews including the contact address."
 msgstr "Eingereichte Reviews, Fragen und Korrekturen prüfen. Moderierende sehen eingereichte Reviews inklusive Kontaktadresse."
 
-#: src/Admin/SettingsFields.php:129
+#: src/Admin/SettingsFields.php:136
 msgid "Manage sources"
 msgstr "Quellen verwalten"
 
-#: src/Admin/SettingsFields.php:129
+#: src/Admin/SettingsFields.php:136
 msgid "Create, connect and sync profiles and platform sources."
 msgstr "Profile und Plattform-Quellen anlegen, verbinden und synchronisieren."
 
-#: src/Admin/SettingsFields.php:130
+#: src/Admin/SettingsFields.php:137
 msgid "Manage requests"
 msgstr "Anfragen verwalten"
 
-#: src/Admin/SettingsFields.php:130
+#: src/Admin/SettingsFields.php:137
 msgid "Manage feedback links and (with Review Captain Pro) review requests."
 msgstr "Feedback-Links und (mit Review Captain Pro) Bewertungsanfragen verwalten."
 
-#: src/Admin/SettingsFields.php:131
+#: src/Admin/SettingsFields.php:138
 msgid "View reports & diagnostics"
 msgstr "Berichte & Diagnose ansehen"
 
-#: src/Admin/SettingsFields.php:131
+#: src/Admin/SettingsFields.php:138
 msgid "View diagnostics, logs and analytics."
 msgstr "Diagnose, Protokolle und Auswertungen ansehen."
 
-#: src/Admin/SettingsFields.php:132
+#: src/Admin/SettingsFields.php:139
 msgid "Manage trust badges"
 msgstr "Vertrauenszeichen verwalten"
 
-#: src/Admin/SettingsFields.php:132
+#: src/Admin/SettingsFields.php:139
 msgid "Manage trust signs and badges (Review Captain Pro)."
 msgstr "Vertrauenszeichen und Badges verwalten (Review Captain Pro)."
 
-#: src/Admin/SettingsFields.php:133
+#: src/Admin/SettingsFields.php:140
 msgid "Manage privacy"
 msgstr "Datenschutz verwalten"
 
-#: src/Admin/SettingsFields.php:133
+#: src/Admin/SettingsFields.php:140
 msgid "Change the tab “Privacy & retention”: periods, erasure requests, uninstall."
 msgstr "Den Reiter „Datenschutz & Aufbewahrung“ ändern: Fristen, Löschanfragen, Deinstallation."
 
-#: src/Admin/SettingsFields.php:134
+#: src/Admin/SettingsFields.php:141
 msgid "Change settings"
 msgstr "Einstellungen ändern"
 
-#: src/Admin/SettingsFields.php:134
+#: src/Admin/SettingsFields.php:141
 msgid "Change, export and import the Review Captain settings."
 msgstr "Die Einstellungen von Review Captain ändern, exportieren und importieren."
 
-#: src/Admin/SettingsFields.php:137
+#: src/Admin/SettingsFields.php:144
 msgid "Use Action Scheduler"
 msgstr "Action Scheduler verwenden"
 
-#: src/Admin/SettingsFields.php:137
+#: src/Admin/SettingsFields.php:144
 msgid "If available (e.g. via WooCommerce), otherwise WP-Cron. For low-traffic sites we recommend a server cron."
 msgstr "Falls verfügbar (z. B. durch WooCommerce), sonst WP-Cron. Bei wenig Besucherverkehr empfehlen wir einen Server-Cron."
 
-#: src/Admin/SettingsFields.php:138
+#: src/Admin/SettingsFields.php:145
 msgid "Time budget per run (seconds)"
 msgstr "Zeitbudget je Lauf (Sekunden)"
 
-#: src/Admin/SettingsFields.php:138
+#: src/Admin/SettingsFields.php:145
 msgid "Only change if diagnostics report timeouts."
 msgstr "Nur ändern, wenn die Diagnose Zeitüberschreitungen meldet."
 
-#: src/Admin/SettingsFields.php:139
+#: src/Admin/SettingsFields.php:146
 msgid "Release stuck tasks after (seconds)"
 msgstr "Freigabe hängender Aufgaben (Sekunden)"
 
-#: src/Admin/SettingsFields.php:139
+#: src/Admin/SettingsFields.php:146
 msgid "Must be longer than the time budget."
 msgstr "Muss länger als das Zeitbudget sein."
 
-#: src/Admin/SettingsFields.php:140
+#: src/Admin/SettingsFields.php:147
 msgid "Error log"
 msgstr "Fehlerprotokoll"
 
-#: src/Admin/SettingsFields.php:140
+#: src/Admin/SettingsFields.php:147
 msgid "Also writes failed background tasks (number, type, error code) to the server’s PHP error log. Contains no credentials, review texts or email addresses."
 msgstr "Schreibt fehlgeschlagene Hintergrundaufgaben (Nummer, Typ, Fehlercode) zusätzlich ins PHP-Fehlerprotokoll des Servers. Enthält keine Zugangsdaten, Reviewtexte oder E-Mail-Adressen."
 
-#: src/Admin/SettingsFields.php:153
+#: src/Admin/SettingsFields.php:160
 msgid "Identity"
 msgstr "Identität"
 
-#: src/Admin/SettingsFields.php:155
+#: src/Admin/SettingsFields.php:162
 msgid "New reviews"
 msgstr "Neue Reviews"
 
-#: src/Admin/SettingsFields.php:156
+#: src/Admin/SettingsFields.php:163
 msgid "Hints"
 msgstr "Hinweise"
 
-#: src/Admin/SettingsFields.php:159
+#: src/Admin/SettingsFields.php:166
 msgid "Time window"
 msgstr "Zeitfenster"
 
-#: src/Admin/SettingsFields.php:160
+#: src/Admin/SettingsFields.php:167
 msgid "Deleted reviews"
 msgstr "Gelöschte Reviews"
 
-#: src/Admin/SettingsFields.php:164
+#: src/Admin/SettingsFields.php:171
 msgid "Form texts"
 msgstr "Formulartexte"
 
-#: src/Admin/SettingsFields.php:166
+#: src/Admin/SettingsFields.php:173
 msgid "Notification"
 msgstr "Benachrichtigung"
 
-#: src/Admin/SettingsFields.php:167
+#: src/Admin/SettingsFields.php:174
 msgid "Moderation rules"
 msgstr "Moderationsregeln"
 
-#: src/Admin/SettingsFields.php:168
+#: src/Admin/SettingsFields.php:175
 msgid "Abuse protection"
 msgstr "Schutz vor Missbrauch"
 
-#: src/Admin/SettingsFields.php:170
+#: src/Admin/SettingsFields.php:176
+msgid "Confirmed buyers only"
+msgstr "Nur bestätigte Käufer"
+
+#: src/Admin/SettingsFields.php:178
 msgid "Advanced features (after 1.0)"
 msgstr "Erweiterte Funktionen (nach 1.0)"
 
-#: src/Admin/SettingsFields.php:171
+#: src/Admin/SettingsFields.php:179
 msgid "Reports"
 msgstr "Meldungen"
 
-#: src/Admin/SettingsFields.php:174
+#: src/Admin/SettingsFields.php:182
 msgid "Card contents"
 msgstr "Inhalte"
 
-#: src/Admin/SettingsFields.php:175
+#: src/Admin/SettingsFields.php:183
 msgid "Verification & transparency"
 msgstr "Prüfung & Transparenz"
 
-#: src/Admin/SettingsFields.php:176
+#: src/Admin/SettingsFields.php:184
+msgid "Replies"
+msgstr "Antworten"
+
+#: src/Admin/SettingsFields.php:185
 msgid "Rating and colours"
 msgstr "Bewertung und Farben"
 
-#: src/Admin/SettingsFields.php:177
+#: src/Admin/SettingsFields.php:186
 msgid "Widget defaults"
 msgstr "Widget-Vorgaben"
 
-#: src/Admin/SettingsFields.php:178
+#: src/Admin/SettingsFields.php:187
 msgid "Structured data"
 msgstr "Strukturierte Daten"
 
-#: src/Admin/SettingsFields.php:179
+#: src/Admin/SettingsFields.php:188
 msgid "Empty state"
 msgstr "Leerer Zustand"
 
-#: src/Admin/SettingsFields.php:180
+#: src/Admin/SettingsFields.php:189
 msgid "Accessibility"
 msgstr "Barrierefreiheit"
 
-#: src/Admin/SettingsFields.php:181
+#: src/Admin/SettingsFields.php:190
 msgid "Photos"
 msgstr "Fotos"
 
-#: src/Admin/SettingsFields.php:184
+#: src/Admin/SettingsFields.php:193
 msgid "Retention"
 msgstr "Aufbewahrung"
 
-#: src/Admin/SettingsFields.php:185 src/Admin/SetupChecklist.php:65
+#: src/Admin/SettingsFields.php:194 src/Admin/SetupChecklist.php:65
 msgid "Privacy notice"
 msgstr "Datenschutzhinweis"
 
-#: src/Admin/SettingsFields.php:186
+#: src/Admin/SettingsFields.php:195
 msgid "Erasure requests"
 msgstr "Löschanfragen"
 
-#: src/Admin/SettingsFields.php:187
+#: src/Admin/SettingsFields.php:196
 msgid "Uninstall"
 msgstr "Deinstallation"
 
-#: src/Admin/SettingsFields.php:190 src/Admin/SettingsPage.php:824 src/Admin/SettingsPage.php:826
+#: src/Admin/SettingsFields.php:199 src/Admin/SettingsPage.php:867 src/Admin/SettingsPage.php:869
 msgid "Rights per role"
 msgstr "Rechte je Rolle"
 
-#: src/Admin/SettingsFields.php:194
+#: src/Admin/SettingsFields.php:203
 msgid "Debugging"
 msgstr "Fehlersuche"
 
-#: src/Admin/SettingsFields.php:209
+#: src/Admin/SettingsFields.php:218
 msgid "Pending review (recommended)"
 msgstr "Prüfung ausstehend (empfohlen)"
 
-#: src/Admin/SettingsFields.php:210
+#: src/Admin/SettingsFields.php:219
 msgid "Approve immediately"
 msgstr "Sofort freigeben"
 
-#: src/Admin/SettingsFields.php:213
+#: src/Admin/SettingsFields.php:222
 msgid "Remove content immediately, keep only a placeholder (recommended)"
 msgstr "Inhalt sofort entfernen, nur Platzhalter behalten (empfohlen)"
 
-#: src/Admin/SettingsFields.php:214
+#: src/Admin/SettingsFields.php:223
 msgid "Only hide, keep content until the period ends"
 msgstr "Nur ausblenden, Inhalt bis Fristablauf speichern"
 
-#: src/Admin/SettingsFields.php:217
+#: src/Admin/SettingsFields.php:226
 msgid "None – direct connection address (recommended)"
 msgstr "Keine – direkte Verbindungsadresse (empfohlen)"
 
-#: src/Admin/SettingsFields.php:224
+#: src/Admin/SettingsFields.php:233
 msgid "Built-in computation check (no third parties)"
 msgstr "Eingebaute Rechenprüfung (ohne Dritte)"
 
-#: src/Admin/SettingsFields.php:227
+#: src/Admin/SettingsFields.php:236
 msgid "Stars and number"
 msgstr "Sterne und Zahl"
 
-#: src/Admin/SettingsFields.php:228
+#: src/Admin/SettingsFields.php:237
 msgid "Stars only"
 msgstr "Nur Sterne"
 
-#: src/Admin/SettingsFields.php:229
+#: src/Admin/SettingsFields.php:238
 msgid "Number only"
 msgstr "Nur Zahl"
 
-#: src/Admin/SettingsFields.php:236
+#: src/Admin/SettingsFields.php:245
 msgid "Absolute (12.11.2026)"
 msgstr "Absolut (12.11.2026)"
 
-#: src/Admin/SettingsFields.php:237
+#: src/Admin/SettingsFields.php:246
 msgid "Relative (3 days ago)"
 msgstr "Relativ (vor 3 Tagen)"
 
-#: src/Admin/SettingsFields.php:241 src/Seo/SeoStatus.php:80
+#: src/Admin/SettingsFields.php:250 src/Seo/SeoStatus.php:80
 msgid "Products"
 msgstr "Produkte"
 
-#: src/Admin/SettingsFields.php:242 src/Seo/SeoStatus.php:81
+#: src/Admin/SettingsFields.php:251 src/Seo/SeoStatus.php:81
 msgid "Posts"
 msgstr "Beiträge"
 
-#: src/Admin/SettingsFields.php:243 src/Seo/SeoStatus.php:82
+#: src/Admin/SettingsFields.php:252 src/Seo/SeoStatus.php:82
 msgid "Events"
 msgstr "Veranstaltungen"
 
-#: src/Admin/SettingsFields.php:247
+#: src/Admin/SettingsFields.php:256
 msgid "Nobody"
 msgstr "Niemand"
 
-#: src/Admin/SettingsFields.php:250
+#: src/Admin/SettingsFields.php:259
 msgid "Below the list or form"
 msgstr "Unter der Liste bzw. dem Formular"
 
-#: src/Admin/SettingsFields.php:251
+#: src/Admin/SettingsFields.php:260
 msgid "Above the list or form"
 msgstr "Über der Liste bzw. dem Formular"
 
-#: src/Admin/SettingsFields.php:254
+#: src/Admin/SettingsFields.php:263
 msgid "Anonymize (text and rating remain)"
 msgstr "Anonymisieren (Text und Bewertung bleiben)"
 
-#: src/Admin/SettingsFields.php:255
+#: src/Admin/SettingsFields.php:264
 msgid "Delete review completely"
 msgstr "Review vollständig löschen"
 
-#: src/Admin/SettingsFields.php:223
+#: src/Admin/SettingsFields.php:232
 msgctxt "spam protection provider"
 msgid "None"
 msgstr "Keiner"
@@ -2458,214 +2562,232 @@ msgstr "Mehr erfahren"
 msgid "More features in Review Captain Pro"
 msgstr "Weitere Funktionen in Review Captain Pro"
 
-#: src/Admin/SettingsPage.php:686
+#: src/Admin/SettingsPage.php:729
 msgid "Only users who can assign user roles can change roles."
 msgstr "Rollen kann nur ändern, wer selbst Benutzerrollen vergeben darf."
 
-#: src/Admin/SettingsPage.php:686
+#: src/Admin/SettingsPage.php:729
 msgid "Only users with the “Manage privacy” permission can change these settings."
 msgstr "Diese Einstellungen darf nur ändern, wer das Recht „Datenschutz verwalten“ hat."
 
-#: src/Admin/SettingsPage.php:734
+#: src/Admin/SettingsPage.php:777
 msgid "More options"
 msgstr "Weitere Optionen"
 
-#: src/Admin/SettingsPage.php:848 src/Cli/Commands.php:495
+#: src/Admin/SettingsPage.php:891 src/Cli/Commands.php:495
 msgid "%1$s: %2$s"
 msgstr "%1$s: %2$s"
 
-#: src/Admin/SettingsPage.php:878
+#: src/Admin/SettingsPage.php:921
 msgid "Always applies: at most one invitation per actual experience and recipient, no sending without known consent, unsubscribes block any further invitation, no filtering by satisfaction."
 msgstr "Immer gilt: höchstens eine Einladung je tatsächlichem Erlebnis und Empfänger, kein Versand ohne bekannte Versanderlaubnis, Abmeldungen sperren jede weitere Einladung, keine Filterung nach Zufriedenheit."
 
-#: src/Admin/SettingsPage.php:881
+#: src/Admin/SettingsPage.php:924
 msgid "These values only take effect when a source is synced automatically (Review Captain Pro or a connector). Manage profiles and links under “Sources & profiles”."
 msgstr "Diese Werte wirken erst, wenn eine Quelle automatisch abgeglichen wird (Review Captain Pro oder ein Connector). Profile und Links verwalten Sie unter „Quellen & Profile“."
 
-#: src/Admin/SettingsPage.php:884
+#: src/Admin/SettingsPage.php:927
 msgid "Default for new widgets. Source attribution for external reviews is always shown and cannot be turned off."
 msgstr "Voreinstellung für neue Widgets. Die Quellenangabe externer Bewertungen wird immer angezeigt und lässt sich nicht abschalten."
 
-#: src/Admin/SettingsPage.php:887
+#: src/Admin/SettingsPage.php:930
 msgid "Consent to publication is not requested. Make sure the legal basis is covered another way."
 msgstr "Die Einwilligung zur Veröffentlichung wird nicht abgefragt. Stellen Sie die Rechtsgrundlage anders sicher."
 
-#: src/Admin/SettingsPage.php:890
+#: src/Admin/SettingsPage.php:933
 msgid "WP-Cron is disabled. Set up a server cron, e.g. “wp cron event run --due-now” every 5 minutes."
 msgstr "WP-Cron ist deaktiviert. Richten Sie einen Server-Cron ein, z. B. „wp cron event run --due-now“ alle 5 Minuten."
 
-#: src/Admin/SettingsPage.php:907
+#: src/Admin/SettingsPage.php:949
+msgid "No retention period is set for the email addresses of reviews and product questions; they are stored without a time limit. New installations remove them after 365 days. Please have the right period reviewed legally."
+msgstr "Für die E-Mail-Adressen zu Bewertungen und Produktfragen ist keine Aufbewahrungsfrist eingestellt; sie bleiben unbegrenzt gespeichert. Neue Installationen entfernen sie nach 365 Tagen. Welche Frist passt, lassen Sie bitte rechtlich prüfen."
+
+#: src/Admin/SettingsPage.php:957
 msgid "Multisite: These settings apply only to this site. Each site in the network has its own settings, roles, and data; network administrators change them per site."
 msgstr "Multisite: Diese Einstellungen gelten nur für diese Website. Jede Website des Netzwerks hat eigene Einstellungen, Rollen und Daten; Netzwerkadministratoren ändern sie je Website."
 
-#: src/Admin/SettingsPage.php:1018
+#: src/Admin/SettingsPage.php:1069
 msgid "Managed by an extension; cannot be changed right now."
 msgstr "Von einer Erweiterung verwaltet; derzeit nicht änderbar."
 
-#: src/Admin/SettingsPage.php:1077
+#: src/Admin/SettingsPage.php:1128
 msgid "Confirmed on %s. Deleting the plugin removes all Review Captain data of this site."
 msgstr "Bestätigt am %s. Beim Löschen des Plugins werden alle Review-Captain-Daten dieser Website entfernt."
 
-#: src/Admin/SettingsPage.php:1124 src/Cli/Commands.php:652
+#: src/Admin/SettingsPage.php:1177 src/Cli/Commands.php:661
 msgid "Not applied, previous values are kept: %1$s. %2$s"
 msgstr "Nicht übernommen, bisherige Werte bleiben: %1$s. %2$s"
 
-#: src/Admin/SettingsPage.php:1152
+#: src/Admin/SettingsPage.php:1205
 msgid "Backup from %s. Restoring backs up the current state first."
 msgstr "Sicherung vom %s. Beim Wiederherstellen wird der aktuelle Stand seinerseits gesichert."
 
-#: src/Admin/SettingsPage.php:693
+#: src/Admin/SettingsPage.php:736
 msgid "Settings of extensions appear here."
 msgstr "Hier erscheinen Einstellungen von Erweiterungen."
 
-#: src/Admin/SettingsPage.php:743
+#: src/Admin/SettingsPage.php:786
 msgid "Show advanced"
 msgstr "Erweitert anzeigen"
 
-#: src/Admin/SettingsPage.php:825
+#: src/Admin/SettingsPage.php:868
 msgid "Tick which role gets which right. Administrators always keep all rights. You can neither grant nor revoke rights you do not hold yourself; every change is logged."
 msgstr "Haken Sie an, welche Rolle welches Recht bekommt. Administratoren behalten immer alle Rechte. Rechte, die Sie selbst nicht haben, können Sie weder vergeben noch entziehen; jede Änderung wird protokolliert."
 
-#: src/Admin/SettingsPage.php:826
+#: src/Admin/SettingsPage.php:869
 msgid "Role"
 msgstr "Rolle"
 
-#: src/Admin/SettingsPage.php:831
+#: src/Admin/SettingsPage.php:874
 msgid "(read only)"
 msgstr "(nur lesen)"
 
-#: src/Admin/SettingsPage.php:850 src/Admin/SettingsPage.php:1060
+#: src/Admin/SettingsPage.php:893 src/Admin/SettingsPage.php:1111
 msgid "(always)"
 msgstr "(immer)"
 
-#: src/Admin/SettingsPage.php:974
+#: src/Admin/SettingsPage.php:1025
 msgid "Active"
 msgstr "Aktiv"
 
-#: src/Admin/SettingsPage.php:1010
+#: src/Admin/SettingsPage.php:1061
 msgid "Error:"
 msgstr "Fehler:"
 
-#: src/Admin/SettingsPage.php:1081
+#: src/Admin/SettingsPage.php:1132
 msgid "Switched on but not confirmed yet: the data is kept on uninstall until you type DELETE and save."
 msgstr "Eingeschaltet, aber noch nicht bestätigt: Beim Deinstallieren bleiben die Daten erhalten, bis Sie LÖSCHEN eintippen und speichern."
 
-#: src/Admin/SettingsPage.php:1083
+#: src/Admin/SettingsPage.php:1134
 msgid "Type DELETE to confirm (only needed when switching on)"
 msgstr "Zur Bestätigung LÖSCHEN eintippen (nur nötig beim Einschalten)"
 
-#: src/Admin/SettingsPage.php:1091 src/Admin/SettingsPage.php:1100
+#: src/Admin/SettingsPage.php:1142 src/Admin/SettingsPage.php:1151
 msgid "Reset settings"
 msgstr "Einstellungen zurücksetzen"
 
-#: src/Admin/SettingsPage.php:1092
+#: src/Admin/SettingsPage.php:1143
 msgid "Resets settings to their defaults. Reviews, profiles, history, and logs are kept. The previous state is backed up and can be restored under “Advanced”."
 msgstr "Setzt Einstellungen auf die Standardwerte zurück. Reviews, Profile, Verlauf und Protokolle bleiben erhalten. Der vorherige Stand wird gesichert und kann unter „Erweitert“ wiederhergestellt werden."
 
-#: src/Admin/SettingsPage.php:1096
+#: src/Admin/SettingsPage.php:1147
 msgid "Scope"
 msgstr "Umfang"
 
-#: src/Admin/SettingsPage.php:1097
+#: src/Admin/SettingsPage.php:1148
 msgid "Only “Privacy & retention”"
 msgstr "Nur „Datenschutz & Aufbewahrung“"
 
-#: src/Admin/SettingsPage.php:1098
+#: src/Admin/SettingsPage.php:1149
 msgid "All settings (Pro settings remain unchanged)"
 msgstr "Alle Einstellungen (Pro-Einstellungen bleiben unverändert)"
 
-#: src/Admin/SettingsPage.php:1099
+#: src/Admin/SettingsPage.php:1150
 msgid "I want to reset the settings."
 msgstr "Ich möchte die Einstellungen zurücksetzen."
 
-#: src/Admin/SettingsPage.php:1102
+#: src/Admin/SettingsPage.php:1153
 msgid "Delete all plugin data"
 msgstr "Alle Plugin-Daten löschen"
 
-#: src/Admin/SettingsPage.php:1103
+#: src/Admin/SettingsPage.php:1154
 msgid "Reviews, profiles, history, and settings are not deleted here. All Review Captain data on this site is only fully deleted if “Remove all data when the plugin is deleted” is enabled and you then deactivate and delete the plugin under “Plugins”. Export your reviews first."
 msgstr "Reviews, Profile, Verlauf und Einstellungen werden hier nicht gelöscht. Eine vollständige Löschung aller Review-Captain-Daten dieser Website erfolgt nur, wenn „Beim Löschen des Plugins alle Daten entfernen“ aktiviert ist und Sie das Plugin anschließend unter „Plugins“ deaktivieren und löschen. Exportieren Sie vorher Ihre Reviews."
 
-#: src/Admin/SettingsPage.php:1104
+#: src/Admin/SettingsPage.php:1155
 msgid "Handle erasure requests for individual people under"
 msgstr "Einzelne Personen betreffende Löschanfragen bearbeiten Sie unter"
 
-#: src/Admin/SettingsPage.php:1104
+#: src/Admin/SettingsPage.php:1155
 msgid "Tools › Erase Personal Data"
 msgstr "Werkzeuge › Personenbezogene Daten löschen"
 
-#: src/Admin/SettingsPage.php:1111
+#: src/Admin/SettingsPage.php:1162
 msgid "Export configuration"
 msgstr "Konfiguration exportieren"
 
-#: src/Admin/SettingsPage.php:1112
+#: src/Admin/SettingsPage.php:1163
 msgid "Downloads the settings as a JSON file – without credentials or personal data. Reviews are not included."
 msgstr "Lädt die Einstellungen als JSON-Datei herunter – ohne Zugangsdaten und ohne personenbezogene Angaben. Reviews sind nicht enthalten."
 
-#: src/Admin/SettingsPage.php:1115
+#: src/Admin/SettingsPage.php:1166
+msgid "Export with contact details"
+msgstr "Mit Kontaktangaben exportieren"
+
+#: src/Admin/SettingsPage.php:1167
+msgid "Includes the notification recipients, the brand name and the sender details in the file. Without the tick these fields are left out; an import then leaves them unchanged. Credentials are never exported."
+msgstr "Nimmt Empfängeradressen der Benachrichtigungen, den Markennamen und die Absenderangaben mit in die Datei. Ohne Häkchen fehlen diese Felder; ein Import lässt sie dann unverändert. Zugangsdaten werden nie exportiert."
+
+#: src/Admin/SettingsPage.php:1168
 msgid "Download configuration"
 msgstr "Konfiguration herunterladen"
 
-#: src/Admin/SettingsPage.php:1119
+#: src/Admin/SettingsPage.php:1172
 msgid "Import configuration"
 msgstr "Konfiguration importieren"
 
-#: src/Admin/SettingsPage.php:1121
+#: src/Admin/SettingsPage.php:1174
 msgid "The following values will be changed. All other settings remain unchanged."
 msgstr "Folgende Werte werden geändert. Alle anderen Einstellungen bleiben unverändert."
 
-#: src/Admin/SettingsPage.php:1126 src/Seo/SeoStatus.php:71
+#: src/Admin/SettingsPage.php:1179 src/Seo/SeoStatus.php:71
 msgid "Setting"
 msgstr "Einstellung"
 
-#: src/Admin/SettingsPage.php:1134
+#: src/Admin/SettingsPage.php:1187
 msgid "Apply import"
 msgstr "Import übernehmen"
 
-#: src/Admin/SettingsPage.php:1135
+#: src/Admin/SettingsPage.php:1188
 msgid "Discard"
 msgstr "Verwerfen"
 
-#: src/Admin/SettingsPage.php:1137
+#: src/Admin/SettingsPage.php:1190
 msgid "Upload an export or paste its contents. Before applying, you’ll see a preview of all changes; invalid values are corrected as when saving."
 msgstr "Laden Sie einen Export hoch oder fügen Sie den Inhalt ein. Vor dem Übernehmen sehen Sie eine Vorschau aller Änderungen; ungültige Werte werden wie beim Speichern korrigiert."
 
-#: src/Admin/SettingsPage.php:1140
+#: src/Admin/SettingsPage.php:1193
 msgid "File (JSON)"
 msgstr "Datei (JSON)"
 
-#: src/Admin/SettingsPage.php:1141
+#: src/Admin/SettingsPage.php:1194
 msgid "or paste contents"
 msgstr "oder Inhalt einfügen"
 
-#: src/Admin/SettingsPage.php:1142
+#: src/Admin/SettingsPage.php:1195
 msgid "Show preview"
 msgstr "Vorschau anzeigen"
 
-#: src/Admin/SettingsPage.php:1146 src/Admin/SettingsPage.php:1155
+#: src/Admin/SettingsPage.php:1199 src/Admin/SettingsPage.php:1208
 msgid "Restore backup"
 msgstr "Sicherung wiederherstellen"
 
-#: src/Admin/SettingsPage.php:1148
+#: src/Admin/SettingsPage.php:1201
 msgid "No backup yet. One is created automatically before every import and reset."
 msgstr "Es ist noch keine Sicherung vorhanden. Sie wird automatisch vor jedem Import und jedem Zurücksetzen angelegt."
 
-#: src/Admin/SettingsPage.php:675
+#: src/Admin/SettingsPage.php:718
 msgid "Settings sections"
 msgstr "Einstellungsbereiche"
 
-#: src/Admin/SettingsPage.php:1084
+#: src/Admin/SettingsPage.php:1135
 msgctxt "confirmation word; must be DELETE, LÖSCHEN or LOESCHEN"
 msgid "DELETE"
 msgstr "LÖSCHEN"
 
-#: src/Admin/SettingsPage.php:899
+#: src/Admin/SettingsPage.php:942
 msgid "Contact address: the next clean-up removes the email address from %s review. The review stays."
 msgid_plural "Contact address: the next clean-up removes the email address from %s reviews. The reviews stay."
 msgstr[0] "Kontaktadresse: Die nächste Bereinigung entfernt die E-Mail-Adresse bei %s Bewertung. Die Bewertung bleibt."
 msgstr[1] "Kontaktadresse: Die nächste Bereinigung entfernt die E-Mail-Adresse bei %s Bewertungen. Die Bewertungen bleiben."
 
-#: src/Admin/SettingsPage.php:903
+#: src/Admin/SettingsPage.php:945
+msgid "Contact address: the next clean-up also removes the email address from %s product question. The question stays."
+msgid_plural "Contact address: the next clean-up also removes the email address from %s product questions. The questions stay."
+msgstr[0] "Kontaktadresse: Die nächste Bereinigung entfernt außerdem die E-Mail-Adresse bei %s Produktfrage. Die Frage bleibt."
+msgstr[1] "Kontaktadresse: Die nächste Bereinigung entfernt außerdem die E-Mail-Adresse bei %s Produktfragen. Die Fragen bleiben."
+
+#: src/Admin/SettingsPage.php:953
 msgid "Approved reviews: the next clean-up deletes %s review for good."
 msgid_plural "Approved reviews: the next clean-up deletes %s reviews for good."
 msgstr[0] "Freigegebene Bewertungen: Die nächste Bereinigung löscht %s Bewertung endgültig."
@@ -2703,7 +2825,7 @@ msgstr "Bewertungsformular aktiv"
 msgid "Embed the form via block or shortcode [review_captain_form v=\"1\"] and keep submissions enabled."
 msgstr "Formular per Block oder Shortcode [review_captain_form v=\"1\"] einbinden und Einreichungen aktiviert lassen."
 
-#: src/Admin/SetupChecklist.php:56 src/Settings/SettingsSchema.php:46
+#: src/Admin/SetupChecklist.php:56 src/Settings/SettingsSchema.php:52
 msgid "Submissions & moderation"
 msgstr "Einreichungen & Moderation"
 
@@ -2719,7 +2841,7 @@ msgstr "Reviews mit dem Block oder einem Shortcode auf einer Seite anzeigen."
 msgid "Check the privacy notice in the form and the retention periods."
 msgstr "Datenschutzhinweis im Formular und Aufbewahrungsfristen prüfen."
 
-#: src/Admin/SetupChecklist.php:68 src/Settings/SettingsSchema.php:48
+#: src/Admin/SetupChecklist.php:68 src/Settings/SettingsSchema.php:54
 msgid "Privacy & retention"
 msgstr "Datenschutz & Aufbewahrung"
 
@@ -3008,10 +3130,14 @@ msgid "Reset sections or all settings to the defaults (a backup is created; need
 msgstr "Bereiche oder alle Einstellungen auf den Standard zurücksetzen (Sicherung wird angelegt; braucht --user)."
 
 #: src/Cli/CliModule.php:263
-msgid "Print the configuration as JSON or write it to a file (without credentials)."
-msgstr "Konfiguration als JSON ausgeben oder in eine Datei schreiben (ohne Zugangsdaten)."
+msgid "Print the configuration as JSON or write it to a file (without credentials; contact details only with --with-contacts)."
+msgstr "Konfiguration als JSON ausgeben oder in eine Datei schreiben (ohne Zugangsdaten; Kontaktangaben nur mit --with-contacts)."
 
 #: src/Cli/CliModule.php:274
+msgid "Export with contact details (recipient addresses, brand name, sender details)."
+msgstr "Mit Kontaktangaben exportieren (Empfängeradressen, Markenname, Absenderangaben)."
+
+#: src/Cli/CliModule.php:280
 msgid "Import the configuration from a JSON file; --dry-run only shows the preview (needs --user)."
 msgstr "Konfiguration aus einer JSON-Datei importieren; --dry-run zeigt nur die Vorschau (braucht --user)."
 
@@ -3173,39 +3299,39 @@ msgstr "Es wurde nichts zurückgesetzt."
 msgid "Reset: %s. The previous state was backed up."
 msgstr "Zurückgesetzt: %s. Der vorherige Stand wurde gesichert."
 
-#: src/Cli/Commands.php:599
+#: src/Cli/Commands.php:608
 msgid "File %s could not be written."
 msgstr "Datei %s konnte nicht geschrieben werden."
 
-#: src/Cli/Commands.php:603
+#: src/Cli/Commands.php:612
 msgid "Configuration exported to %s (without credentials)."
 msgstr "Konfiguration nach %s exportiert (ohne Zugangsdaten)."
 
-#: src/Cli/Commands.php:622
+#: src/Cli/Commands.php:631
 msgid "Import file not found or not readable."
 msgstr "Importdatei nicht gefunden oder nicht lesbar."
 
-#: src/Cli/Commands.php:629
+#: src/Cli/Commands.php:638
 msgid "The file is empty or larger than 200 KB."
 msgstr "Die Datei ist leer oder größer als 200 KB."
 
-#: src/Cli/Commands.php:633
+#: src/Cli/Commands.php:642
 msgid "Apply the import only with --yes, or show a preview with --dry-run."
 msgstr "Import nur mit --yes übernehmen oder mit --dry-run als Vorschau anzeigen."
 
-#: src/Cli/Commands.php:643
+#: src/Cli/Commands.php:652
 msgid "Not a valid Review Captain configuration export, or unsupported version."
 msgstr "Kein gültiger Review-Captain-Konfigurationsexport oder nicht unterstützte Version."
 
-#: src/Cli/Commands.php:671
+#: src/Cli/Commands.php:680
 msgid "Ignored without permission: %s"
 msgstr "Ohne Berechtigung nicht berücksichtigt: %s"
 
-#: src/Cli/Commands.php:675
+#: src/Cli/Commands.php:684
 msgid "Dry run: %d changes, nothing saved."
 msgstr "Probelauf: %d Änderungen, nichts gespeichert."
 
-#: src/Cli/Commands.php:684
+#: src/Cli/Commands.php:693
 msgid "%d settings imported. The previous state was backed up."
 msgstr "%d Einstellungen importiert. Der vorherige Stand wurde gesichert."
 
@@ -3400,93 +3526,108 @@ msgstr "Kein Ticket – kein Einlasscode"
 msgid "QR code for feedback: %s"
 msgstr "QR-Code für Feedback: %s"
 
-#: src/Frontend/FormHandler.php:602
+#: src/Frontend/FormHandler.php:630
 msgid "Thank you! Your review is now visible."
 msgstr "Danke! Ihre Bewertung ist jetzt sichtbar."
 
-#: src/Frontend/FormHandler.php:603
+#: src/Frontend/FormHandler.php:631
 msgid "Thank you! Your review will be published after moderation."
 msgstr "Danke! Ihre Bewertung wird nach Prüfung veröffentlicht."
 
-#: src/Frontend/FormHandler.php:627 src/Frontend/Renderer.php:481
+#: src/Frontend/FormHandler.php:656 src/Frontend/Renderer.php:586
 msgid "Reviews cannot be submitted at this time."
 msgstr "Bewertungen können derzeit nicht abgegeben werden."
 
-#: src/Frontend/FormHandler.php:628
+#: src/Frontend/FormHandler.php:657
 msgid "Your session has expired. Please reload the page and submit the form again."
 msgstr "Die Sitzung ist abgelaufen. Bitte laden Sie die Seite neu und senden Sie das Formular erneut."
 
-#: src/Frontend/FormHandler.php:629 src/Questions/QuestionHandler.php:172
+#: src/Frontend/FormHandler.php:658 src/Questions/QuestionHandler.php:172
 msgid "The form was submitted too quickly. Please try again."
 msgstr "Das Formular wurde zu schnell abgeschickt. Bitte versuchen Sie es erneut."
 
-#: src/Frontend/FormHandler.php:630 src/Questions/QuestionHandler.php:173
+#: src/Frontend/FormHandler.php:659 src/Questions/QuestionHandler.php:173
 msgid "The form has expired. Please reload the page."
 msgstr "Das Formular ist abgelaufen. Bitte laden Sie die Seite neu."
 
-#: src/Frontend/FormHandler.php:631 src/Questions/QuestionHandler.php:174
+#: src/Frontend/FormHandler.php:660 src/Questions/QuestionHandler.php:174
 msgid "The form is invalid. Please reload the page."
 msgstr "Das Formular ist ungültig. Bitte laden Sie die Seite neu."
 
-#: src/Frontend/FormHandler.php:632
+#: src/Frontend/FormHandler.php:661
 msgid "You have already submitted several reviews. Please try again later."
 msgstr "Sie haben bereits mehrere Bewertungen gesendet. Bitte versuchen Sie es später erneut."
 
-#: src/Frontend/FormHandler.php:633
+#: src/Frontend/FormHandler.php:662
 msgid "Please select a rating from 1 to 5 stars."
 msgstr "Bitte wählen Sie eine Bewertung von 1 bis 5 Sternen."
 
-#: src/Frontend/FormHandler.php:634
+#: src/Frontend/FormHandler.php:663
 msgid "The title is too long (maximum 150 characters)."
 msgstr "Der Titel ist zu lang (höchstens 150 Zeichen)."
 
-#: src/Frontend/FormHandler.php:635
+#: src/Frontend/FormHandler.php:664
 msgid "The review text is too short."
 msgstr "Der Bewertungstext ist zu kurz."
 
-#: src/Frontend/FormHandler.php:636
+#: src/Frontend/FormHandler.php:665
 msgid "The review text is too long."
 msgstr "Der Bewertungstext ist zu lang."
 
-#: src/Frontend/FormHandler.php:637 src/Questions/QuestionHandler.php:178
+#: src/Frontend/FormHandler.php:666 src/Questions/QuestionHandler.php:178
 msgid "Please enter your name (maximum 100 characters)."
 msgstr "Bitte geben Sie Ihren Namen an (höchstens 100 Zeichen)."
 
-#: src/Frontend/FormHandler.php:638
+#: src/Frontend/FormHandler.php:667
 msgid "Please enter a valid email address."
 msgstr "Bitte geben Sie eine gültige E-Mail-Adresse an."
 
-#: src/Frontend/FormHandler.php:639
+#: src/Frontend/FormHandler.php:668
 msgid "A review cannot be submitted with this email address. Please use a different address."
 msgstr "Mit dieser E-Mail-Adresse kann keine Bewertung abgegeben werden. Bitte verwenden Sie eine andere Adresse."
 
-#: src/Frontend/FormHandler.php:640 src/Questions/QuestionHandler.php:180
+#: src/Frontend/FormHandler.php:669 src/Questions/QuestionHandler.php:180
 msgid "Please confirm your consent to publication."
 msgstr "Bitte bestätigen Sie die Einwilligung zur Veröffentlichung."
 
-#: src/Frontend/FormHandler.php:641
+#: src/Frontend/FormHandler.php:670
 msgid "Your review could not be saved. Please try again later."
 msgstr "Ihre Bewertung konnte nicht gespeichert werden. Bitte versuchen Sie es später erneut."
 
-#: src/Frontend/FormHandler.php:642
+#: src/Frontend/FormHandler.php:671
 msgid "You have already reviewed this product."
 msgstr "Sie haben dieses Produkt bereits bewertet."
 
-#: src/Frontend/FormHandler.php:643
+#: src/Frontend/FormHandler.php:672
 msgid "Please review at least one product."
 msgstr "Bitte bewerten Sie mindestens ein Produkt."
 
-#: src/Frontend/FormHandler.php:644
+#: src/Frontend/FormHandler.php:673
 msgid "Please select 1 to 5 stars for each reviewed product."
 msgstr "Bitte wählen Sie für jedes bewertete Produkt 1 bis 5 Sterne."
 
-#: src/Frontend/FormHandler.php:645
+#: src/Frontend/FormHandler.php:674
 msgid "The text for a reviewed product is too short."
 msgstr "Der Text zu einem bewerteten Produkt ist zu kurz."
 
-#: src/Frontend/FormHandler.php:646
+#: src/Frontend/FormHandler.php:675
 msgid "The text for a reviewed product is too long."
 msgstr "Der Text zu einem bewerteten Produkt ist zu lang."
+
+#: src/Frontend/FormHandler.php:676
+msgid "Only customers with a confirmed purchase can leave a review here. Please log in with your customer account or open the link from your review invitation."
+msgstr "Bewertungen können hier nur Kundinnen und Kunden mit bestätigtem Kauf abgeben. Bitte melden Sie sich mit Ihrem Kundenkonto an oder öffnen Sie den Link aus Ihrer Bewertungseinladung."
+
+#: src/Frontend/FormHandler.php:677
+msgid "There is no confirmed purchase for this review. Reviews are only possible here after a confirmed purchase or through the link from a review invitation."
+msgstr "Für diese Bewertung liegt kein bestätigter Kauf vor. Bewertungen sind hier nur nach einem bestätigten Kauf oder über den Link aus einer Bewertungseinladung möglich."
+
+#. translators: %s: number of days
+#: src/Frontend/FormHandler.php:680
+msgid "Reviews are only possible here up to %s day after the purchase. Your purchase was longer ago."
+msgid_plural "Reviews are only possible here up to %s days after the purchase. Your purchase was longer ago."
+msgstr[0] "Bewertungen sind hier nur bis %s Tag nach dem Kauf möglich. Ihr Kauf liegt länger zurück."
+msgstr[1] "Bewertungen sind hier nur bis %s Tage nach dem Kauf möglich. Ihr Kauf liegt länger zurück."
 
 #: src/Frontend/PublicTexts.php:42 templates/review-form.php:189
 msgid "I consent to my review being published with my name on this website. My email address will not be published. I can withdraw my consent at any time."
@@ -3504,7 +3645,7 @@ msgstr "Wird nie veröffentlicht. Wir nutzen sie nur für Rückfragen und Datens
 msgid "Submit review"
 msgstr "Bewertung senden"
 
-#: src/Frontend/PublicTexts.php:46 src/Frontend/Renderer.php:600
+#: src/Frontend/PublicTexts.php:46 src/Frontend/Renderer.php:747
 msgid "Thank you for your report. We will review it."
 msgstr "Danke für Ihre Meldung. Wir prüfen die Bewertung."
 
@@ -3520,31 +3661,39 @@ msgstr "Verifizierter Kauf"
 msgid "Testimonial from this website"
 msgstr "Erfahrungsbericht dieser Website"
 
-#: src/Frontend/PublicTexts.php:187
+#: src/Frontend/PublicTexts.php:53
+msgid "A benefit was granted for this review"
+msgstr "Für diese Bewertung wurde ein Vorteil gewährt"
+
+#: src/Frontend/PublicTexts.php:55
+msgid "Reply from {brand}"
+msgstr "Antwort von {brand}"
+
+#: src/Frontend/PublicTexts.php:215
 msgid "%s: the purchase was confirmed by a system connected to this site (for example the order system)."
 msgstr "%s: Der Kauf wurde von einem an diese Website angebundenen System (zum Beispiel dem Bestellsystem) bestätigt."
 
-#: src/Frontend/PublicTexts.php:191
+#: src/Frontend/PublicTexts.php:219
 msgid "%s: attendance was confirmed by a system connected to this site (for example the ticketing system)."
 msgstr "%s: Die Teilnahme wurde von einem an diese Website angebundenen System (zum Beispiel der Ticketverwaltung) bestätigt."
 
-#: src/Frontend/PublicTexts.php:196
+#: src/Frontend/PublicTexts.php:224
 msgid "%s: no purchase or use has been verified for this review."
 msgstr "%s: Ein Kauf oder eine Nutzung ist bei dieser Bewertung nicht nachgewiesen."
 
-#: src/Frontend/PublicTexts.php:197
+#: src/Frontend/PublicTexts.php:225
 msgid "Reviews without a verification label: no purchase or use has been verified."
 msgstr "Bewertungen ohne Prüfkennzeichen: Ein Kauf oder eine Nutzung ist nicht nachgewiesen."
 
-#: src/Frontend/PublicTexts.php:201
+#: src/Frontend/PublicTexts.php:229
 msgid "%s: the review comes from an external platform and is labelled with its source and a link to the original. Whether and how it was checked there depends on the platform’s rules."
 msgstr "%s: Die Bewertung stammt von einer externen Plattform und ist mit Quelle und Link zum Original gekennzeichnet. Ob und wie sie dort geprüft wurde, richtet sich nach den Regeln der Plattform."
 
-#: src/Frontend/PublicTexts.php:205
+#: src/Frontend/PublicTexts.php:233
 msgid "%s: testimonial selected and published by this site itself."
 msgstr "%s: Erfahrungsbericht, den diese Website selbst ausgewählt und veröffentlicht hat."
 
-#: src/Frontend/PublicTexts.php:116
+#: src/Frontend/PublicTexts.php:144
 msgid "Privacy policy"
 msgstr "Datenschutzerklärung"
 
@@ -3564,170 +3713,191 @@ msgstr "Bewertungs-Aufruf (CTA)"
 msgid "There are no reviews yet."
 msgstr "Es sind noch keine Bewertungen vorhanden."
 
-#: src/Frontend/Renderer.php:285
+#: src/Frontend/Renderer.php:343
 msgid "via %s"
 msgstr "via %s"
 
-#: src/Frontend/Renderer.php:286
+#: src/Frontend/Renderer.php:344
 msgid "Review on this website"
 msgstr "Bewertung auf dieser Website"
 
-#: src/Frontend/Renderer.php:289
+#: src/Frontend/Renderer.php:347
 msgid "View original on %s"
 msgstr "Original auf %s ansehen"
 
-#: src/Frontend/Renderer.php:322
+#: src/Frontend/Renderer.php:380
 msgid "Photo for review by %s"
 msgstr "Foto zur Bewertung von %s"
 
-#: src/Frontend/Renderer.php:323
+#: src/Frontend/Renderer.php:381
 msgid "Photo for review"
 msgstr "Foto zur Bewertung"
 
-#: src/Frontend/Renderer.php:334
+#: src/Frontend/Renderer.php:392
 msgid "edited on %s"
 msgstr "bearbeitet am %s"
 
-#: src/Frontend/Renderer.php:401
+#: src/Frontend/Renderer.php:463
 msgid "%1$s out of %2$s stars"
 msgstr "%1$s von %2$s Sternen"
 
-#: src/Frontend/Renderer.php:411
+#: src/Frontend/Renderer.php:473
 msgid "%1$s out of %2$s points"
 msgstr "%1$s von %2$s Punkten"
 
-#: src/Frontend/Renderer.php:588
+#: src/Frontend/Renderer.php:547
+msgid "Only reviews from {platform} with {stars} stars or more are shown."
+msgstr "Es werden nur Bewertungen von {platform} ab {stars} Sternen angezeigt."
+
+#: src/Frontend/Renderer.php:549
+msgid "Only reviews with {stars} stars or more are shown."
+msgstr "Es werden nur Bewertungen ab {stars} Sternen angezeigt."
+
+#: src/Frontend/Renderer.php:551
+msgid "Only reviews from {platform} are shown."
+msgstr "Es werden nur Bewertungen von {platform} angezeigt."
+
+#: src/Frontend/Renderer.php:566
+msgid "all platforms"
+msgstr "allen Plattformen"
+
+#: src/Frontend/Renderer.php:735
 msgid "Product %s"
 msgstr "Produkt %s"
 
-#: src/Frontend/Renderer.php:603
+#: src/Frontend/Renderer.php:750
 msgid "The report could not be submitted. Please try again later."
 msgstr "Die Meldung konnte nicht übermittelt werden. Bitte versuchen Sie es später erneut."
 
-#: src/Frontend/Renderer.php:630
+#: src/Frontend/Renderer.php:777
 msgid "Rate us on %s"
 msgstr "Bewerten Sie uns auf %s"
 
-#: src/Frontend/Renderer.php:696
+#: src/Frontend/Renderer.php:843
 msgid "%s ago"
 msgstr "vor %s"
 
-#: src/Frontend/Renderer.php:617
+#: src/Frontend/Renderer.php:764
 msgid "Review Captain: The review profile for this call to action was not found or has no valid https URL."
 msgstr "Review Captain: Das Bewertungsprofil für diesen Aufruf wurde nicht gefunden oder hat keine gültige https-Adresse."
 
 #. translators: 1: platform name, 2: average, 3: scale max, 4: number of reviews
-#: src/Frontend/Renderer.php:455
+#: src/Frontend/Renderer.php:517
 msgid "%1$s: %2$s out of %3$s (%4$s review)"
 msgid_plural "%1$s: %2$s out of %3$s (%4$s reviews)"
 msgstr[0] "%1$s: %2$s von %3$s (%4$s Bewertung)"
 msgstr[1] "%1$s: %2$s von %3$s (%4$s Bewertungen)"
 
-#: src/ImportExport/CsvImporter.php:576
+#: src/ImportExport/CsvImporter.php:584
 msgid "The file could not be read."
 msgstr "Die Datei konnte nicht gelesen werden."
 
-#: src/ImportExport/CsvImporter.php:577 src/ImportExport/UploadStore.php:193
+#: src/ImportExport/CsvImporter.php:585 src/ImportExport/UploadStore.php:192
 msgid "The file is larger than 5 MB."
 msgstr "Die Datei ist größer als 5 MB."
 
-#: src/ImportExport/CsvImporter.php:578
+#: src/ImportExport/CsvImporter.php:586
 msgid "The file contains more than 10,000 data rows."
 msgstr "Die Datei enthält mehr als 10.000 Datenzeilen."
 
-#: src/ImportExport/CsvImporter.php:579
+#: src/ImportExport/CsvImporter.php:587
 msgid "Header row is missing."
 msgstr "Kopfzeile fehlt."
 
-#: src/ImportExport/CsvImporter.php:580
+#: src/ImportExport/CsvImporter.php:588
 msgid "Required column is missing."
 msgstr "Pflichtspalte fehlt."
 
-#: src/ImportExport/CsvImporter.php:581
+#: src/ImportExport/CsvImporter.php:589
 msgid "Unknown column will be ignored."
 msgstr "Unbekannte Spalte wird ignoriert."
 
-#: src/ImportExport/CsvImporter.php:582
+#: src/ImportExport/CsvImporter.php:590
 msgid "Cell is not UTF-8 encoded."
 msgstr "Zelle ist nicht UTF-8-kodiert."
 
-#: src/ImportExport/CsvImporter.php:583
+#: src/ImportExport/CsvImporter.php:591
 msgid "Invalid type (allowed: review, testimonial)."
 msgstr "Ungültiger Typ (erlaubt: review, testimonial)."
 
-#: src/ImportExport/CsvImporter.php:584
+#: src/ImportExport/CsvImporter.php:592
 msgid "Invalid platform."
 msgstr "Ungültige Plattform."
 
-#: src/ImportExport/CsvImporter.php:585
+#: src/ImportExport/CsvImporter.php:593
 msgid "Value is too long."
 msgstr "Wert ist zu lang."
 
-#: src/ImportExport/CsvImporter.php:586
+#: src/ImportExport/CsvImporter.php:594
 msgid "Rating is not a number."
 msgstr "Bewertung ist keine Zahl."
 
-#: src/ImportExport/CsvImporter.php:587
+#: src/ImportExport/CsvImporter.php:595
 msgid "Rating is missing (required for type review)."
 msgstr "Bewertung fehlt (Pflicht bei Typ review)."
 
-#: src/ImportExport/CsvImporter.php:588
+#: src/ImportExport/CsvImporter.php:596
 msgid "Invalid scale maximum."
 msgstr "Ungültiges Skalenmaximum."
 
-#: src/ImportExport/CsvImporter.php:589
+#: src/ImportExport/CsvImporter.php:597
 msgid "Required value is missing."
 msgstr "Pflichtwert fehlt."
 
-#: src/ImportExport/CsvImporter.php:590
+#: src/ImportExport/CsvImporter.php:598
 msgid "Invalid language code."
 msgstr "Ungültige Sprachangabe."
 
-#: src/ImportExport/CsvImporter.php:591
+#: src/ImportExport/CsvImporter.php:599
 msgid "Invalid date (ISO 8601 expected)."
 msgstr "Ungültiges Datum (ISO 8601 erwartet)."
 
-#: src/ImportExport/CsvImporter.php:592
+#: src/ImportExport/CsvImporter.php:600
 msgid "Date is in the future."
 msgstr "Datum liegt in der Zukunft."
 
-#: src/ImportExport/CsvImporter.php:593
+#: src/ImportExport/CsvImporter.php:601
 msgid "Invalid verification status."
 msgstr "Ungültiger Verifizierungsstatus."
 
-#: src/ImportExport/CsvImporter.php:594
+#: src/ImportExport/CsvImporter.php:602
 msgid "Purchase/attendance verification cannot be imported; the record will be saved as unverified or as an external platform review."
 msgstr "Kauf-/Teilnahmeverifizierung kann nicht importiert werden; der Datensatz wird als ungeprüft bzw. externe Plattformbewertung gespeichert."
 
-#: src/ImportExport/CsvImporter.php:595
+#: src/ImportExport/CsvImporter.php:603
 msgid "Status cannot be imported and will be set to “Awaiting moderation”."
 msgstr "Status ist nicht importierbar und wird auf „Wartet auf Moderation“ gesetzt."
 
-#: src/ImportExport/CsvImporter.php:596
+#: src/ImportExport/CsvImporter.php:604
 msgid "Rating is outside the scale."
 msgstr "Bewertung liegt außerhalb der Skala."
 
-#: src/ImportExport/CsvImporter.php:597
+#: src/ImportExport/CsvImporter.php:605
 msgid "Neither text nor rating present."
 msgstr "Weder Text noch Bewertung vorhanden."
 
-#: src/ImportExport/CsvImporter.php:598
+#: src/ImportExport/CsvImporter.php:606
 msgid "Source link is missing (required for external platforms)."
 msgstr "Quellenlink fehlt (Pflicht bei externen Plattformen)."
 
-#: src/ImportExport/CsvImporter.php:599
+#: src/ImportExport/CsvImporter.php:607
 msgid "Source link must start with https://."
 msgstr "Quellenlink muss mit https:// beginnen."
 
-#: src/ImportExport/CsvImporter.php:600
+#: src/ImportExport/CsvImporter.php:608
 msgid "Testimonials are only allowed with platform local."
 msgstr "Testimonials sind nur mit Plattform local erlaubt."
 
-#: src/ImportExport/CsvImporter.php:601
+#: src/ImportExport/CsvImporter.php:609
 msgid "Invalid context type."
 msgstr "Ungültiger Kontexttyp."
 
-#: src/ImportExport/CsvImporter.php:602 src/Settings/SettingsSchema.php:539 src/Settings/SettingsSchema.php:559
+#. translators: %s: accepted values (fixed list, not translated)
+#: src/ImportExport/CsvImporter.php:610
+msgid "Invalid yes/no value (allowed: %s)."
+msgstr "Ungültiger Ja/Nein-Wert (erlaubt: %s)."
+
+#: src/ImportExport/CsvImporter.php:611 src/Settings/SettingsSchema.php:578 src/Settings/SettingsSchema.php:598
 msgid "Invalid value."
 msgstr "Ungültiger Wert."
 
@@ -3903,19 +4073,19 @@ msgstr "Import bestätigen"
 msgid "Undo anyway"
 msgstr "Trotzdem rückgängig machen"
 
-#: src/ImportExport/UploadStore.php:191
+#: src/ImportExport/UploadStore.php:190
 msgid "Only files with the .csv extension are allowed."
 msgstr "Nur Dateien mit der Endung .csv sind erlaubt."
 
-#: src/ImportExport/UploadStore.php:192
+#: src/ImportExport/UploadStore.php:191
 msgid "The file is not a valid CSV text file."
 msgstr "Die Datei ist keine gültige CSV-Textdatei."
 
-#: src/ImportExport/UploadStore.php:194
+#: src/ImportExport/UploadStore.php:193
 msgid "The file is empty."
 msgstr "Die Datei ist leer."
 
-#: src/ImportExport/UploadStore.php:195
+#: src/ImportExport/UploadStore.php:194
 msgid "The upload failed."
 msgstr "Der Upload ist fehlgeschlagen."
 
@@ -4247,11 +4417,11 @@ msgstr "Review Captain – Produktfragen"
 msgid "Questions asked with this email address."
 msgstr "Fragen, die mit dieser E-Mail-Adresse gestellt wurden."
 
-#: src/Privacy/PersonalData.php:90 src/Privacy/PersonalData.php:292 templates/review-form.php:163
+#: src/Privacy/PersonalData.php:90 src/Privacy/PersonalData.php:297 templates/review-form.php:163
 msgid "Email address"
 msgstr "E-Mail-Adresse"
 
-#: src/Privacy/PersonalData.php:102 src/Privacy/PersonalData.php:299
+#: src/Privacy/PersonalData.php:102 src/Privacy/PersonalData.php:308
 msgid "Created on (UTC)"
 msgstr "Erstellt am (UTC)"
 
@@ -4259,23 +4429,31 @@ msgstr "Erstellt am (UTC)"
 msgid "Some reviews could not be anonymized and were retained."
 msgstr "Einige Bewertungen konnten nicht anonymisiert werden und wurden beibehalten."
 
-#: src/Privacy/PersonalData.php:293
+#: src/Privacy/PersonalData.php:298
 msgid "User account ID"
 msgstr "Benutzerkonto-ID"
 
-#: src/Privacy/PersonalData.php:297
+#: src/Privacy/PersonalData.php:304
+msgid "Merchant reply"
+msgstr "Antwort des Händlers"
+
+#: src/Privacy/PersonalData.php:305
+msgid "Replied on (UTC)"
+msgstr "Antwort am (UTC)"
+
+#: src/Privacy/PersonalData.php:306
 msgid "Consent to publication"
 msgstr "Einwilligung zur Veröffentlichung"
 
-#: src/Privacy/PersonalData.php:298
+#: src/Privacy/PersonalData.php:307
 msgid "Published on"
 msgstr "Veröffentlicht am"
 
-#: src/Privacy/PersonalData.php:300
+#: src/Privacy/PersonalData.php:309
 msgid "yes (removed upon deletion or anonymization)"
 msgstr "ja (wird bei Löschung oder Anonymisierung entfernt)"
 
-#: src/Privacy/PersonalData.php:302
+#: src/Privacy/PersonalData.php:311
 msgid "Versions (corrections)"
 msgstr "Fassungen (Korrekturen)"
 
@@ -4284,20 +4462,20 @@ msgid "Review Captain: retention of contact addresses"
 msgstr "Review Captain: Aufbewahrung der Kontaktadressen"
 
 #: src/Privacy/PrivacyModule.php:62
-msgid "A retention period is set for the contact addresses of reviews"
-msgstr "Für die Kontaktadressen zu Bewertungen ist eine Aufbewahrungsfrist eingestellt"
+msgid "A retention period is set for the contact addresses of reviews and product questions"
+msgstr "Für die Kontaktadressen zu Bewertungen und Produktfragen ist eine Aufbewahrungsfrist eingestellt"
 
 #: src/Privacy/PrivacyModule.php:65
 msgid "Privacy"
 msgstr "Datenschutz"
 
 #: src/Privacy/PrivacyModule.php:69
-msgid "Review Captain removes the email address of a review %s days after it was received. The review stays."
-msgstr "Review Captain entfernt die E-Mail-Adresse zu einer Bewertung %s Tage nach Eingang. Die Bewertung bleibt."
+msgid "Review Captain removes the email address of a review or product question %s days after receipt. The review and the question stay."
+msgstr "Review Captain entfernt die E-Mail-Adresse zu einer Bewertung oder Produktfrage %s Tage nach Eingang. Bewertung und Frage bleiben."
 
 #: src/Privacy/PrivacyModule.php:77
-msgid "Review Captain stores the contact addresses of reviews indefinitely"
-msgstr "Review Captain speichert Kontaktadressen zu Bewertungen unbegrenzt"
+msgid "Review Captain stores contact addresses of reviews and product questions without a time limit"
+msgstr "Review Captain speichert Kontaktadressen zu Bewertungen und Produktfragen unbegrenzt"
 
 #: src/Privacy/PrivacyModule.php:141
 msgid "Your review will only be published after moderation and only if you have consented to publication. We store the time of your consent as proof."
@@ -4336,24 +4514,20 @@ msgid "If enabled: a photo uploaded with the review is re-encoded before it is s
 msgstr "Falls aktiviert: Ein mit der Bewertung hochgeladenes Foto wird vor dem Speichern neu kodiert, wobei Bildmetadaten wie der Aufnahmeort entfernt werden; es wird mit der Bewertung angezeigt und mit ihr gelöscht. Produktfragen speichern wir mit Name und optional E-Mail-Adresse; Meldungen von Bewertungen speichern wir ohne Angaben zur meldenden Person."
 
 #: src/Privacy/PrivacyModule.php:158
-msgid "Rejected submissions and technical logs are automatically deleted according to the configured retention periods."
-msgstr "Abgelehnte Einreichungen und technische Protokolle werden nach den eingestellten Aufbewahrungsfristen automatisch gelöscht."
+msgid "Rejected submissions, reviews you withdrew and technical logs are deleted automatically after the configured retention periods."
+msgstr "Abgelehnte Einreichungen, von Ihnen zurückgezogene Bewertungen und technische Protokolle werden nach den eingestellten Aufbewahrungsfristen automatisch gelöscht."
 
 #: src/Privacy/PrivacyModule.php:164
-msgid "We delete the email address of a review %s days after the review was received; the review itself is kept."
-msgstr "Die E-Mail-Adresse zu einer Bewertung löschen wir %s Tage nach Eingang der Bewertung; die Bewertung selbst bleibt erhalten."
+msgid "We delete the email address of a review or product question %s days after it was received; the review and the question themselves are kept."
+msgstr "Die E-Mail-Adresse zu einer Bewertung oder Produktfrage löschen wir %s Tage nach deren Eingang; Bewertung und Frage selbst bleiben erhalten."
 
 #: src/Privacy/PrivacyModule.php:170
 msgid "We completely delete reviews you have submitted on this website %s days after they were received."
 msgstr "Bewertungen, die Sie auf dieser Website abgegeben haben, löschen wir %s Tage nach Eingang vollständig."
 
 #: src/Privacy/PrivacyModule.php:79
-msgid "No retention period is set for the email addresses of reviews. Set in the Privacy tab after how many days they are removed; the reviews stay. Please have the period that suits your website checked legally."
-msgstr "Für die E-Mail-Adressen zu Bewertungen ist keine Aufbewahrungsfrist eingestellt. Legen Sie im Reiter Datenschutz fest, nach wie vielen Tagen sie entfernt werden; die Bewertungen bleiben. Welche Frist für Ihre Website passt, lassen Sie bitte rechtlich prüfen."
-
-#: src/Privacy/PrivacyModule.php:80
-msgid "Set retention"
-msgstr "Aufbewahrung einstellen"
+msgid "No retention period is set for the email addresses of reviews and product questions. Set in the Privacy tab after how many days they are removed; reviews and questions stay. New installations are preset to 365 days. Please have the period that fits your website reviewed legally."
+msgstr "Für die E-Mail-Adressen zu Bewertungen und Produktfragen ist keine Aufbewahrungsfrist eingestellt. Legen Sie im Reiter Datenschutz fest, nach wie vielen Tagen sie entfernt werden; Bewertungen und Fragen bleiben. Neue Installationen sind auf 365 Tage voreingestellt. Welche Frist für Ihre Website passt, lassen Sie bitte rechtlich prüfen."
 
 #: src/Providers/FixtureProvider.php:88
 msgid "Demo reviews (fixture)"
@@ -4444,21 +4618,21 @@ msgstr "Ihre Frage konnte nicht gespeichert werden. Bitte versuchen Sie es spät
 msgid "Thank you! Your question will be published after moderation."
 msgstr "Danke! Ihre Frage wird nach Prüfung veröffentlicht."
 
-#: src/Security/EmbedPolicy.php:110
+#: src/Security/EmbedPolicy.php:112
 msgid "Embedded content"
 msgstr "Eingebetteter Inhalt"
 
 #. translators: %s: third-party host name
-#: src/Security/EmbedPolicy.php:121
+#: src/Security/EmbedPolicy.php:123
 msgid "Loading this content transfers data to %s."
 msgstr "Beim Laden werden Daten an %s übertragen."
 
 #. translators: %s: content title
-#: src/Security/EmbedPolicy.php:128
+#: src/Security/EmbedPolicy.php:130
 msgid "Load content: %s"
 msgstr "Inhalt laden: %s"
 
-#: src/Security/EmbedPolicy.php:133
+#: src/Security/EmbedPolicy.php:135
 msgid "Open on provider's site"
 msgstr "Beim Anbieter öffnen"
 
@@ -4490,55 +4664,59 @@ msgstr "Spam-Schutz: Die Prüfung konnte nicht geladen werden. Bitte prüfen Sie
 msgid "JavaScript is required to submit: an invisible spam protection computes briefly in your browser. No data is sent to third parties and no cookies are set."
 msgstr "Zum Absenden wird JavaScript benötigt: Ein unsichtbarer Spam-Schutz rechnet kurz in Ihrem Browser. Es werden keine Daten an Dritte übertragen und keine Cookies gesetzt."
 
-#: src/Seo/SchemaEligibility.php:160
+#: src/Seo/SchemaEligibility.php:165
 msgid "Eligible for review markup."
 msgstr "Geeignet für Bewertungs-Markup."
 
-#: src/Seo/SchemaEligibility.php:161
+#: src/Seo/SchemaEligibility.php:166
 msgid "External platform review – displayed but never marked up."
 msgstr "Externe Plattformbewertung – wird angezeigt, aber nie ausgezeichnet."
 
-#: src/Seo/SchemaEligibility.php:162
+#: src/Seo/SchemaEligibility.php:167
 msgid "Testimonial – no review markup."
 msgstr "Erfahrungsbericht (Testimonial) – kein Bewertungs-Markup."
 
-#: src/Seo/SchemaEligibility.php:163
+#: src/Seo/SchemaEligibility.php:168
 msgid "Not approved."
 msgstr "Nicht freigegeben."
 
-#: src/Seo/SchemaEligibility.php:164
+#: src/Seo/SchemaEligibility.php:169
+msgid "Received in exchange for a benefit – shown with a label, but never marked up."
+msgstr "Gegen einen Vorteil erhalten – wird mit Kennzeichen angezeigt, aber nie ausgezeichnet."
+
+#: src/Seo/SchemaEligibility.php:170
 msgid "Review of your own business – self-serving, no markup."
 msgstr "Bewertung über das eigene Unternehmen – selbstbezogen, kein Markup."
 
-#: src/Seo/SchemaEligibility.php:165
+#: src/Seo/SchemaEligibility.php:171
 msgid "Context is not supported for review markup."
 msgstr "Kontext wird für Bewertungs-Markup nicht unterstützt."
 
-#: src/Seo/SchemaEligibility.php:166
+#: src/Seo/SchemaEligibility.php:172
 msgid "Markup for this content type is switched off in the settings."
 msgstr "Markup für diesen Inhaltstyp ist in den Einstellungen abgeschaltet."
 
-#: src/Seo/SchemaEligibility.php:167
+#: src/Seo/SchemaEligibility.php:173
 msgid "Fewer eligible reviews on the page than the minimum set."
 msgstr "Weniger geeignete Bewertungen auf der Seite als die eingestellte Mindestzahl."
 
-#: src/Seo/SchemaEligibility.php:168
+#: src/Seo/SchemaEligibility.php:174
 msgid "Not visibly rendered on the page."
 msgstr "Nicht sichtbar auf der Seite gerendert."
 
-#: src/Seo/SchemaEligibility.php:169
+#: src/Seo/SchemaEligibility.php:175
 msgid "WooCommerce owns the product schema."
 msgstr "WooCommerce besitzt das Produkt-Schema."
 
-#: src/Seo/SchemaEligibility.php:170
+#: src/Seo/SchemaEligibility.php:176
 msgid "Another SEO/schema plugin is responsible for structured data."
 msgstr "Ein anderes SEO-/Schema-Plugin verantwortet strukturierte Daten."
 
-#: src/Seo/SchemaEligibility.php:171
+#: src/Seo/SchemaEligibility.php:177
 msgid "Yoast version not compatible – reviews visible, markup blocked."
 msgstr "Yoast-Version nicht kompatibel – Reviews sichtbar, Markup gesperrt."
 
-#: src/Seo/SchemaEligibility.php:172
+#: src/Seo/SchemaEligibility.php:178
 msgid "Blocked by setting or filter."
 msgstr "Durch Einstellung oder Filter gesperrt."
 
@@ -4660,83 +4838,83 @@ msgid_plural "Markup only from %d eligible reviews on the page; below that nothi
 msgstr[0] "Markup erst ab %d geeigneten Bewertung auf der Seite."
 msgstr[1] "Markup erst ab %d geeigneten Bewertungen auf der Seite; darunter wird nichts ausgegeben."
 
-#: src/Settings/SettingsSchema.php:43
+#: src/Settings/SettingsSchema.php:49
 msgid "General"
 msgstr "Allgemein"
 
-#: src/Settings/SettingsSchema.php:44
+#: src/Settings/SettingsSchema.php:50
 msgid "Sources & sync"
 msgstr "Quellen & Synchronisierung"
 
-#: src/Settings/SettingsSchema.php:45
+#: src/Settings/SettingsSchema.php:51
 msgid "Requests & delivery"
 msgstr "Anfragen & Zustellung"
 
-#: src/Settings/SettingsSchema.php:49
+#: src/Settings/SettingsSchema.php:55
 msgid "Access & roles"
 msgstr "Zugriff & Rollen"
 
-#: src/Settings/SettingsSchema.php:50
+#: src/Settings/SettingsSchema.php:56
 msgid "Advanced"
 msgstr "Erweitert"
 
-#: src/Settings/SettingsSchema.php:505
+#: src/Settings/SettingsSchema.php:544
 msgid "Please enter a whole number."
 msgstr "Bitte geben Sie eine ganze Zahl ein."
 
-#: src/Settings/SettingsSchema.php:521
+#: src/Settings/SettingsSchema.php:560
 msgid "Please choose one of the offered values."
 msgstr "Bitte wählen Sie einen der angebotenen Werte."
 
-#: src/Settings/SettingsSchema.php:525
+#: src/Settings/SettingsSchema.php:564
 msgid "Please enter a time in the format HH:MM, e.g. 09:30."
 msgstr "Bitte geben Sie eine Uhrzeit im Format HH:MM ein, z. B. 09:30."
 
-#: src/Settings/SettingsSchema.php:534
+#: src/Settings/SettingsSchema.php:573
 msgid "Please enter a valid email address or leave the field empty."
 msgstr "Bitte geben Sie eine gültige E-Mail-Adresse ein oder lassen Sie das Feld leer."
 
-#: src/Settings/SettingsSchema.php:545
+#: src/Settings/SettingsSchema.php:584
 msgid "Please enter a hex colour value like #e0a800 or leave the field empty."
 msgstr "Bitte geben Sie einen Hex-Farbwert wie #e0a800 ein oder lassen Sie das Feld leer."
 
-#: src/Settings/SettingsSchema.php:554
+#: src/Settings/SettingsSchema.php:593
 msgid "Please enter only valid email addresses, at most %s."
 msgstr "Bitte geben Sie nur gültige E-Mail-Adressen ein, höchstens %s."
 
-#: src/Settings/SettingsSchema.php:567
+#: src/Settings/SettingsSchema.php:606
 msgid "Please shorten the text to at most %1$s characters (currently %2$s)."
 msgstr "Bitte kürzen Sie den Text auf höchstens %1$s Zeichen (derzeit %2$s)."
 
-#: src/Settings/SettingsSchema.php:583
+#: src/Settings/SettingsSchema.php:622
 msgid "Allowed values are %1$s to %2$s."
 msgstr "Erlaubt sind Werte von %1$s bis %2$s."
 
-#: src/Settings/SettingsSchema.php:587
+#: src/Settings/SettingsSchema.php:626
 msgid "The value must be at least %s."
 msgstr "Der Wert muss mindestens %s sein."
 
-#: src/Settings/SettingsSchema.php:590
+#: src/Settings/SettingsSchema.php:629
 msgid "The value may be at most %s."
 msgstr "Der Wert darf höchstens %s sein."
 
-#: src/Settings/SettingsSchema.php:606
+#: src/Settings/SettingsSchema.php:645
 msgid "The minimum length must be smaller than the maximum length."
 msgstr "Die Mindestlänge muss kleiner als die Höchstlänge sein."
 
-#: src/Settings/SettingsSchema.php:612
+#: src/Settings/SettingsSchema.php:651
 msgid "Start and end of the sending window must not be the same."
 msgstr "Beginn und Ende des Versandfensters dürfen nicht gleich sein."
 
-#: src/Settings/SettingsSchema.php:618
+#: src/Settings/SettingsSchema.php:657
 msgid "Start and end of the sync window must not be the same."
 msgstr "Beginn und Ende des Synchronisierungsfensters dürfen nicht gleich sein."
 
-#: src/Settings/SettingsSchema.php:624
+#: src/Settings/SettingsSchema.php:663
 msgid "The release of stuck tasks must take longer than the time budget per run."
 msgstr "Die Freigabe hängender Aufgaben muss länger dauern als das Zeitbudget je Lauf."
 
-#: src/Settings/SettingsSchema.php:673
+#: src/Settings/SettingsSchema.php:712
 msgid "Type DELETE into the field below the switch to confirm. Without confirmation the data is kept on uninstall."
 msgstr "Tippen Sie zur Bestätigung LÖSCHEN in das Feld unter dem Schalter. Ohne Bestätigung bleiben die Daten beim Deinstallieren erhalten."
 
@@ -4808,15 +4986,15 @@ msgstr "Ich willige ein, dass meine Frage mit meinem Namen auf dieser Website ve
 msgid "Submit question"
 msgstr "Frage senden"
 
-#: templates/review-card.php:71
+#: templates/review-card.php:83
 msgid "Report"
 msgstr "Melden"
 
-#: templates/review-card.php:77
+#: templates/review-card.php:89
 msgid "Why should this review be checked?"
 msgstr "Warum soll diese Bewertung geprüft werden?"
 
-#: templates/review-card.php:86
+#: templates/review-card.php:98
 msgid "Submit report"
 msgstr "Meldung senden"
 
@@ -4867,15 +5045,15 @@ msgid_plural "%d stars"
 msgstr[0] "%d Stern"
 msgstr[1] "%d Sterne"
 
-#: templates/reviews-grid.php:45
+#: templates/reviews-grid.php:50
 msgid "Previous page"
 msgstr "Vorherige Seite"
 
-#: templates/reviews-grid.php:48
+#: templates/reviews-grid.php:53
 msgid "Next page"
 msgstr "Nächste Seite"
 
-#: templates/reviews-grid.php:43
+#: templates/reviews-grid.php:48
 msgid "More reviews"
 msgstr "Weitere Bewertungen"
 

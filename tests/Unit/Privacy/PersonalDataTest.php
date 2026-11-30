@@ -161,7 +161,7 @@ final class PersonalDataTest extends TestCase {
 	public function test_policy_text_follows_moderation_consent_and_retention_settings(): void {
 		$text = PrivacyModule::policy_text();
 		$this->assertStringContainsString( 'only be published after moderation and only if you have consented', $text, 'defaults: moderation and consent' );
-		$this->assertStringNotContainsString( 'days after', $text );
+		$this->assertStringNotContainsString( 'days after they were received', $text );
 
 		$this->set_settings(
 			array(
@@ -177,7 +177,7 @@ final class PersonalDataTest extends TestCase {
 		$this->assertStringNotContainsString( 'after moderation', $text, 'no moderation claimed when new reviews are published at once' );
 		$this->assertStringNotContainsString( 'after it has been checked', $text );
 		$this->assertStringNotContainsString( 'consented to publication', $text, 'no consent claimed when it is not asked for' );
-		$this->assertStringContainsString( '365 days after the review was received', $text );
+		$this->assertStringContainsString( 'review or product question 365 days after it was received', $text );
 		$this->assertStringContainsString( '730 days after they were received', $text );
 
 		$this->set_settings( array( 'general' => array( 'new_review_status' => 'approved' ) ) );
@@ -195,10 +195,16 @@ final class PersonalDataTest extends TestCase {
 		$this->assertArrayHasKey( 'review_captain_retention', $tests['direct'] );
 
 		$result = $module->retention_status();
-		$this->assertSame( 'recommended', $result['status'], 'default "never" (S9) is reminded' );
+		$this->assertSame( 'good', $result['status'], 'new installations start with 365 days (E5)' );
+		$this->assertStringContainsString( '365', $result['description'] );
+
+		$this->set_settings( array( 'privacy' => array( 'retention_contact_days' => 0 ) ) );
+		$result = $module->retention_status();
+		$this->assertSame( 'recommended', $result['status'], '"never" (S9, existing installations) is reminded' );
+		$this->assertStringContainsString( 'product questions', $result['label'] );
 		$this->assertSame( 'review_captain_retention', $result['test'] );
 		$this->assertStringContainsString( 'tab=privacy', $result['actions'] );
-		$this->assertStringContainsString( 'checked legally', $result['description'], 'no period is suggested as legally fine' );
+		$this->assertStringContainsString( 'reviewed legally', $result['description'], 'no period is suggested as legally fine' );
 
 		$this->set_settings( array( 'privacy' => array( 'retention_contact_days' => 365 ) ) );
 		$result = $module->retention_status();

@@ -105,6 +105,8 @@ final class Notices {
 			'invalid_context_type'         => __( 'Invalid context', 'review-captain' ),
 			'testimonial_must_be_local'    => __( 'Testimonials are always site-owned', 'review-captain' ),
 			'external_verification_on_local' => __( 'Verification does not match the source', 'review-captain' ),
+			'reply_on_external'            => __( 'Replies to platform reviews are not possible here', 'review-captain' ),
+			'reply_too_long'               => __( 'Reply is too long (at most 5000 characters)', 'review-captain' ),
 			'missing_label'                => __( 'Label missing', 'review-captain' ),
 			'invalid_platform'             => __( 'Invalid platform', 'review-captain' ),
 			'profile_url_not_https'        => __( 'Profile URL must start with https://', 'review-captain' ),
