@@ -102,11 +102,15 @@ $checkin( $tb );
 $deliver();
 $b_rows = e2e_requests( "source = 'pass-captain' AND id > %d", array( $a_id ) );
 e2e_check( $s, 1 === count( $b_rows ) && 'planned' === $b_rows[0]['state'], 'Ticket B eingecheckt → Anfrage geplant' );
+// Review Captain Pro compares the experience time with the exclusion to the second (P-3); real
+// check-in, undo and new check-in are seconds apart, so the test keeps a one-second gap.
+sleep( 1 );
 $undo = \PassCaptain\Admin\TicketsPage::undo_checkin( array( 'ticket_id' => (int) $tb->ticket_id, 'reason' => 'E2E falscher Scan' ), array( 'source' => 'admin' ) );
 e2e_info( $s, 'undo_checkin: ' . ( is_wp_error( $undo ) ? $undo->get_error_code() . ' ' . $undo->get_error_message() : wp_json_encode( $undo ) ) );
 $deliver();
 $b1 = e2e_requests( 'id = %d', array( (int) $b_rows[0]['id'] ) )[0];
 e2e_check( $s, 'cancelled' === $b1['state'] && 'rc.experience.check_in_undone' === $b1['reason_code'], "Check-in rückgängig → Anfrage storniert ({$b1['state']} {$b1['reason_code']})" );
+sleep( 1 );
 $checkin( $tb );
 $deliver();
 $deliver();
