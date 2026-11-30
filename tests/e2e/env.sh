@@ -11,8 +11,22 @@ E2E_PRO_SRC="${E2E_PRO_SRC:-/home/user/captain-pro}"
 E2E_CORE_REF="${E2E_CORE_REF:-HEAD}"
 E2E_WPCLI_BIN="$E2E_DIR/composer/vendor/wp-cli/wp-cli/php/boot-fs.php"
 export COMPOSER_MAX_PARALLEL_HTTP=2
+# Datenbank der Testinstanz: sqlite (Standard, lokal, Drop-in sqlite-database-integration) oder mysql
+# (echter MySQL/MariaDB-Server, z. B. CI-Service). Für mysql: E2E_DB_HOST (host[:port]), E2E_DB_NAME,
+# E2E_DB_USER, E2E_DB_PASS; E2E_DB_SNAPSHOT ist die Datenbank für den Basis-Snapshot (suite-e2e.sh).
+# Der Benutzer braucht CREATE/DROP DATABASE auf beide Datenbanken (setup.sh legt sie neu an).
+export E2E_DB="${E2E_DB:-sqlite}"
+export E2E_DB_HOST="${E2E_DB_HOST:-127.0.0.1:3306}"
+export E2E_DB_NAME="${E2E_DB_NAME:-wp_e2e}"
+export E2E_DB_USER="${E2E_DB_USER:-root}"
+export E2E_DB_PASS="${E2E_DB_PASS:-root}"
+export E2E_DB_SNAPSHOT="${E2E_DB_SNAPSHOT:-${E2E_DB_NAME}_base}"
+case "$E2E_DB" in sqlite|mysql) ;; *) echo "E2E_DB muss sqlite oder mysql sein (ist: $E2E_DB)" >&2; return 2 2>/dev/null || exit 2 ;; esac
 
 wp() { php -d memory_limit=1G "$E2E_WPCLI_BIN" --path="$E2E_WP" --allow-root "$@"; }
+is_mysql() { [ "$E2E_DB" = mysql ]; }
+# mysql-Hilfen (tests/e2e/php/db-tool.php, nur mysqli, kein mysql-Client nötig): recreate | snapshot | restore | info
+db_tool() { php "$E2E_CORE_SRC/tests/e2e/php/db-tool.php" "$@"; }
 dbfile() { echo "$E2E_WP/wp-content/database/.ht.sqlite"; }
 debuglog() { echo "$E2E_WP/wp-content/debug.log"; }
 server_start() {
