@@ -94,6 +94,9 @@ Der Core definiert in diesem Tab **keine Felder** (SET-RC-06). Ohne Add-on stehe
 | `daily_limit` | int | `200` | 1–100 000 | site | P0 | `requests.limits` |
 | `cooldown_days` | int | `90` | 0–3650 | site | P2 | `requests.limits` |
 | `reminders_enabled` | bool | `false` | bool | site | P2 | `requests.reminders` |
+| `max_reminders` | int | `1` | 1–2 (wirkt nur mit `reminders_enabled`) | site | P2 | `requests.reminders` |
+| `mail_footer` | textarea | `''` (keine Fußzeile) | `sanitize_textarea_field`, höchstens 1000 Zeichen; wird nach `-- ` unter Einladung, Erinnerung und Vorschau gesetzt | site | P0 | `requests.sender` |
+| `retention_days` | int | `0` (= `privacy.retention_logs_days`) | 0–3650 | site | P2 | `requests.limits` |
 
 Capability zum Ändern: `review_captain_manage_settings` **und** `review_captain_manage_requests`.
 Nicht als Einstellung vorhanden (feste Regeln): eine Einladung je Erlebnis + Empfänger + Kampagne; kein Versand bei fehlender/unbekannter Versandberechtigung; siteweite Opt-out-Sperre; keine Bewertungsauswahl als Routingkriterium.

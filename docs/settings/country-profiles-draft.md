@@ -80,7 +80,7 @@ Nur wenn das Add-on aktiv ist und das Feld anmeldet (SET-RC-07); sonst erscheine
 | `requests.cooldown_days` | `90` | `90` | `90` | `90` | `90` | R – nicht geprüft | Kontakthäufigkeit (Belästigung). |
 | `requests.daily_limit` | `200` | `200` | `200` | `200` | `200` | – | – |
 | `requests.send_window_start` / `send_window_end` | `09:00` / `18:00` | `09:00` / `18:00` | `09:00` / `18:00` | `09:00` / `18:00` | `09:00` / `18:00` | – (Zeitzone der Website) | – |
-| künftig `requests.retention_days` (SET-RC-24) | Vorschlag `90` | `90` | `90` | `90` | `90` | R – nicht geprüft | Frist für Anfrage-Datensätze. |
+| `requests.retention_days` (SET-RC-24, Pro) | Vorschlag `90` | `90` | `90` | `90` | `90` | R – nicht geprüft | Frist für Anfrage-Datensätze. |
 | künftig Fußzeile/Impressum der Einladung (SET-RC-24) | `''` | `''` | `''` | `''` | `''` | R – nicht geprüft | Pflichtangaben in der E-Mail (DE: Anbieterkennzeichnung), Hinweis auf Widerspruchsrecht bei jeder Verwendung (DE: UWG § 7 Abs. 3 Nr. 4)? |
 | Vorlage (Betreff/Text) | Standard der Sprachdatei | dto. | dto. | dto. | dto. | R – nicht geprüft | Neutrale Bitte ohne Anreiz; Abmeldelink wird immer angehängt (`TemplateRenderer`). |
 
