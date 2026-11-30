@@ -11,7 +11,7 @@ Status: Entwurf zur Abnahme, Stand 2026-11-16. Werte: [option-schema.md](option-
 | Spam-Schutz | Nonce + Rate-Limit immer; Honeypot an | Einstellung + feste Regel |
 | Versand ohne Berechtigung | **blockiert**; kein Kontakt / unbekannte oder widerrufene Erlaubnis → kein Versand | feste Regel (Pro), keine Option |
 | Einladungen je Erlebnis | max. 1 je Erlebnis + Empfänger + Kampagne | feste Regel |
-| Erinnerungen | aus (`requests.reminders_enabled = false`) | Einstellung |
+| Erinnerungen | aus (`requests.reminders_enabled = false`); wenn an, höchstens 1 (`max_reminders`, bis 2) | Einstellung |
 | Automatischer Versand | aus, bis Kampagne getestet und aktiviert wurde | Kampagne (Pro) |
 | Absender | leer → kein Versand | Einstellung |
 | Externe Skripte (TrustBox, Trustbadge, Player) | aus; nur nach expliziter Aktivierung am Profil **und** Besucher-Consent | Profil + Frontend |

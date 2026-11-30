@@ -33,6 +33,9 @@ Legende
 | `requests.daily_limit` | Wie viele Einladungen höchstens pro Tag? | Einstellungen › Anfragen & Zustellung | global (Kampagne darf senken) | Pro | `200` | manage_settings + manage_requests | S |
 | `requests.cooldown_days` | Wie lange keine weitere Einladung an dieselbe Person? | Einstellungen › Anfragen & Zustellung | global (Kampagne darf verlängern) | Pro | `90` | manage_settings + manage_requests | S |
 | `requests.reminders_enabled` | Dürfen Kampagnen Erinnerungen senden? | Einstellungen › Anfragen & Zustellung | global (Kampagne nur, wenn global an) | Pro | `false` | manage_settings + manage_requests | S |
+| `requests.max_reminders` | Wie viele Erinnerungen höchstens je Einladung? | Einstellungen › Anfragen & Zustellung | global | Pro | `1` (1–2) | manage_settings + manage_requests | S |
+| `requests.mail_footer` | Welche Fußzeile (z. B. Impressum) steht unter Einladungen? | Einstellungen › Anfragen & Zustellung | global | Pro | `''` | manage_settings + manage_requests | S |
+| `requests.retention_days` | Wie lange bleiben Anfrage-Datensätze gespeichert? | Einstellungen › Anfragen & Zustellung | global | Pro | `0` → Frist der Protokolle | manage_settings + manage_requests | S |
 | `submissions.enabled` | Dürfen Besucher selbst Reviews einreichen? | Einstellungen › Einreichungen & Moderation | global | Core | `true` | manage_settings | S |
 | `submissions.require_consent` | Muss eine Veröffentlichungs-Einwilligung abgefragt werden? | Einstellungen › Einreichungen & Moderation | global (Formular darf nicht lockern) | Core | `true` | manage_settings | S |
 | `submissions.honeypot` | Spam-Falle aktiv? | Einstellungen › Einreichungen & Moderation | global | Core | `true` | manage_settings | S |
