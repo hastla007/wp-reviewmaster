@@ -147,4 +147,47 @@ final class QuestionsTest extends M7TestCase {
 		$this->assertSame( 'Anonymous', $row['author_name'] );
 		$this->assertNull( $row['author_email'] );
 	}
+
+	public function test_failed_question_keeps_entries_and_marks_fields(): void {
+		$out = $this->ask( array( 'rc_question' => 'Warum?', 'rc_name' => 'Tom', 'rc_consent' => '' ) );
+		$this->assertSame( array( 'question', 'consent' ), $out['errors'] );
+		parse_str( (string) parse_url( strtok( $out['redirect'], '#' ), PHP_URL_QUERY ), $query );
+		$this->assertArrayHasKey( 'rc_question_draft', $query );
+		$draft = get_transient( 'review_captain_qdraft_' . $query['rc_question_draft'] );
+		$this->assertSame( array( 'question' => 'Warum?', 'name' => 'Tom' ), $draft, 'no e-mail in the draft' );
+
+		$_GET = $query;
+		$html = $this->module->shortcode_qa( array( 'v' => '1', 'context_type' => 'product', 'context_id' => '42' ) );
+		$this->assertStringContainsString( '>Warum?</textarea>', $html, 'R7-18 (a): entries kept' );
+		$this->assertStringContainsString( 'name="rc_name" required maxlength="100" autocomplete="name" value="Tom" aria-invalid="false"', $html );
+		$this->assertStringContainsString( 'aria-describedby="rc-qa-question-error" aria-invalid="true"', $html, '(b) field marked' );
+		$this->assertStringContainsString( 'id="rc-qa-question-error"', $html );
+		$this->assertStringContainsString( 'id="rc-qa-consent-error"', $html );
+		$this->assertStringNotContainsString( 'rc-qa-name-error', $html );
+		$this->assertMatchesRegularExpression( '/at any time\.\s*<span class="rc-form__required">\(required\)<\/span>/', $html, '(c) required consent marked' );
+
+		$this->assertStringNotContainsString( 'rc_question_draft', $this->ask()['redirect'], 'success keeps no draft' );
+	}
+
+	public function test_list_respects_small_limits_and_pages_to_older_questions(): void {
+		$repo = new QuestionRepository();
+		foreach ( array( 'Erste Frage zum Gerät hier?', 'Zweite Frage zum Gerät hier?', 'Dritte Frage zum Gerät hier?' ) as $i => $text ) {
+			$row = $this->ask( array( 'rc_question' => $text, 'rc_ts' => FormHandler::sign_timestamp( time() - 10 - $i ) ) )['question'];
+			$repo->change_status( (int) $row['id'], 'pending', 'approved' );
+		}
+		$atts = array( 'v' => '1', 'context_type' => 'product', 'context_id' => '42', 'limit' => '2' );
+		$html = $this->module->shortcode_qa( $atts );
+		$this->assertSame( 2, substr_count( $html, 'class="rc-qa__item"' ), '(d) limit below 10 is respected' );
+		$this->assertStringContainsString( 'Dritte Frage', $html );
+		$this->assertStringNotContainsString( 'Erste Frage', $html );
+		$this->assertMatchesRegularExpression( '/class="rc-pagination__next" href="[^"]*rc_qa_page=2"/', $html );
+		$this->assertStringNotContainsString( 'rc-pagination__prev', $html );
+
+		$_GET = array( QuestionHandler::PAGE_PARAM => '2' );
+		$html = $this->module->shortcode_qa( $atts );
+		$this->assertSame( 1, substr_count( $html, 'class="rc-qa__item"' ) );
+		$this->assertStringContainsString( 'Erste Frage', $html, 'older questions stay reachable' );
+		$this->assertStringContainsString( 'rc-pagination__prev', $html );
+		$this->assertStringNotContainsString( 'rc-pagination__next', $html );
+	}
 }

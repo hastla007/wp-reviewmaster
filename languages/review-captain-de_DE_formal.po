@@ -5421,3 +5421,9 @@ msgid "Restoring changes %s setting – show"
 msgid_plural "Restoring changes %s settings – show"
 msgstr[0] "Wiederherstellen ändert %s Einstellung – anzeigen"
 msgstr[1] "Wiederherstellen ändert %s Einstellungen – anzeigen"
+
+msgid "More questions"
+msgstr "Weitere Fragen"
+
+msgid "Newer questions"
+msgstr "Neuere Fragen"

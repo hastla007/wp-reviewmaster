@@ -1037,7 +1037,7 @@ msgstr ""
 msgid "Edit"
 msgstr ""
 
-#: src/Admin/ReviewsListTable.php:304 src/Privacy/PersonalData.php:187 src/Questions/QuestionRepository.php:236
+#: src/Admin/ReviewsListTable.php:304 src/Privacy/PersonalData.php:187 src/Questions/QuestionRepository.php:237
 msgid "Anonymous"
 msgstr ""
 
@@ -3761,15 +3761,15 @@ msgstr ""
 msgid "Your session has expired. Please reload the page and submit the form again."
 msgstr ""
 
-#: src/Frontend/FormHandler.php:782 src/Questions/QuestionHandler.php:179
+#: src/Frontend/FormHandler.php:782 src/Questions/QuestionHandler.php:213
 msgid "The form was submitted too quickly. Please try again."
 msgstr ""
 
-#: src/Frontend/FormHandler.php:783 src/Questions/QuestionHandler.php:180
+#: src/Frontend/FormHandler.php:783 src/Questions/QuestionHandler.php:214
 msgid "The form has expired. Please reload the page."
 msgstr ""
 
-#: src/Frontend/FormHandler.php:784 src/Questions/QuestionHandler.php:181
+#: src/Frontend/FormHandler.php:784 src/Questions/QuestionHandler.php:215
 msgid "The form is invalid. Please reload the page."
 msgstr ""
 
@@ -3793,7 +3793,7 @@ msgstr ""
 msgid "The review text is too long."
 msgstr ""
 
-#: src/Frontend/FormHandler.php:790 src/Questions/QuestionHandler.php:185
+#: src/Frontend/FormHandler.php:790 src/Questions/QuestionHandler.php:219
 msgid "Please enter your name (maximum 100 characters)."
 msgstr ""
 
@@ -3805,7 +3805,7 @@ msgstr ""
 msgid "A review cannot be submitted with this email address. Please use a different address."
 msgstr ""
 
-#: src/Frontend/FormHandler.php:793 src/Questions/QuestionHandler.php:187
+#: src/Frontend/FormHandler.php:793 src/Questions/QuestionHandler.php:221
 msgid "Please confirm your consent to publication."
 msgstr ""
 
@@ -3852,7 +3852,7 @@ msgstr[1] ""
 msgid "I consent to my review being published with my name on this website. My email address will not be published. I can withdraw my consent at any time."
 msgstr ""
 
-#: src/Frontend/PublicTexts.php:43 templates/questions.php:59 templates/review-form.php:178
+#: src/Frontend/PublicTexts.php:43 templates/questions.php:90 templates/review-form.php:178
 msgid "Name (will be published)"
 msgstr ""
 
@@ -4805,31 +4805,31 @@ msgstr ""
 msgid "No providers are registered."
 msgstr ""
 
-#: src/Questions/QuestionHandler.php:177
+#: src/Questions/QuestionHandler.php:211
 msgid "Questions cannot be submitted at this time."
 msgstr ""
 
-#: src/Questions/QuestionHandler.php:178
+#: src/Questions/QuestionHandler.php:212
 msgid "Your session has expired. Please reload the page."
 msgstr ""
 
-#: src/Questions/QuestionHandler.php:182
+#: src/Questions/QuestionHandler.php:216
 msgid "You have already submitted several questions. Please try again later."
 msgstr ""
 
-#: src/Questions/QuestionHandler.php:184
+#: src/Questions/QuestionHandler.php:218
 msgid "Please write your question using %1$d to %2$d characters."
 msgstr ""
 
-#: src/Questions/QuestionHandler.php:186
+#: src/Questions/QuestionHandler.php:220
 msgid "The email address is invalid."
 msgstr ""
 
-#: src/Questions/QuestionHandler.php:188
+#: src/Questions/QuestionHandler.php:222
 msgid "Your question could not be saved. Please try again later."
 msgstr ""
 
-#: src/Questions/QuestionHandler.php:213
+#: src/Questions/QuestionHandler.php:261
 msgid "Thank you! Your question will be published after moderation."
 msgstr ""
 
@@ -5265,47 +5265,55 @@ msgstr ""
 msgid "No action needed – automatic retry with backoff."
 msgstr ""
 
-#: templates/questions.php:18
+#: templates/questions.php:38
 msgid "Questions and answers"
 msgstr ""
 
-#: templates/questions.php:26
+#: templates/questions.php:46
 msgid "Question:"
 msgstr ""
 
-#: templates/questions.php:29
+#: templates/questions.php:49
 msgid "Answer from the vendor:"
 msgstr ""
 
-#: templates/questions.php:31
+#: templates/questions.php:51
 msgid "Not answered yet."
 msgstr ""
 
-#: templates/questions.php:37
+#: templates/questions.php:59
+msgid "Newer questions"
+msgstr ""
+
+#: templates/questions.php:62 templates/questions.php:57
+msgid "More questions"
+msgstr ""
+
+#: templates/questions.php:67
 msgid "No questions have been asked about this product yet."
 msgstr ""
 
-#: templates/questions.php:55
+#: templates/questions.php:85
 msgid "Your question about the product"
 msgstr ""
 
-#: templates/questions.php:55 templates/questions.php:59 templates/review-form.php:89 templates/review-form.php:147 templates/review-form.php:178 templates/review-form.php:186 templates/review-form.php:215
+#: templates/questions.php:85 templates/questions.php:90 templates/questions.php:110 templates/review-form.php:89 templates/review-form.php:147 templates/review-form.php:178 templates/review-form.php:186 templates/review-form.php:215
 msgid "(required)"
 msgstr ""
 
-#: templates/questions.php:63
+#: templates/questions.php:95
 msgid "Email address (optional, never published)"
 msgstr ""
 
-#: templates/questions.php:68 templates/review-form.php:196
+#: templates/questions.php:101 templates/review-form.php:196
 msgid "Please leave this field empty"
 msgstr ""
 
-#: templates/questions.php:75
+#: templates/questions.php:108
 msgid "I consent to my question being published with my name on this website. I can withdraw my consent at any time."
 msgstr ""
 
-#: templates/questions.php:82
+#: templates/questions.php:119
 msgid "Submit question"
 msgstr ""
 
