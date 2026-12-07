@@ -282,7 +282,7 @@ class FormHandler {
 		$photo = null;
 		$file  = isset( $files['rc_photo'] ) && is_array( $files['rc_photo'] ) ? $files['rc_photo'] : null;
 		if ( $replay_only ) {
-			$existing = $errors ? null : $this->find_replay( $settings, $post, $multi, $type, $cid, $rating, $title, $body, $email, $file );
+			$existing = $errors ? null : $this->find_replay( $settings, $post, $multi, $type, $cid, $rating, $title, $body, $email, $file, $proofs[ $cid ] ?? null );
 			if ( null !== $existing ) {
 				return $success( $existing, ReviewStatus::APPROVED === $existing->status ) + array( 'reviews' => array( $existing ) );
 			}
@@ -328,12 +328,18 @@ class FormHandler {
 		foreach ( $targets as $target_id => $item ) {
 			$target_id = (string) $target_id;
 			$review    = $this->build_review( $settings, $item['rating'], $title, $item['body'], $name, $email, $consent, $type, $target_id );
+			$proof_key = null;
 			if ( isset( $proofs[ $target_id ] ) && null !== $proofs[ $target_id ]['level'] ) {
 				// Level confirmed by a trusted source (SET-RC-32, RC-041) – never by the visitor's input.
 				$review->verification                = $proofs[ $target_id ]['level'];
 				$review->meta['verification_source'] = $proofs[ $target_id ]['source'];
+				$proof_key                           = self::proof_key( $proofs[ $target_id ], $type, $target_id );
 			}
-			if ( $unique && '' !== $target_id ) {
+			if ( null !== $proof_key ) {
+				// R7-03: one review per order line item (proof reference) and context, whatever name
+				// or e-mail address is entered; the UNIQUE key rejects a second one as a duplicate.
+				$review->submission_key = $proof_key;
+			} elseif ( $unique && '' !== $target_id ) {
 				$review->submission_key = self::submission_key( $email, $type, $target_id );
 			} elseif ( null === $multi ) {
 				// Double click / resent POST (review P2): the same rendered form with the same content
@@ -356,7 +362,10 @@ class FormHandler {
 				$saved[] = $inserted;
 			} catch ( \Throwable $e ) {
 				$existing = null !== $review->submission_key ? $this->plugin->reviews()->find_by_submission_key( $review->submission_key ) : null;
-				if ( null !== $existing && null === $multi && ! ( $unique && '' !== $target_id ) ) {
+				$replay   = null !== $proof_key
+					? self::same_submission( $existing, $item['rating'], $title, $item['body'], $email )
+					: ! ( $unique && '' !== $target_id );
+				if ( null !== $existing && null === $multi && $replay ) {
 					// Replay of a stored submission: answer like the first request, store and notify nothing.
 					return $success( $existing, ReviewStatus::APPROVED === $existing->status ) + array( 'reviews' => array( $existing ) );
 				}
@@ -559,20 +568,60 @@ class FormHandler {
 	}
 
 	/**
+	 * Uniqueness key of a confirmed purchase proof (R7-03): one review per proof reference (order
+	 * line item, customer account or invitation) and context. Null when the proof names nothing.
+	 * HMAC: neither the order nor the customer is derivable from it.
+	 *
+	 * @param array<string, mixed> $proof Result of PurchaseGate::check().
+	 * @param string               $type  Context type.
+	 * @param string               $cid   Context ID.
+	 */
+	public static function proof_key( array $proof, string $type, string $cid ): ?string {
+		$reference = (string) ( $proof['reference'] ?? '' );
+		if ( '' === $reference ) {
+			return null;
+		}
+		return hash_hmac( 'sha1', 'proof|' . (string) ( $proof['source'] ?? '' ) . '|' . $reference . '|' . $type . '|' . $cid, wp_salt( 'auth' ) );
+	}
+
+	/**
+	 * Whether a stored review is the same submission again (resent form), not a second review.
+	 *
+	 * @param Review|null $existing Stored review.
+	 * @param string      $rating   Rating as posted.
+	 * @param string      $title    Title.
+	 * @param string      $body     Text.
+	 * @param string      $email    E-mail.
+	 */
+	private static function same_submission( ?Review $existing, string $rating, string $title, string $body, string $email ): bool {
+		return null !== $existing
+			&& (float) $rating === (float) $existing->rating_value
+			&& $title === $existing->title
+			&& $body === $existing->body
+			&& strtolower( trim( $email ) ) === strtolower( trim( (string) $existing->author_email ) );
+	}
+
+	/**
 	 * The stored review of a resent single-context submission (same form, same content), or null.
 	 *
 	 * @param \ReviewCaptain\Settings\Settings $settings Settings.
-	 * @param array<string, mixed>      $post     Unslashed POST data.
-	 * @param list<string>|null         $multi    Multi-product context IDs.
-	 * @param string                    $type     Context type.
-	 * @param string                    $cid      Context ID.
-	 * @param string                    $rating   Rating as posted.
-	 * @param string                    $title    Title.
-	 * @param string                    $body     Text.
-	 * @param string                    $email    Email address.
-	 * @param array<string, mixed>|null $file     Photo upload.
+	 * @param array<string, mixed>             $post     Unslashed POST data.
+	 * @param list<string>|null                $multi    Multi-product context IDs.
+	 * @param string                           $type     Context type.
+	 * @param string                           $cid      Context ID.
+	 * @param string                           $rating   Rating as posted.
+	 * @param string                           $title    Title.
+	 * @param string                           $body     Text.
+	 * @param string                           $email    Email address.
+	 * @param array<string, mixed>|null        $file     Photo upload.
+	 * @param array|null                       $proof    Confirmed purchase proof of the context (R7-03).
 	 */
-	private function find_replay( \ReviewCaptain\Settings\Settings $settings, array $post, ?array $multi, string $type, string $cid, string $rating, string $title, string $body, string $email, ?array $file ): ?Review {
+	private function find_replay( \ReviewCaptain\Settings\Settings $settings, array $post, ?array $multi, string $type, string $cid, string $rating, string $title, string $body, string $email, ?array $file, ?array $proof = null ): ?Review {
+		$proof_key = null === $multi && null !== $proof && null !== ( $proof['level'] ?? null ) ? self::proof_key( $proof, $type, $cid ) : null;
+		if ( null !== $proof_key ) {
+			$existing = $this->plugin->reviews()->find_by_submission_key( $proof_key );
+			return self::same_submission( $existing, $rating, $title, $body, $email ) ? $existing : null;
+		}
 		if ( null !== $multi || ( $settings->get( 'submissions', 'multi_product_enabled', false ) && '' !== $type && '' !== $cid ) ) {
 			return null;
 		}
