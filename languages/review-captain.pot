@@ -1037,7 +1037,7 @@ msgstr ""
 msgid "Edit"
 msgstr ""
 
-#: src/Admin/ReviewsListTable.php:304 src/Privacy/PersonalData.php:187 src/Questions/QuestionRepository.php:236
+#: src/Admin/ReviewsListTable.php:304 src/Privacy/PersonalData.php:187 src/Questions/QuestionRepository.php:237
 msgid "Anonymous"
 msgstr ""
 
@@ -2059,7 +2059,7 @@ msgid "Accent colour"
 msgstr ""
 
 #: src/Admin/SettingsFields.php:109
-msgid "For buttons, links and focus outlines. Hex colour value; empty = theme colour."
+msgid "For buttons, links and focus outlines. Hex colour value; empty = theme colour. On a light colour the button text switches to dark automatically. Make sure the contrast of links against the background is sufficient."
 msgstr ""
 
 #: src/Admin/SettingsFields.php:110
@@ -3745,126 +3745,126 @@ msgstr ""
 msgid "QR code for feedback: %s"
 msgstr ""
 
-#: src/Frontend/FormHandler.php:667
+#: src/Frontend/FormHandler.php:718
 msgid "Thank you! Your review is now visible."
 msgstr ""
 
-#: src/Frontend/FormHandler.php:668
+#: src/Frontend/FormHandler.php:719
 msgid "Thank you! Your review will be published after moderation."
 msgstr ""
 
-#: src/Frontend/FormHandler.php:693 src/Frontend/Renderer.php:586
+#: src/Frontend/FormHandler.php:780 src/Frontend/Renderer.php:586
 msgid "Reviews cannot be submitted at this time."
 msgstr ""
 
-#: src/Frontend/FormHandler.php:694
+#: src/Frontend/FormHandler.php:781
 msgid "Your session has expired. Please reload the page and submit the form again."
 msgstr ""
 
-#: src/Frontend/FormHandler.php:695 src/Questions/QuestionHandler.php:179
+#: src/Frontend/FormHandler.php:782 src/Questions/QuestionHandler.php:213
 msgid "The form was submitted too quickly. Please try again."
 msgstr ""
 
-#: src/Frontend/FormHandler.php:696 src/Questions/QuestionHandler.php:180
+#: src/Frontend/FormHandler.php:783 src/Questions/QuestionHandler.php:214
 msgid "The form has expired. Please reload the page."
 msgstr ""
 
-#: src/Frontend/FormHandler.php:697 src/Questions/QuestionHandler.php:181
+#: src/Frontend/FormHandler.php:784 src/Questions/QuestionHandler.php:215
 msgid "The form is invalid. Please reload the page."
 msgstr ""
 
-#: src/Frontend/FormHandler.php:698
+#: src/Frontend/FormHandler.php:785
 msgid "You have already submitted several reviews. Please try again later."
 msgstr ""
 
-#: src/Frontend/FormHandler.php:699
+#: src/Frontend/FormHandler.php:786
 msgid "Please select a rating from 1 to 5 stars."
 msgstr ""
 
-#: src/Frontend/FormHandler.php:700
+#: src/Frontend/FormHandler.php:787
 msgid "The title is too long (maximum 150 characters)."
 msgstr ""
 
-#: src/Frontend/FormHandler.php:701
+#: src/Frontend/FormHandler.php:788
 msgid "The review text is too short."
 msgstr ""
 
-#: src/Frontend/FormHandler.php:702
+#: src/Frontend/FormHandler.php:789
 msgid "The review text is too long."
 msgstr ""
 
-#: src/Frontend/FormHandler.php:703 src/Questions/QuestionHandler.php:185
+#: src/Frontend/FormHandler.php:790 src/Questions/QuestionHandler.php:219
 msgid "Please enter your name (maximum 100 characters)."
 msgstr ""
 
-#: src/Frontend/FormHandler.php:704
+#: src/Frontend/FormHandler.php:791
 msgid "Please enter a valid email address."
 msgstr ""
 
-#: src/Frontend/FormHandler.php:705
+#: src/Frontend/FormHandler.php:792
 msgid "A review cannot be submitted with this email address. Please use a different address."
 msgstr ""
 
-#: src/Frontend/FormHandler.php:706 src/Questions/QuestionHandler.php:187
+#: src/Frontend/FormHandler.php:793 src/Questions/QuestionHandler.php:221
 msgid "Please confirm your consent to publication."
 msgstr ""
 
-#: src/Frontend/FormHandler.php:707
+#: src/Frontend/FormHandler.php:794
 msgid "Your review could not be saved. Please try again later."
 msgstr ""
 
-#: src/Frontend/FormHandler.php:708
+#: src/Frontend/FormHandler.php:795
 msgid "You have already reviewed this product."
 msgstr ""
 
-#: src/Frontend/FormHandler.php:709
+#: src/Frontend/FormHandler.php:796
 msgid "Please review at least one product."
 msgstr ""
 
-#: src/Frontend/FormHandler.php:710
+#: src/Frontend/FormHandler.php:797
 msgid "Please select 1 to 5 stars for each reviewed product."
 msgstr ""
 
-#: src/Frontend/FormHandler.php:711
+#: src/Frontend/FormHandler.php:798
 msgid "The text for a reviewed product is too short."
 msgstr ""
 
-#: src/Frontend/FormHandler.php:712
+#: src/Frontend/FormHandler.php:799
 msgid "The text for a reviewed product is too long."
 msgstr ""
 
-#: src/Frontend/FormHandler.php:713
+#: src/Frontend/FormHandler.php:800
 msgid "Only customers with a confirmed purchase can leave a review here. Please log in with your customer account or open the link from your review invitation."
 msgstr ""
 
-#: src/Frontend/FormHandler.php:714
+#: src/Frontend/FormHandler.php:801
 msgid "There is no confirmed purchase for this review. Reviews are only possible here after a confirmed purchase or through the link from a review invitation."
 msgstr ""
 
 #. translators: %s: number of days
-#: src/Frontend/FormHandler.php:717
+#: src/Frontend/FormHandler.php:804
 msgid "Reviews are only possible here up to %s day after the purchase. Your purchase was longer ago."
 msgid_plural "Reviews are only possible here up to %s days after the purchase. Your purchase was longer ago."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Frontend/PublicTexts.php:42 templates/review-form.php:189
+#: src/Frontend/PublicTexts.php:42 templates/review-form.php:212
 msgid "I consent to my review being published with my name on this website. My email address will not be published. I can withdraw my consent at any time."
 msgstr ""
 
-#: src/Frontend/PublicTexts.php:43 templates/questions.php:59 templates/review-form.php:155
+#: src/Frontend/PublicTexts.php:43 templates/questions.php:90 templates/review-form.php:178
 msgid "Name (will be published)"
 msgstr ""
 
-#: src/Frontend/PublicTexts.php:44 templates/review-form.php:165
+#: src/Frontend/PublicTexts.php:44 templates/review-form.php:188
 msgid "Will never be published. We only use it for follow-up questions and privacy requests."
 msgstr ""
 
-#: src/Frontend/PublicTexts.php:45 templates/review-form.php:205
+#: src/Frontend/PublicTexts.php:45 templates/review-form.php:228
 msgid "Submit review"
 msgstr ""
 
-#: src/Frontend/PublicTexts.php:46 src/Frontend/Renderer.php:747
+#: src/Frontend/PublicTexts.php:46 src/Frontend/Renderer.php:775
 msgid "Thank you for your report. We will review it."
 msgstr ""
 
@@ -3980,23 +3980,23 @@ msgstr ""
 msgid "all platforms"
 msgstr ""
 
-#: src/Frontend/Renderer.php:735
+#: src/Frontend/Renderer.php:763
 msgid "Product %s"
 msgstr ""
 
-#: src/Frontend/Renderer.php:750
+#: src/Frontend/Renderer.php:778
 msgid "The report could not be submitted. Please try again later."
 msgstr ""
 
-#: src/Frontend/Renderer.php:777
+#: src/Frontend/Renderer.php:805
 msgid "Rate us on %s"
 msgstr ""
 
-#: src/Frontend/Renderer.php:843
+#: src/Frontend/Renderer.php:871
 msgid "%s ago"
 msgstr ""
 
-#: src/Frontend/Renderer.php:764
+#: src/Frontend/Renderer.php:792
 msgid "Review Captain: The review profile for this call to action was not found or has no valid https URL."
 msgstr ""
 
@@ -4632,7 +4632,7 @@ msgstr ""
 msgid "Questions asked with this email address."
 msgstr ""
 
-#: src/Privacy/PersonalData.php:90 src/Privacy/PersonalData.php:297 templates/review-form.php:163
+#: src/Privacy/PersonalData.php:90 src/Privacy/PersonalData.php:297 templates/review-form.php:186
 msgid "Email address"
 msgstr ""
 
@@ -4805,31 +4805,31 @@ msgstr ""
 msgid "No providers are registered."
 msgstr ""
 
-#: src/Questions/QuestionHandler.php:177
+#: src/Questions/QuestionHandler.php:211
 msgid "Questions cannot be submitted at this time."
 msgstr ""
 
-#: src/Questions/QuestionHandler.php:178
+#: src/Questions/QuestionHandler.php:212
 msgid "Your session has expired. Please reload the page."
 msgstr ""
 
-#: src/Questions/QuestionHandler.php:182
+#: src/Questions/QuestionHandler.php:216
 msgid "You have already submitted several questions. Please try again later."
 msgstr ""
 
-#: src/Questions/QuestionHandler.php:184
+#: src/Questions/QuestionHandler.php:218
 msgid "Please write your question using %1$d to %2$d characters."
 msgstr ""
 
-#: src/Questions/QuestionHandler.php:186
+#: src/Questions/QuestionHandler.php:220
 msgid "The email address is invalid."
 msgstr ""
 
-#: src/Questions/QuestionHandler.php:188
+#: src/Questions/QuestionHandler.php:222
 msgid "Your question could not be saved. Please try again later."
 msgstr ""
 
-#: src/Questions/QuestionHandler.php:213
+#: src/Questions/QuestionHandler.php:261
 msgid "Thank you! Your question will be published after moderation."
 msgstr ""
 
@@ -5265,47 +5265,55 @@ msgstr ""
 msgid "No action needed – automatic retry with backoff."
 msgstr ""
 
-#: templates/questions.php:18
+#: templates/questions.php:38
 msgid "Questions and answers"
 msgstr ""
 
-#: templates/questions.php:26
+#: templates/questions.php:46
 msgid "Question:"
 msgstr ""
 
-#: templates/questions.php:29
+#: templates/questions.php:49
 msgid "Answer from the vendor:"
 msgstr ""
 
-#: templates/questions.php:31
+#: templates/questions.php:51
 msgid "Not answered yet."
 msgstr ""
 
-#: templates/questions.php:37
+#: templates/questions.php:59
+msgid "Newer questions"
+msgstr ""
+
+#: templates/questions.php:62 templates/questions.php:57
+msgid "More questions"
+msgstr ""
+
+#: templates/questions.php:67
 msgid "No questions have been asked about this product yet."
 msgstr ""
 
-#: templates/questions.php:55
+#: templates/questions.php:85
 msgid "Your question about the product"
 msgstr ""
 
-#: templates/questions.php:55 templates/questions.php:59 templates/review-form.php:78 templates/review-form.php:127 templates/review-form.php:155 templates/review-form.php:163 templates/review-form.php:192
+#: templates/questions.php:85 templates/questions.php:90 templates/questions.php:110 templates/review-form.php:89 templates/review-form.php:147 templates/review-form.php:178 templates/review-form.php:186 templates/review-form.php:215
 msgid "(required)"
 msgstr ""
 
-#: templates/questions.php:63
+#: templates/questions.php:95
 msgid "Email address (optional, never published)"
 msgstr ""
 
-#: templates/questions.php:68 templates/review-form.php:173
+#: templates/questions.php:101 templates/review-form.php:196
 msgid "Please leave this field empty"
 msgstr ""
 
-#: templates/questions.php:75
+#: templates/questions.php:108
 msgid "I consent to my question being published with my name on this website. I can withdraw my consent at any time."
 msgstr ""
 
-#: templates/questions.php:82
+#: templates/questions.php:119
 msgid "Submit question"
 msgstr ""
 
@@ -5322,47 +5330,47 @@ msgid "Submit report"
 msgstr ""
 
 #. translators: %s: product name
-#: templates/review-form.php:97
+#: templates/review-form.php:108
 msgid "Review for %s"
 msgstr ""
 
-#: templates/review-form.php:132
+#: templates/review-form.php:152
 msgid "Between %1$d and %2$d characters."
 msgstr ""
 
-#: templates/review-form.php:148
+#: templates/review-form.php:168
 msgid "JPG, PNG, or WebP, max. %d KB. The photo is only displayed after moderation; image metadata (e.g. location) is removed."
 msgstr ""
 
-#: templates/review-form.php:59
+#: templates/review-form.php:70
 msgid "Please check your entries:"
 msgstr ""
 
-#: templates/review-form.php:78
+#: templates/review-form.php:89
 msgid "Your rating"
 msgstr ""
 
-#: templates/review-form.php:108
+#: templates/review-form.php:122
 msgid "Your experience with this product"
 msgstr ""
 
-#: templates/review-form.php:112
+#: templates/review-form.php:129
 msgid "You can also review only some of the products. One review is possible per product."
 msgstr ""
 
-#: templates/review-form.php:117
+#: templates/review-form.php:137
 msgid "Title (optional)"
 msgstr ""
 
-#: templates/review-form.php:127
+#: templates/review-form.php:147
 msgid "Your experience"
 msgstr ""
 
-#: templates/review-form.php:143
+#: templates/review-form.php:163
 msgid "Photo (optional)"
 msgstr ""
 
-#: templates/review-form.php:84 templates/review-form.php:103
+#: templates/review-form.php:95 templates/review-form.php:114
 msgid "%d star"
 msgid_plural "%d stars"
 msgstr[0] ""

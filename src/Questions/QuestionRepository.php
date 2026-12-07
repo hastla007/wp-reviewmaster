@@ -97,15 +97,16 @@ class QuestionRepository {
 	/**
 	 * Approved questions of a context (public output).
 	 *
-	 * @param string $type  Context type.
-	 * @param string $id    Context ID.
-	 * @param int    $limit Limit (≤ 50).
+	 * @param string $type   Context type.
+	 * @param string $id     Context ID.
+	 * @param int    $limit  Limit (≤ 51: one page of up to 50 plus one to detect a next page).
+	 * @param int    $offset Offset (pagination, R7-18).
 	 * @return list<array<string, mixed>>
 	 */
-	public function public_for_context( string $type, string $id, int $limit = 20 ): array {
+	public function public_for_context( string $type, string $id, int $limit = 20, int $offset = 0 ): array {
 		global $wpdb;
 		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.DirectDatabaseQuery
-		$rows = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM {$this->table()} WHERE context_type = %s AND context_id = %s AND status = 'approved' ORDER BY created_at DESC, id DESC LIMIT %d", $type, $id, max( 1, min( 50, $limit ) ) ), ARRAY_A );
+		$rows = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM {$this->table()} WHERE context_type = %s AND context_id = %s AND status = 'approved' ORDER BY created_at DESC, id DESC LIMIT %d OFFSET %d", $type, $id, max( 1, min( 51, $limit ) ), max( 0, $offset ) ), ARRAY_A );
 		return is_array( $rows ) ? $rows : array();
 	}
 

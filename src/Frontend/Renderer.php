@@ -660,6 +660,33 @@ class Renderer {
 			}
 		}
 		$photos = ! $items && (bool) $settings->get( 'submissions', 'photos_enabled', false );
+		$limits = FormHandler::text_limits( $settings );
+
+		// R7-17/R7-22: keep the ratings and texts of a multi-product form after an error and mark
+		// the positions the error codes refer to.
+		$item_values = isset( $draft['items'] ) && is_array( $draft['items'] ) ? $draft['items'] : array();
+		foreach ( $items as $index => $item ) {
+			$value       = isset( $item_values[ $item['id'] ] ) && is_array( $item_values[ $item['id'] ] ) ? $item_values[ $item['id'] ] : array();
+			$rating      = (string) ( $value['rating'] ?? '' );
+			$body        = (string) ( $value['body'] ?? '' );
+			$item_errors = array();
+			if ( $value ) {
+				$length = mb_strlen( $body );
+				if ( isset( $errors['item_rating'] ) && '' === $rating ) {
+					$item_errors['rating'] = $errors['item_rating'];
+				}
+				if ( isset( $errors['item_body_short'] ) && $length < $limits[0] ) {
+					$item_errors['body'] = $errors['item_body_short'];
+				} elseif ( isset( $errors['item_body_long'] ) && $length >= $limits[1] ) {
+					$item_errors['body'] = $errors['item_body_long']; // The draft keeps the text cut to the maximum.
+				}
+			}
+			$items[ $index ] += array(
+				'rating' => $rating,
+				'body'   => $body,
+				'errors' => $item_errors,
+			);
+		}
 
 		return TemplateLoader::render(
 			'review-form.php',
@@ -678,6 +705,7 @@ class Renderer {
 					'rc_return'       => self::current_url(),
 				) + $hidden + RequestResponse::hidden_field(),
 				'items'           => $items,
+				'items_marked'    => (bool) array_filter( array_column( $items, 'errors' ) ),
 				'photos'          => $photos,
 				'photo_max_kb'    => (int) $settings->get( 'submissions', 'photo_max_kb', 2048 ),
 				'nonce_action'    => FormHandler::NONCE_ACTION,
@@ -692,8 +720,8 @@ class Renderer {
 				'submit_label'    => PublicTexts::get( $settings, 'submissions', 'submit_label' ),
 				'verification'    => $this->verification_notice( 'form' ),
 				'privacy_notice'  => (string) $settings->get( 'privacy', 'privacy_notice', '' ),
-				'min_length'      => FormHandler::text_limits( $settings )[0],
-				'max_length'      => FormHandler::text_limits( $settings )[1],
+				'min_length'      => $limits[0],
+				'max_length'      => $limits[1],
 				'success'         => $state['success'],
 				'errors'          => $errors,
 				'pow'             => PowCaptcha::field(

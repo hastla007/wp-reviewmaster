@@ -282,7 +282,7 @@ class FormHandler {
 		$photo = null;
 		$file  = isset( $files['rc_photo'] ) && is_array( $files['rc_photo'] ) ? $files['rc_photo'] : null;
 		if ( $replay_only ) {
-			$existing = $errors ? null : $this->find_replay( $settings, $post, $multi, $type, $cid, $rating, $title, $body, $email, $file );
+			$existing = $errors ? null : $this->find_replay( $settings, $post, $multi, $type, $cid, $rating, $title, $body, $email, $file, $proofs[ $cid ] ?? null );
 			if ( null !== $existing ) {
 				return $success( $existing, ReviewStatus::APPROVED === $existing->status ) + array( 'reviews' => array( $existing ) );
 			}
@@ -309,6 +309,8 @@ class FormHandler {
 					'title'  => mb_substr( $title, 0, 150 ),
 					'body'   => mb_substr( $body, 0, $max ),
 					'name'   => mb_substr( $name, 0, 100 ),
+					// R7-17: ratings and texts of a multi-product form (signed IDs only, bounded).
+					'items'  => null === $multi ? array() : self::draft_items( $post['rc_items'] ?? null, $multi, $max ),
 				)
 			);
 		}
@@ -328,12 +330,18 @@ class FormHandler {
 		foreach ( $targets as $target_id => $item ) {
 			$target_id = (string) $target_id;
 			$review    = $this->build_review( $settings, $item['rating'], $title, $item['body'], $name, $email, $consent, $type, $target_id );
+			$proof_key = null;
 			if ( isset( $proofs[ $target_id ] ) && null !== $proofs[ $target_id ]['level'] ) {
 				// Level confirmed by a trusted source (SET-RC-32, RC-041) – never by the visitor's input.
 				$review->verification                = $proofs[ $target_id ]['level'];
 				$review->meta['verification_source'] = $proofs[ $target_id ]['source'];
+				$proof_key                           = self::proof_key( $proofs[ $target_id ], $type, $target_id );
 			}
-			if ( $unique && '' !== $target_id ) {
+			if ( null !== $proof_key ) {
+				// R7-03: one review per order line item (proof reference) and context, whatever name
+				// or e-mail address is entered; the UNIQUE key rejects a second one as a duplicate.
+				$review->submission_key = $proof_key;
+			} elseif ( $unique && '' !== $target_id ) {
 				$review->submission_key = self::submission_key( $email, $type, $target_id );
 			} elseif ( null === $multi ) {
 				// Double click / resent POST (review P2): the same rendered form with the same content
@@ -356,7 +364,10 @@ class FormHandler {
 				$saved[] = $inserted;
 			} catch ( \Throwable $e ) {
 				$existing = null !== $review->submission_key ? $this->plugin->reviews()->find_by_submission_key( $review->submission_key ) : null;
-				if ( null !== $existing && null === $multi && ! ( $unique && '' !== $target_id ) ) {
+				$replay   = null !== $proof_key
+					? self::same_submission( $existing, $item['rating'], $title, $item['body'], $email )
+					: ! ( $unique && '' !== $target_id );
+				if ( null !== $existing && null === $multi && $replay ) {
 					// Replay of a stored submission: answer like the first request, store and notify nothing.
 					return $success( $existing, ReviewStatus::APPROVED === $existing->status ) + array( 'reviews' => array( $existing ) );
 				}
@@ -559,20 +570,60 @@ class FormHandler {
 	}
 
 	/**
+	 * Uniqueness key of a confirmed purchase proof (R7-03): one review per proof reference (order
+	 * line item, customer account or invitation) and context. Null when the proof names nothing.
+	 * HMAC: neither the order nor the customer is derivable from it.
+	 *
+	 * @param array<string, mixed> $proof Result of PurchaseGate::check().
+	 * @param string               $type  Context type.
+	 * @param string               $cid   Context ID.
+	 */
+	public static function proof_key( array $proof, string $type, string $cid ): ?string {
+		$reference = (string) ( $proof['reference'] ?? '' );
+		if ( '' === $reference ) {
+			return null;
+		}
+		return hash_hmac( 'sha1', 'proof|' . (string) ( $proof['source'] ?? '' ) . '|' . $reference . '|' . $type . '|' . $cid, wp_salt( 'auth' ) );
+	}
+
+	/**
+	 * Whether a stored review is the same submission again (resent form), not a second review.
+	 *
+	 * @param Review|null $existing Stored review.
+	 * @param string      $rating   Rating as posted.
+	 * @param string      $title    Title.
+	 * @param string      $body     Text.
+	 * @param string      $email    E-mail.
+	 */
+	private static function same_submission( ?Review $existing, string $rating, string $title, string $body, string $email ): bool {
+		return null !== $existing
+			&& (float) $rating === (float) $existing->rating_value
+			&& $title === $existing->title
+			&& $body === $existing->body
+			&& strtolower( trim( $email ) ) === strtolower( trim( (string) $existing->author_email ) );
+	}
+
+	/**
 	 * The stored review of a resent single-context submission (same form, same content), or null.
 	 *
 	 * @param \ReviewCaptain\Settings\Settings $settings Settings.
-	 * @param array<string, mixed>      $post     Unslashed POST data.
-	 * @param list<string>|null         $multi    Multi-product context IDs.
-	 * @param string                    $type     Context type.
-	 * @param string                    $cid      Context ID.
-	 * @param string                    $rating   Rating as posted.
-	 * @param string                    $title    Title.
-	 * @param string                    $body     Text.
-	 * @param string                    $email    Email address.
-	 * @param array<string, mixed>|null $file     Photo upload.
+	 * @param array<string, mixed>             $post     Unslashed POST data.
+	 * @param list<string>|null                $multi    Multi-product context IDs.
+	 * @param string                           $type     Context type.
+	 * @param string                           $cid      Context ID.
+	 * @param string                           $rating   Rating as posted.
+	 * @param string                           $title    Title.
+	 * @param string                           $body     Text.
+	 * @param string                           $email    Email address.
+	 * @param array<string, mixed>|null        $file     Photo upload.
+	 * @param array|null                       $proof    Confirmed purchase proof of the context (R7-03).
 	 */
-	private function find_replay( \ReviewCaptain\Settings\Settings $settings, array $post, ?array $multi, string $type, string $cid, string $rating, string $title, string $body, string $email, ?array $file ): ?Review {
+	private function find_replay( \ReviewCaptain\Settings\Settings $settings, array $post, ?array $multi, string $type, string $cid, string $rating, string $title, string $body, string $email, ?array $file, ?array $proof = null ): ?Review {
+		$proof_key = null === $multi && null !== $proof && null !== ( $proof['level'] ?? null ) ? self::proof_key( $proof, $type, $cid ) : null;
+		if ( null !== $proof_key ) {
+			$existing = $this->plugin->reviews()->find_by_submission_key( $proof_key );
+			return self::same_submission( $existing, $rating, $title, $body, $email ) ? $existing : null;
+		}
 		if ( null !== $multi || ( $settings->get( 'submissions', 'multi_product_enabled', false ) && '' !== $type && '' !== $cid ) ) {
 			return null;
 		}
@@ -649,7 +700,7 @@ class FormHandler {
 	 * Messages/draft for a rendered form instance (from the redirect query).
 	 *
 	 * @param int $number Form instance number.
-	 * @return array{success: string, errors: list<string>, draft: array<string, string>}
+	 * @return array{success: string, errors: list<string>, draft: array<string, mixed>}
 	 */
 	public static function request_state( int $number ): array {
 		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- display only.
@@ -675,11 +726,47 @@ class FormHandler {
 			$token = preg_replace( '/[^a-z0-9]/', '', (string) wp_unslash( $_GET['rc_draft'] ) );
 			$draft = '' !== $token ? get_transient( 'review_captain_draft_' . $token ) : false;
 			if ( is_array( $draft ) ) {
-				$state['draft'] = array_map( 'strval', array_intersect_key( $draft, array_flip( array( 'rating', 'title', 'body', 'name' ) ) ) );
+				$state['draft'] = array_map( 'strval', array_intersect_key( array_filter( $draft, 'is_scalar' ), array_flip( array( 'rating', 'title', 'body', 'name' ) ) ) );
+				if ( isset( $draft['items'] ) && is_array( $draft['items'] ) ) {
+					$state['draft']['items'] = self::draft_items( $draft['items'], array_slice( array_map( 'strval', array_keys( $draft['items'] ) ), 0, self::max_items() ), self::text_limits( Plugin::instance()->settings() )[1] );
+				}
 			}
 		}
 		// phpcs:enable
 		return $state;
+	}
+
+	/**
+	 * Draft values of a multi-product form (R7-17): per signed context ID the rating (1–5 or '')
+	 * and the text (cut to the maximum length). Unknown IDs and empty positions are dropped.
+	 *
+	 * @param mixed    $raw Posted rc_items (or a stored draft).
+	 * @param string[] $ids Allowed context IDs.
+	 * @param int      $max Maximum text length.
+	 * @return array<string, array{rating: string, body: string}>
+	 */
+	public static function draft_items( $raw, array $ids, int $max ): array {
+		$out = array();
+		if ( ! is_array( $raw ) ) {
+			return $out;
+		}
+		foreach ( $ids as $id ) {
+			$item = isset( $raw[ $id ] ) && is_array( $raw[ $id ] ) ? $raw[ $id ] : array();
+			if ( '' === $id || ! preg_match( '/^[A-Za-z0-9_.:-]{1,64}$/', $id ) ) {
+				continue;
+			}
+			$rating = is_scalar( $item['rating'] ?? null ) ? (string) $item['rating'] : '';
+			$body   = is_scalar( $item['body'] ?? null ) ? sanitize_textarea_field( (string) $item['body'] ) : '';
+			$rating = in_array( $rating, array( '1', '2', '3', '4', '5' ), true ) ? $rating : '';
+			if ( '' === $rating && '' === trim( $body ) ) {
+				continue;
+			}
+			$out[ $id ] = array(
+				'rating' => $rating,
+				'body'   => mb_substr( $body, 0, max( 1, $max ) ),
+			);
+		}
+		return $out;
 	}
 
 	/**

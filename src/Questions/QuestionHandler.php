@@ -37,6 +37,21 @@ class QuestionHandler {
 	public const MAX_LENGTH = 1000;
 
 	/**
+	 * Query parameter of the question list page (R7-18; separate from the review list's rc_page).
+	 */
+	public const PAGE_PARAM = 'rc_qa_page';
+
+	/**
+	 * Field of each error code (R7-18): the form marks the field and shows the message there.
+	 */
+	public const ERROR_FIELDS = array(
+		'question' => 'question',
+		'name'     => 'name',
+		'email'    => 'email',
+		'consent'  => 'consent',
+	);
+
+	/**
 	 * Instance counter.
 	 */
 	private int $instances = 0;
@@ -77,13 +92,20 @@ class QuestionHandler {
 		$settings = $this->plugin->settings();
 		$fallback = home_url( '/' );
 		$return   = isset( $post['rc_return'] ) ? wp_validate_redirect( esc_url_raw( (string) $post['rc_return'] ), $fallback ) : $fallback;
-		$return   = remove_query_arg( array( 'rc_question', 'rc_question_error' ), (string) strtok( (string) $return, '#' ) );
-		$out      = static function ( bool $ok, array $errors = array(), ?array $question = null ) use ( $return ): array {
+		$return   = remove_query_arg( array( 'rc_question', 'rc_question_error', 'rc_question_draft' ), (string) strtok( (string) $return, '#' ) );
+		$out      = static function ( bool $ok, array $errors = array(), ?array $question = null, array $draft = array() ) use ( $return ): array {
+			$args = array( 'rc_question_error' => implode( ',', $errors ) );
+			if ( $draft ) {
+				// R7-18: keep the entries after a validation error (no e-mail, short-lived).
+				$token = preg_replace( '/[^a-z0-9]/', '', strtolower( wp_generate_password( 20, false, false ) ) );
+				set_transient( 'review_captain_qdraft_' . $token, $draft, FormHandler::DRAFT_TTL );
+				$args['rc_question_draft'] = $token;
+			}
 			return array(
 				'ok'       => $ok,
 				'errors'   => $errors,
 				'question' => $question,
-				'redirect' => $ok ? add_query_arg( 'rc_question', '1', $return ) . '#rc-qa' : add_query_arg( 'rc_question_error', implode( ',', $errors ), $return ) . '#rc-qa-errors',
+				'redirect' => $ok ? add_query_arg( 'rc_question', '1', $return ) . '#rc-qa' : add_query_arg( $args, $return ) . '#rc-qa-errors',
 			);
 		};
 
@@ -106,7 +128,10 @@ class QuestionHandler {
 			return $out( false, array( 'context' ) );
 		}
 		$limiter = new RateLimiter( 'question' );
-		if ( $limiter->count() >= (int) $settings->get( 'submissions', 'rate_limit_per_hour', 5 ) ) {
+		$fails   = new RateLimiter( 'qfails' );
+		$limit   = (int) $settings->get( 'submissions', 'rate_limit_per_hour', 5 );
+		// Failed validations (which store a short-lived draft) are limited like the review form.
+		if ( $limiter->count() >= $limit || $fails->count() >= 3 * $limit ) {
 			return $out( false, array( 'rate_limited' ) );
 		}
 		// Proof-of-work only after the cheap context and rate checks (P4-9).
@@ -135,7 +160,16 @@ class QuestionHandler {
 			$errors[] = 'consent';
 		}
 		if ( $errors ) {
-			return $out( false, $errors );
+			$fails->hit();
+			return $out(
+				false,
+				$errors,
+				null,
+				array(
+					'question' => mb_substr( $question, 0, self::MAX_LENGTH ),
+					'name'     => mb_substr( $name, 0, 100 ),
+				)
+			);
 		}
 		// Double click / resent POST (review P2): the same rendered form with the same content gets
 		// the same ID, the UNIQUE uuid key stores it once.
@@ -205,21 +239,43 @@ class QuestionHandler {
 		}
 		++$this->instances;
 		$errors = array();
+		$draft  = array(
+			'question' => '',
+			'name'     => '',
+		);
 		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- display only.
 		if ( 1 === $this->instances && isset( $_GET['rc_question_error'] ) ) {
 			$codes  = explode( ',', sanitize_text_field( wp_unslash( (string) $_GET['rc_question_error'] ) ) );
-			$errors = array_values( array_intersect_key( self::error_messages(), array_flip( $codes ) ) );
+			$errors = array_intersect_key( self::error_messages(), array_flip( $codes ) );
+		}
+		if ( 1 === $this->instances && isset( $_GET['rc_question_draft'] ) ) {
+			$token  = preg_replace( '/[^a-z0-9]/', '', sanitize_key( wp_unslash( (string) $_GET['rc_question_draft'] ) ) );
+			$stored = '' !== $token ? get_transient( 'review_captain_qdraft_' . $token ) : false;
+			if ( is_array( $stored ) ) {
+				$draft = array(
+					'question' => is_scalar( $stored['question'] ?? null ) ? (string) $stored['question'] : '',
+					'name'     => is_scalar( $stored['name'] ?? null ) ? (string) $stored['name'] : '',
+				);
+			}
 		}
 		$success = 1 === $this->instances && isset( $_GET['rc_question'] ) ? __( 'Thank you! Your question will be published after moderation.', 'review-captain' ) : '';
+		$raw     = isset( $_GET[ self::PAGE_PARAM ] ) ? sanitize_text_field( wp_unslash( (string) $_GET[ self::PAGE_PARAM ] ) ) : '';
 		// phpcs:enable
+		$page  = ctype_digit( $raw ) && (int) $raw >= 2 && (int) $raw <= 1000 ? (int) $raw : 1;
+		$limit = $d->limit > 0 ? min( 50, $d->limit ) : 10;
+		$rows  = $this->repository()->public_for_context( $d->context_type, $d->context_id, $limit + 1, ( $page - 1 ) * $limit );
 		$items = array();
-		foreach ( $this->repository()->public_for_context( $d->context_type, $d->context_id, $d->limit > 0 ? max( $d->limit, 10 ) : 10 ) as $row ) {
+		foreach ( array_slice( $rows, 0, $limit ) as $row ) {
 			$items[] = array(
 				'question' => (string) $row['question'],
 				'author'   => (string) $row['author_name'],
 				'answer'   => null !== $row['answer'] ? (string) $row['answer'] : '',
 			);
 		}
+		// R7-18: older questions stay reachable (one more row fetched tells whether there are more).
+		$base = remove_query_arg( array( self::PAGE_PARAM, 'rc_question', 'rc_question_error', 'rc_question_draft' ), Renderer::current_url() );
+		$prev = $page > 1 ? ( 2 === $page ? $base : add_query_arg( self::PAGE_PARAM, $page - 1, $base ) ) : '';
+		$next = count( $rows ) > $limit ? add_query_arg( self::PAGE_PARAM, $page + 1, $base ) : '';
 		if ( $settings->get( 'display', 'load_css', true ) ) {
 			wp_enqueue_style( 'review-captain-frontend' );
 		}
@@ -228,7 +284,11 @@ class QuestionHandler {
 			array(
 				'id'              => 'rc-qa' . ( $this->instances > 1 ? '-' . $this->instances : '' ),
 				'items'           => $items,
+				'prev_url'        => $prev,
+				'next_url'        => $next,
 				'errors'          => $errors,
+				'error_fields'    => self::ERROR_FIELDS,
+				'values'          => $draft,
 				'success'         => $success,
 				'action'          => admin_url( 'admin-post.php' ),
 				'hidden'          => array(

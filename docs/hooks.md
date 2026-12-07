@@ -10,7 +10,7 @@ Anzahl: 66 Aufrufstellen, 63 Hooks.
 |---|---|---|---|
 | `review_captain_allow_min_rating` | filter | `bool $allowed` – Value of display.allow_min_rating | `src/Widgets/WidgetDefinition.php:296` |
 | `review_captain_audit_allowed_keys` | filter | `self::ALLOWED_KEYS` | `src/Audit/AuditLog.php:89` |
-| `review_captain_blocked_email_domains` | filter | `list<string> $domains` – Domains | `src/Frontend/FormHandler.php:482` |
+| `review_captain_blocked_email_domains` | filter | `list<string> $domains` – Domains | `src/Frontend/FormHandler.php:493` |
 | `review_captain_budget_warning` | action | `string $scope` – Scope<br>`int $used` – Used units<br>`int $limit` – Limit | `src/Jobs/Budget.php:89` |
 | `review_captain_connector_runtime_v1` | filter | `bool $enabled` – Default false<br>`string $key` – Connector key | `src/Connectors/Registry.php:223` |
 | `review_captain_connectors_v1` | action | `Registry $registry` – Registry | `src/Connectors/Registry.php:82` |
@@ -18,14 +18,14 @@ Anzahl: 66 Aufrufstellen, 63 Hooks.
 | `review_captain_debug_log_line` | filter | `string $line` – Line without personal data | `src/Jobs/Runner.php:424` |
 | `review_captain_diagnostics_sections` | filter | `array()` | `src/Admin/DiagnosticsPage.php:239` |
 | `review_captain_embed_hosts` | filter | `list<string> $hosts` – Hosts | `src/Security/EmbedPolicy.php:48` |
-| `review_captain_form_max_items` | filter | `int $max` – Maximum | `src/Frontend/FormHandler.php:534` |
-| `review_captain_form_min_seconds` | filter | `int $value` – Seconds from the setting | `src/Frontend/FormHandler.php:547` |
+| `review_captain_form_max_items` | filter | `int $max` – Maximum | `src/Frontend/FormHandler.php:545` |
+| `review_captain_form_min_seconds` | filter | `int $value` – Seconds from the setting | `src/Frontend/FormHandler.php:558` |
 | `review_captain_installed` | action | `int $from` – Previous schema version<br>`int $to` – New schema version | `src/Install/Installer.php:117` |
 | `review_captain_instance_confirmed` | action | `bool $is_copy` – Copy | `src/Maintenance/Reconciler.php:230` |
 | `review_captain_loaded` | action | `Plugin $plugin` – Plugin instance | `src/Plugin.php:132` |
 | `review_captain_max_feedback_links` | filter | `int $max` – Maximum | `src/Feedback/CampaignStore.php:53` |
 | `review_captain_max_tags` | filter | `int $max` – Maximum | `src/Moderation/TagStore.php:39` |
-| `review_captain_moderation_url` | filter | `string $url` – URL<br>`Review $review` – Review | `src/Frontend/FormHandler.php:862` |
+| `review_captain_moderation_url` | filter | `string $url` – URL<br>`Review $review` – Review | `src/Frontend/FormHandler.php:949` |
 | `review_captain_moderation_url` | filter | `string $url` – URL (review list filtered to open reports)<br>`\ReviewCaptain\Domain\Review $review` – Reported review | `src/Moderation/ReportHandler.php:122` |
 | `review_captain_notification` | filter | `array{to: list<string>, subject: string, body: string} $mail` – Mail<br>`string $event` – review\|report\|question<br>`array<string, mixed> $context` – Context (no personal data) | `src/Moderation/Notifier.php:101` |
 | `review_captain_notify_recipients` | filter | `list<string> $list` – Addresses<br>`string $event` – review\|report\|question | `src/Moderation/Notifier.php:68` |
@@ -40,7 +40,7 @@ Anzahl: 66 Aufrufstellen, 63 Hooks.
 | `review_captain_providers_v1` | action | `ProviderRegistry $registry` – Registry | `src/Providers/ProviderRegistry.php:65` |
 | `review_captain_public_text` | filter | `string $text` – Text (setting or translated default)<br>`string $id` – "tab.key", e.g. "submissions.consent_text" or "display.label_unverified" | `src/Frontend/PublicTexts.php:78` |
 | `review_captain_public_text` | filter | `string $text` – Text (setting or translated default, placeholders not yet replaced)<br>`string $id` – "display.filter_notice" | `src/Frontend/Renderer.php:560` |
-| `review_captain_purchase_proof` | filter | `array\|null $proof` – Proof found so far (WooCommerce), null = none<br>`array $context` – context_type, context_id, user_id (0 = guest), invite (token or ''), max_age_days (0 = unlimited) | `src/Frontend/PurchaseGate.php:104` |
+| `review_captain_purchase_proof` | filter | `array\|null $proof` – Proof found so far (WooCommerce), null = none<br>`array $context` – context_type, context_id, user_id (0 = guest), invite (token or ''), max_age_days (0 = unlimited) | `src/Frontend/PurchaseGate.php:109` |
 | `review_captain_reconcile_report` | filter | `array $report` – Report<br>`bool $fix` – Whether fixes may be applied<br>`string $mode` – Mode | `src/Maintenance/Reconciler.php:172` |
 | `review_captain_removed_review_behavior` | filter | `string $value` – 'hide'\|'tombstone' | `src/Providers/SyncService.php:55` |
 | `review_captain_report_reasons` | filter | `list<string> $reasons` – Reason codes | `src/Moderation/ReportStore.php:52` |
@@ -65,8 +65,8 @@ Anzahl: 66 Aufrufstellen, 63 Hooks.
 | `review_captain_show_pro_info` | filter | `bool $show` – Default: setting general.show_pro_hints (on); the Pro add-on returns | `src/Admin/DashboardPage.php:222` |
 | `review_captain_side_effect_free_job_prefixes` | filter | `self::SIDE_EFFECT_FREE_PREFIXES` | `src/Jobs/Runner.php:235` |
 | `review_captain_spam_checks_v1` | filter | `list<string> $reasons` – Reasons found so far (empty)<br>`array<string, mixed> $context` – Keys: form (review\|report\|question), provider (none\|pow), post (unslashed POST data) | `src/Security/PowCaptcha.php:238` |
-| `review_captain_submission_hold_reasons` | filter | `list<string> $reasons` – Reasons found by the settings<br>`Review $review` – Review (not yet stored) | `src/Frontend/FormHandler.php:461` |
-| `review_captain_submission_incentivised` | filter | `bool $incentivised` – Default false<br>`Review $review` – Review (not yet stored) | `src/Frontend/FormHandler.php:429` |
+| `review_captain_submission_hold_reasons` | filter | `list<string> $reasons` – Reasons found by the settings<br>`Review $review` – Review (not yet stored) | `src/Frontend/FormHandler.php:472` |
+| `review_captain_submission_incentivised` | filter | `bool $incentivised` – Default false<br>`Review $review` – Review (not yet stored) | `src/Frontend/FormHandler.php:440` |
 | `review_captain_sync_initial_status` | filter | `ReviewStatus $status` – Status (pending by default) | `src/Providers/SyncService.php:155` |
 | `review_captain_template` | filter | `string $file` – Absolute path<br>`string $name` – Template name | `src/Frontend/TemplateLoader.php:45` |
 | `review_captain_trusted_proxies` | filter | `list<string> $proxies` – Proxy addresses | `src/Security/RateLimiter.php:58` |
