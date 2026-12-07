@@ -135,6 +135,20 @@ final class PhotoReviewTest extends M7TestCase {
 		$this->assertSame( 0, $this->rows( 'review_media' ) );
 	}
 
+	public function test_photo_error_is_shown_at_the_photo_field(): void {
+		$this->enable( array( 'submissions' => array( 'photos_enabled' => true ) ) );
+		$res = $this->submit( $this->upload( 'text' ) );
+		parse_str( (string) parse_url( strtok( $res['redirect'], '#' ), PHP_URL_QUERY ), $query );
+		$_GET = $query;
+		$html = $this->module->shortcode_form( array( 'v' => '1' ) );
+		$this->assertStringContainsString( 'aria-describedby="rc-form-1-photo-hint rc-form-1-photo-error" aria-invalid="true"', $html );
+		$this->assertStringContainsString( 'id="rc-form-1-photo-error"', $html );
+
+		$_GET = array();
+		$html = $this->module->shortcode_form( array( 'v' => '1' ) );
+		$this->assertStringContainsString( 'aria-describedby="rc-form-2-photo-hint" aria-invalid="false"', $html );
+	}
+
 	public function test_photo_is_ignored_while_disabled_and_no_file_is_fine(): void {
 		$res = $this->submit( $this->upload() );
 		$this->assertTrue( $res['ok'] );

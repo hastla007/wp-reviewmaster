@@ -2023,8 +2023,8 @@ msgid "Accent colour"
 msgstr "Akzentfarbe"
 
 #: src/Admin/SettingsFields.php:107
-msgid "For buttons, links and focus outlines. Hex colour value; empty = theme colour."
-msgstr "Für Schaltflächen, Links und Fokusrahmen. Hex-Farbwert; leer = Theme-Farbe."
+msgid "For buttons, links and focus outlines. Hex colour value; empty = theme colour. On a light colour the button text switches to dark automatically. Make sure the contrast of links against the background is sufficient."
+msgstr "Für Schaltflächen, Links und Fokusrahmen. Hex-Farbwert; leer = Theme-Farbe. Auf einer hellen Farbe wechselt die Schrift der Schaltflächen automatisch auf dunkel. Achten Sie auf ausreichenden Kontrast der Links zum Hintergrund."
 
 #: src/Admin/SettingsFields.php:108
 msgid "Show rating as"
@@ -5441,3 +5441,9 @@ msgid "Removed the scheduled events on %d site."
 msgid_plural "Removed the scheduled events on %d sites."
 msgstr[0] "Geplante Ereignisse auf %d Site entfernt."
 msgstr[1] "Geplante Ereignisse auf %d Sites entfernt."
+
+msgid "More questions"
+msgstr "Weitere Fragen"
+
+msgid "Newer questions"
+msgstr "Neuere Fragen"

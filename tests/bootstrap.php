@@ -59,6 +59,8 @@ final class RC_Test_State {
 	public static array $nonces_valid = array();
 	public static bool $is_admin = false;
 	public static int $queried_id = 0;
+	/** @var array<string, mixed> Global styles settings (theme.json) for wp_get_global_settings(). */
+	public static array $global_settings = array();
 	/** Multisite stand-in: current site and the options of the other sites (switch_to_blog). */
 	public static int $blog_id = 1;
 	public static array $blog_stack = array();
@@ -94,8 +96,13 @@ final class RC_Test_State {
 		self::$roles        = array( 'administrator' => array(), 'editor' => array(), 'author' => array() );
 		self::$is_admin     = false;
 		self::$queried_id   = 0;
+		self::$global_settings = array();
 	}
 }
+
+// ---------------------------------------------------------------------------
+// Global styles (theme.json).
+function wp_get_global_settings( $path = array(), $context = array() ) { $data = RC_Test_State::$global_settings; foreach ( (array) $path as $key ) { if ( ! is_array( $data ) || ! array_key_exists( $key, $data ) ) { return null; } $data = $data[ $key ]; } return $data; }
 
 // ---------------------------------------------------------------------------
 // Options & transients.

@@ -24,7 +24,10 @@ use ReviewCaptain\Plugin;
  *   Review Captain Pro (token in `rc_invite`, carried by the form) or an event/booking connector.
  *
  * `submissions.purchase_max_age_days` (0 = unlimited) limits the age of the confirmed purchase; a
- * proof without date cannot satisfy a limit. A refused check never stores anything: the form shows
+ * proof without date cannot satisfy a limit. A confirmed proof counts once per order line item
+ * (owner decision R7-03, 07.12.2026): its `reference` (WooCommerce: order and line item; a filter
+ * source names its own, otherwise the customer account or the invitation token) binds the
+ * submission key, so a second review on the same proof is rejected as a duplicate. A refused check never stores anything: the form shows
  * a message instead (renderer) and the handler rejects with the same code (no silent drop).
  * Automatic approval rules are not part of the core (Pro, SET-RC-35).
  */
@@ -82,7 +85,7 @@ final class PurchaseGate {
 	 * @param string $type   Context type ('' = none).
 	 * @param string $cid    Context ID ('' = none).
 	 * @param string $invite Invitation token ('' = none).
-	 * @return array{ok: bool, code: string, level: ?Verification, source: string}
+	 * @return array{ok: bool, code: string, level: ?Verification, source: string, reference: string}
 	 */
 	public function check( string $type, string $cid, string $invite = '' ): array {
 		$user_id = is_user_logged_in() ? (int) get_current_user_id() : 0;
@@ -96,7 +99,9 @@ final class PurchaseGate {
 		 * answer (order system, booking system, the invitation link of Review Captain Pro).
 		 *
 		 * Proof shape: level (purchase_verified|attendance_confirmed), confirmed_at (Unix time, needed
-		 * when an age limit is set), source (key, e.g. "invitation"). Any other level is refused.
+		 * when an age limit is set), source (key, e.g. "invitation"), reference (optional: the order
+		 * line item or booking the proof stands for, [A-Za-z0-9_.:-], max. 191 characters; one review
+		 * per reference and context). Any other level is refused.
 		 *
 		 * @param array|null $proof   Proof found so far (WooCommerce), null = none.
 		 * @param array      $context context_type, context_id, user_id (0 = guest), invite (token or ''), max_age_days (0 = unlimited).
@@ -125,15 +130,35 @@ final class PurchaseGate {
 				return self::result( false, 'purchase_too_old' );
 			}
 		}
-		return self::result( true, '', $level, sanitize_key( (string) ( $proof['source'] ?? 'filter' ) ) );
+		return self::result( true, '', $level, sanitize_key( (string) ( $proof['source'] ?? 'filter' ) ), self::reference( $proof, $user_id, $invite ) );
 	}
 
 	/**
-	 * Latest paid WooCommerce order of a customer containing the product.
+	 * What a confirmed proof stands for (R7-03): the reference given by the source, otherwise the
+	 * customer account, otherwise the invitation token; '' when nothing identifies the buyer.
+	 *
+	 * @param array<string, mixed> $proof   Proof.
+	 * @param int                  $user_id Customer (0 = guest).
+	 * @param string               $invite  Invitation token ('' = none).
+	 */
+	private static function reference( array $proof, int $user_id, string $invite ): string {
+		$raw = isset( $proof['reference'] ) && is_scalar( $proof['reference'] ) ? trim( (string) $proof['reference'] ) : '';
+		if ( '' !== $raw && preg_match( '/^[A-Za-z0-9_.:-]{1,191}$/', $raw ) ) {
+			return 'ref:' . $raw;
+		}
+		if ( $user_id > 0 ) {
+			return 'user:' . $user_id;
+		}
+		return '' !== $invite ? 'invite:' . $invite : '';
+	}
+
+	/**
+	 * Latest paid WooCommerce order of a customer containing the product. The reference names the
+	 * order line item (R7-03), so a later order of the same product allows one more review.
 	 *
 	 * @param int $user_id    Customer (WordPress user ID).
 	 * @param int $product_id Product or variation ID.
-	 * @return array{level: string, confirmed_at: ?int, source: string}|null
+	 * @return array{level: string, confirmed_at: ?int, source: string, reference?: string}|null
 	 */
 	public static function woocommerce_proof( int $user_id, int $product_id ): ?array {
 		if ( $user_id <= 0 || $product_id <= 0 || ! function_exists( 'wc_get_orders' ) ) {
@@ -166,11 +191,17 @@ final class PurchaseGate {
 				if ( ! $date && method_exists( $order, 'get_date_created' ) ) {
 					$date = $order->get_date_created();
 				}
-				return array(
+				$proof    = array(
 					'level'        => Verification::PURCHASE_VERIFIED->value,
 					'confirmed_at' => $date instanceof \DateTimeInterface ? $date->getTimestamp() : null,
 					'source'       => 'woocommerce',
 				);
+				$order_id = method_exists( $order, 'get_id' ) ? (int) $order->get_id() : 0;
+				$item_id  = method_exists( $item, 'get_id' ) ? (int) $item->get_id() : 0;
+				if ( $order_id > 0 ) {
+					$proof['reference'] = 'wc-order:' . $order_id . ':' . $item_id;
+				}
+				return $proof;
 			}
 		}
 		return null;
@@ -182,15 +213,17 @@ final class PurchaseGate {
 	 * @param bool              $ok     Allowed.
 	 * @param string            $code   Error code ('' when allowed).
 	 * @param Verification|null $level  Confirmed level.
-	 * @param string            $source Source key.
-	 * @return array{ok: bool, code: string, level: ?Verification, source: string}
+	 * @param string            $source    Source key.
+	 * @param string            $reference What the proof stands for ('' = unknown).
+	 * @return array{ok: bool, code: string, level: ?Verification, source: string, reference: string}
 	 */
-	private static function result( bool $ok, string $code, ?Verification $level = null, string $source = '' ): array {
+	private static function result( bool $ok, string $code, ?Verification $level = null, string $source = '', string $reference = '' ): array {
 		return array(
-			'ok'     => $ok,
-			'code'   => $code,
-			'level'  => $level,
-			'source' => $source,
+			'ok'        => $ok,
+			'code'      => $code,
+			'level'     => $level,
+			'source'    => $source,
+			'reference' => $reference,
 		);
 	}
 }

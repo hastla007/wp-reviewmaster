@@ -187,6 +187,8 @@ Die Feldnamen, die Aktion und die Nonce unten sind die des Codes (`src/Frontend/
 
 Theme-Vorlage `review-captain/review-form.php` im (Child-)Theme oder Filter `review_captain_template` (`$file`, `$name`). Die Vorlage erhält die Daten in `$rc` (u. a. `hidden`, `nonce_action`, `nonce_name`, `honeypot_name`, `values`, `errors`, `items`, `photos`, `pow`) und muss alle Felder aus `$rc['hidden']` sowie Nonce, Honeypot und `$rc['pow']` unverändert ausgeben; nur dann nimmt `FormHandler` die Einreichung an.
 
+`limit` (1–50, Standard 10) gilt je Seite; ältere Fragen erreicht der Link „More questions“ (Query-Parameter `rc_qa_page`, unabhängig von `rc_page`). Nach einem Validierungsfehler bleiben Frage und Name per Entwurf (`rc_question_draft`, 10 Minuten, ohne E-Mail) erhalten; die betroffenen Felder tragen `aria-invalid`/`aria-describedby` und eine eigene Meldung (R7-18).
+
 ### Felder
 
 | Feld (`name`) | Typ | Pflicht | Regel |
