@@ -29,19 +29,22 @@ Die Kennungen und Tabs der Tabelle sind Vertrag mit Review Captain Pro (`CoreBri
 | `requests.send_window` (`SEND_WINDOW`) | requests | Versandzeiten | Pro-Felder `send_window_start`, `send_window_end` |
 | `requests.limits` (`LIMITS`) | requests | Grenzen | Pro-Felder `daily_limit`, `cooldown_days`, `retention_days` |
 | `requests.reminders` (`REMINDERS`) | requests | Erinnerungen | Pro-Felder `reminders_enabled`, `max_reminders` |
-| `sources.platform_import` (`PLATFORM`) | sources | Automatischer Abgleich | Pro entfernt die Zeile, solange der Plattform-Abgleich aktiv ist |
-| `display.advanced_widgets` (`WIDGETS`) | display | Weitere Widgets | Pro entfernt die Zeile, solange die erweiterten Widgets aktiv sind |
-| `general.reports` (`REPORTS`) | general | Auswertungen | Pro entfernt die Zeile, solange die Auswertungen aktiv sind |
+| `sources.platform_import` (`PLATFORM`) | sources | Automatischer Abgleich | Pro-Felder `sync_interval_hours_<plattform>`, `full_sync_days_<plattform>` (solange der Plattform-Abgleich aktiv ist; Pro blendet die Zeile zusätzlich über `review_captain_settings_hints` aus) |
+| `display.advanced_widgets` (`WIDGETS`) | display | Weitere Widgets | Pro-Felder `media_max_mb_image`, `media_max_mb_video`, `media_max_mb_audio`, `media_video_enabled` (solange die erweiterten Widgets aktiv sind; Pro blendet die Zeile zusätzlich aus) |
+| `general.reports` (`REPORTS`) | general | Auswertungen | Pro-Felder `analytics_default_days`, `analytics_min_cell_count` (solange die Auswertungen aktiv sind; Pro blendet die Zeile zusätzlich aus) |
 
 ## 2. Matrix je Feld
 
 | Feld | Owner | Ohne Pro | Pro installiert, Funktion nicht lizenziert | Pro + Funktion lizenziert |
 |---|---|---|---|---|
 | `general.*` | Core | bearbeitbar | bearbeitbar | bearbeitbar |
+| `general.analytics_default_days`, `analytics_min_cell_count` | Pro (vom Add-on registriert, `review.analytics`) | nicht vorhanden; graue Zeile `general.reports`; gespeicherte Werte unverändert | wie ohne Pro | bearbeitbar (mit `review_captain_view_reports`) |
 | `sources.*` | Core | bearbeitbar (wirkt für Core-Connectoren) | bearbeitbar | bearbeitbar, wirkt auch für Pro-Provider |
+| `sources.sync_interval_hours_<plattform>`, `full_sync_days_<plattform>` | Pro (vom Add-on registriert, `review.platform_sync`) | nicht vorhanden; graue Zeile `sources.platform_import`; gespeicherte Werte unverändert | wie ohne Pro | bearbeitbar (mit `review_captain_manage_sources`) |
 | `requests.sender_name`, `sender_email`, `send_window_start/end`, `daily_limit`, `cooldown_days`, `reminders_enabled`, `max_reminders`, `mail_footer`, `mail_html`, `retention_days` | Pro (vom Add-on registriert) | nicht vorhanden; graue Hinweiszeilen; gespeicherte Werte unverändert | wie ohne Pro | bearbeitbar (mit `review_captain_manage_requests`; sonst deaktiviert mit neutralem Vermerk) |
 | `submissions.*` | Core | bearbeitbar | bearbeitbar | bearbeitbar |
 | `display.*` | Core | bearbeitbar | bearbeitbar | bearbeitbar |
+| `display.media_max_mb_image`, `media_max_mb_video`, `media_max_mb_audio`, `media_video_enabled` | Pro (vom Add-on registriert, `review.advanced_widgets`) | nicht vorhanden; graue Zeile `display.advanced_widgets`; gespeicherte Werte unverändert | wie ohne Pro | bearbeitbar (mit `review_captain_moderate`) |
 | `privacy.*` | Core | bearbeitbar | bearbeitbar | bearbeitbar |
 | `access.*` | Core | bearbeitbar | bearbeitbar | bearbeitbar |
 | `advanced.*` | Core | bearbeitbar | bearbeitbar | bearbeitbar |
@@ -52,7 +55,7 @@ Die Kennungen und Tabs der Tabelle sind Vertrag mit Review Captain Pro (`CoreBri
 |---|---|---|
 | requests | Testempfänger, Bounce-/Beschwerdeverhalten, Versandweg (SMTP/Dienst) | `review.review_requests` |
 | privacy | Aufbewahrung Einladungs-/Empfängerdaten, Medien-Testimonials | `review.review_requests` / OFFEN (Testimonials-Entitlement nicht im Katalogvorschlag) |
-| sources | Standard-Sync-Intervall neuer Profile | `review.platform_sync` |
+| sources | Standard-Sync-Intervall neuer Profile (je Plattform umgesetzt als `sync_interval_hours_*`/`full_sync_days_*`, siehe §2) | `review.platform_sync` |
 | display/Editor | Antworten auf Plattformbewertungen über deren Schnittstellen (nicht gebaut; Antworten auf eigene Bewertungen sind Core: `display.show_replies`, `display.reply_label`, SET-RC-13) | `review.platform_replies` (entschieden 24.11.2026, E4) |
 | display | Pro-Layoutvoreinstellungen | `review.advanced_widgets` |
 | advanced | Connector-Queue-Diagnose | `review.custom_connectors` |

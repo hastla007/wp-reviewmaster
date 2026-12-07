@@ -8,17 +8,20 @@ Nachweis, dass Core mit **≥ 100.000 Reviews** und **≥ 10.000 Jobs** (wartend
 
 ## 2. Testdaten: `wp review-captain dev seed`
 
+Implementierter Befehl (`CliModule`, `Commands::dev_seed()`, `Maintenance\DevSeeder`; Abgleich R7-12, 07.12.2026):
+
 ```
-wp review-captain dev seed --reviews=100000 --jobs=10000 [--profiles=20] [--seed=42] [--batch=1000] [--yes]
-wp review-captain dev seed --purge          # entfernt nur Seed-Daten
+wp review-captain dev seed --reviews=100000 --jobs=10000 [--yes]
 ```
 
-- Läuft nur, wenn `wp_get_environment_type()` ∈ {`local`, `development`} ist **oder** `--yes` explizit gesetzt wird; auf `production` verlangt er zusätzlich eine interaktive Bestätigung. Ohne diese Bedingungen bricht er ohne Änderung ab.
-- Deterministisch (`--seed`), Inserts in Batches (Multi-Row-INSERT, 1.000 Zeilen) per `$wpdb->prepare`.
-- Seed-Daten sind markiert (`meta.seed = true`, `jobs.type` Präfix `dev.seed.`), damit `--purge` nur sie entfernt.
-- Verteilung (realistisch, nicht gleichverteilt):
+- Optionen: nur `--reviews=<n>`, `--jobs=<n>` (je 0 … 1.000.000, Default 0) und `--yes`. Läuft nur mit `WP_DEBUG` **oder** `--yes`; sonst bricht er ohne Änderung ab. Keine Abfrage der Umgebung (`wp_get_environment_type()`), keine interaktive Bestätigung.
+- Inserts in Batches (Multi-Row-INSERT, `DevSeeder::BATCH` = 500 Zeilen) per `$wpdb->prepare`; nicht deterministisch (zufällige Datumswerte, Lauf-ID).
+- Seed-Daten sind markiert (`meta.rc_seed = 1`, Jobs mit Typ `dev.noop` und Schlüssel-Präfix `dev.seed:`); ein Befehl zum Entfernen existiert nicht (Testdaten in einer Wegwerf-Instanz erzeugen).
+- Verteilung (fest, zyklisch): `platform` local 50 %, google, trustpilot, other je ≈ 17 % (extern = `provider_sync` mit `external_id`); `status` approved 50 %, pending, rejected, archived je ≈ 17 %; `kind` immer `review`; `rating_value` 1–5 gleichverteilt; `created_at` über die letzten 2 Jahre; ohne Kontext und ohne E-Mail. Jobs: queued, succeeded je ≈ 33 %, failed, dead je ≈ 17 %.
 
-| Merkmal | Verteilung |
+**Ausblick (nicht implementiert):** `--profiles`, `--seed` (deterministisch), `--batch`, `--purge`, Prüfung des Umgebungstyps mit Bestätigung auf `production` und die realistische Verteilung unten.
+
+| Merkmal | Verteilung (Ausblick) |
 |---|---|
 | `platform` | local 30 %, google 25 %, trustpilot 20 %, trusted_shops 10 %, app_store 8 %, google_play 7 % |
 | `status` | approved 70 %, pending 15 %, rejected 5 %, archived 5 %, flagged 3 %, removed 2 % |
@@ -52,7 +55,7 @@ wp review-captain dev seed --purge          # entfernt nur Seed-Daten
 ## 4. Durchführung
 
 - Umgebungen: MySQL 8.0 und MariaDB 10.6; PHP 8.1 und 8.3; Referenz-VM 2 vCPU / 4 GB RAM; kein persistenter Objektcache (Worst Case) und mit Redis (Best Case).
-- Messung: `SAVEQUERIES` + eigener Messbefehl `wp review-captain dev bench [--scenario=S1,…] [--runs=20] [--format=json]` (gibt p50/p95/max je Szenario aus); `EXPLAIN` je Abfrage wird gespeichert und darf keinen `ALL`-Scan auf `reviews` zeigen außer bei S6.
+- Messung: `SAVEQUERIES` und `EXPLAIN` je Abfrage (darf keinen `ALL`-Scan auf `reviews` zeigen außer bei S6). Ausblick (nicht implementiert): eigener Messbefehl `wp review-captain dev bench [--scenario=S1,…] [--runs=20] [--format=json]` mit p50/p95/max je Szenario.
 - CI: verkleinerter Lauf (10.000 Reviews / 1.000 Jobs) mit EXPLAIN-Assertions; voller Lauf vor jedem Minor-Release.
 
 ## 5. Bekannte Risiken und Kandidaten (nur per ADR)
@@ -71,7 +74,7 @@ wp review-captain dev seed --purge          # entfernt nur Seed-Daten
 
 ## Abnahme
 
-- [ ] `wp review-captain dev seed` erzeugt reproduzierbar 100.000 Reviews und 10.000 Jobs in < 5 min und entfernt sie mit `--purge` vollständig.
+- [ ] `wp review-captain dev seed` erzeugt 100.000 Reviews und 10.000 Jobs in < 5 min (reproduzierbar und Entfernen mit `--purge`: Ausblick, siehe §2).
 - [ ] Alle Szenarien S1–S14 auf beiden DB-Systemen gemessen und in §6 dokumentiert; Zielwerte erreicht oder Abweichung mit ADR/Folgetask belegt.
 - [ ] Kein EXPLAIN eines Admin-Filters (S2–S5) oder Widgets (S9) zeigt einen Full Scan.
 - [ ] Export läuft keyset-paginiert mit begrenztem Speicher.

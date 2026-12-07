@@ -34,10 +34,11 @@ Reihenfolge und Typen exakt nach conventions.md. „Provider liefert“ = Feld d
 | `author_user_id` | BIGINT NULL | nein | WP-User-ID, nur lokale Einreichung eingeloggter Nutzer | nein |
 | `verification` | ENUM-String | ja | `unverified` \| `purchase_verified` \| `attendance_confirmed` \| `external_platform` (Setzregeln: `system-of-record.md` Regel 4) | nein (Core setzt `external_platform`) |
 | `status` | ENUM-String | ja | `pending` \| `approved` \| `rejected` \| `archived` \| `flagged` \| `removed` | nein |
-| `context_type` | VARCHAR(40) NULL | nein | `post` \| `product` \| `event` \| `voucher` \| `app` \| `form` | ja (z. B. `app`, `product`) |
+| `context_type` | VARCHAR(40) NULL | nein | `post` \| `product` \| `event` \| `voucher` \| `app` \| `form` \| `course` \| `organization` (`Review::CONTEXT_TYPES`) | ja (z. B. `app`, `product`) |
 | `context_id` | VARCHAR(64) NULL | wenn `context_type` gesetzt | Objekt-ID im Kontext (WP-Post-ID, Paketname, Event-ID …) | ja |
 | `source_url` | TEXT NULL | empfohlen extern | Deep-Link zur Original-Review bzw. zum Profil; nur `https://` | ja |
 | `published_at` | DATETIME NULL | empfohlen | Originaldatum der Review (UTC) | ja |
+| `sorted_at` | DATETIME NULL | Core, **intern** | `COALESCE(published_at, created_at)`, vom Repository bei jedem Speichern gesetzt; Sortierindex `(status, sorted_at)` (TEC-014, ab Schema v3); nie von Providern/Import geliefert | nein |
 | `fetched_at` | DATETIME NULL | bei `provider_sync` | letzter erfolgreicher Abruf dieses Datensatzes (UTC) | nein |
 | `refresh_due_at` | DATETIME NULL | bei `provider_sync` | späteste Anzeigegrenze ohne erneuten Abruf, siehe „Cachezeit“ | nein |
 | `consent_publish` | TINYINT | ja | `1` = Veröffentlichung erlaubt; Pflicht `1` für Sichtbarkeit bei `local_submission`, `testimonial` | nein |
@@ -47,6 +48,8 @@ Reihenfolge und Typen exakt nach conventions.md. „Provider liefert“ = Feld d
 | `reply_body` | TEXT NULL | nein | öffentliche Antwort des Händlers auf eine **eigene** Bewertung (SET-RC-13, ab Schema v5), Klartext, max. 5 000 Zeichen; bei `platform ≠ local` Validierungsfehler `reply_on_external` (Antworten der Plattform stehen in `meta.reply`) | nein |
 | `reply_at` | DATETIME NULL | mit `reply_body` | Datum der Antwort (UTC) | nein |
 | `experience_id` | VARCHAR(191) NULL | nein | Referenz auf das Erlebnis (siehe `experience-event-v1.md`), z. B. bei Review nach Einladung | nein |
+| `submission_key` | CHAR(40) UNIQUE NULL | Core, **intern** | Schutz gegen Doppel-Einreichungen lokaler Bewertungen (Mehrproduktformular: `sha1` über E-Mail, Kontexttyp, Kontext-ID; sonst über das gerenderte Formular und den Inhalt; ab Schema v2); beim Anonymisieren geleert; nie extern verwendet | nein |
+| `revision` | INT UNSIGNED | Core, **intern** | Inhaltsrevision für optimistische Sperre, steigt bei jeder Inhaltsänderung (TEC-005 R-12, ab Schema v2) | nein |
 | `meta` | LONGTEXT (JSON) | ja (`{}`) | siehe „meta-Schlüssel“; max. 64 KiB; **keine Secrets, keine E-Mail** | teilweise |
 | `created_at` / `updated_at` | DATETIME (UTC) | ja | Core | nein |
 | `removed_at` | DATETIME NULL | nein | Tombstone-Zeitpunkt | nein |
@@ -74,6 +77,11 @@ Unbekannte Schlüssel werden beim Speichern verworfen. Alle Werte JSON-serialisi
 | `request_uuid` | string | Anfrage von Review Captain Pro, über deren Einladungslink die lokale Bewertung abgegeben wurde (P2-10, Vertrag 1.2.0); personenbezogen (Export/Löschung) |
 | `testimonial` | object | nur `kind=testimonial`, siehe `testimonial-schema-v1.md` |
 | `moderation_note` | string | interne Notiz, nie öffentlich |
+| `verification_source` | string | vertrauenswürdige Quelle des Kauf-/Teilnahmenachweises (SET-RC-32), z. B. `woocommerce`, `invitation` |
+| `source_note` | string (≤ 300) | Herkunftsnotiz einer manuell erfassten Plattform-Review (Pflicht bei `platform ≠ local`) |
+| `website_testimonial` | bool | eigenes Testimonial der Website (Editor) |
+| `edited_at`, `edited_count` | string (UTC), int | letzte Korrektur durch die verfassende Person und Anzahl (RC-125A) |
+| `anonymized_at` | ISO 8601 | Zeitpunkt der Anonymisierung (Datenschutz-Löschung) |
 
 ## Skalen
 

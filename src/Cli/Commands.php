@@ -215,8 +215,8 @@ class Commands {
 			'status'  => $scheduled ? 'ok' : 'warning',
 			'message' => $scheduled ? __( 'Job tick is scheduled.', 'review-captain' ) : __( 'Job tick is not scheduled (visit the admin area once or reactivate the plugin).', 'review-captain' ),
 		);
-		$health   = Diagnostics::runner_health();
-		$checks[] = array(
+		$health    = Diagnostics::runner_health();
+		$checks[]  = array(
 			'check'   => 'runner',
 			'status'  => 'ok' === $health['status'] ? 'ok' : 'warning',
 			'message' => Diagnostics::wp_cron_disabled()
@@ -306,6 +306,53 @@ class Commands {
 				(int) get_option( Schema::OPTION_VERSION, 0 )
 			)
 		);
+	}
+
+	/**
+	 * `cleanup-cron [--network]` (R7-07, multisite.md §3): remove the plugin's scheduled events on the
+	 * current site or on all sites of the network. Sites where the plugin is active keep their events.
+	 *
+	 * @param list<string>          $args  Args.
+	 * @param array<string, string> $assoc Assoc args.
+	 * @return array{cleaned: int, skipped: int, more: bool}
+	 */
+	public function cleanup_cron( array $args, array $assoc ): array {
+		$network = ! empty( $assoc['network'] );
+		if ( $network && ! is_multisite() ) {
+			$this->out->error( __( 'The --network option needs a multisite installation.', 'review-captain' ) );
+			return array(
+				'cleaned' => 0,
+				'skipped' => 0,
+				'more'    => false,
+			);
+		}
+		if ( $network ) {
+			$result = Installer::clear_cron_network();
+		} else {
+			$cleaned = Installer::clear_cron_unless_active();
+			$result  = array(
+				'cleaned' => $cleaned ? 1 : 0,
+				'skipped' => $cleaned ? 0 : 1,
+				'more'    => false,
+			);
+		}
+		if ( $result['skipped'] > 0 ) {
+			$this->out->log(
+				sprintf(
+					/* translators: %d: number of sites */
+					_n( 'Skipped %d site where Review Captain is active (its events are needed there).', 'Skipped %d sites where Review Captain is active (their events are needed there).', $result['skipped'], 'review-captain' ),
+					$result['skipped']
+				)
+			);
+		}
+		$this->out->success(
+			sprintf(
+				/* translators: %d: number of sites */
+				_n( 'Removed the scheduled events on %d site.', 'Removed the scheduled events on %d sites.', $result['cleaned'], 'review-captain' ),
+				$result['cleaned']
+			)
+		);
+		return $result;
 	}
 
 	// ---------------------------------------------------------------------------------------------
