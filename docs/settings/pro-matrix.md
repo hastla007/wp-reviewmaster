@@ -25,7 +25,7 @@ Die Kennungen und Tabs der Tabelle sind Vertrag mit Review Captain Pro (`CoreBri
 | Kennung (`SettingsHints::…`) | Tab | Titel | Ersetzt durch |
 |---|---|---|---|
 | `requests.invitations` (`REQUESTS`) | requests | Bewertungs-Einladungen | Pro-Feld `sender_name` |
-| `requests.sender` (`SENDER`) | requests | Absender | Pro-Felder `sender_name`, `sender_email`, `mail_footer` |
+| `requests.sender` (`SENDER`) | requests | Absender | Pro-Felder `sender_name`, `sender_email`, `mail_footer`, `mail_html` |
 | `requests.send_window` (`SEND_WINDOW`) | requests | Versandzeiten | Pro-Felder `send_window_start`, `send_window_end` |
 | `requests.limits` (`LIMITS`) | requests | Grenzen | Pro-Felder `daily_limit`, `cooldown_days`, `retention_days` |
 | `requests.reminders` (`REMINDERS`) | requests | Erinnerungen | Pro-Felder `reminders_enabled`, `max_reminders` |
@@ -39,7 +39,7 @@ Die Kennungen und Tabs der Tabelle sind Vertrag mit Review Captain Pro (`CoreBri
 |---|---|---|---|---|
 | `general.*` | Core | bearbeitbar | bearbeitbar | bearbeitbar |
 | `sources.*` | Core | bearbeitbar (wirkt für Core-Connectoren) | bearbeitbar | bearbeitbar, wirkt auch für Pro-Provider |
-| `requests.sender_name`, `sender_email`, `send_window_start/end`, `daily_limit`, `cooldown_days`, `reminders_enabled`, `max_reminders`, `mail_footer`, `retention_days` | Pro (vom Add-on registriert) | nicht vorhanden; graue Hinweiszeilen; gespeicherte Werte unverändert | wie ohne Pro | bearbeitbar (mit `review_captain_manage_requests`; sonst deaktiviert mit neutralem Vermerk) |
+| `requests.sender_name`, `sender_email`, `send_window_start/end`, `daily_limit`, `cooldown_days`, `reminders_enabled`, `max_reminders`, `mail_footer`, `mail_html`, `retention_days` | Pro (vom Add-on registriert) | nicht vorhanden; graue Hinweiszeilen; gespeicherte Werte unverändert | wie ohne Pro | bearbeitbar (mit `review_captain_manage_requests`; sonst deaktiviert mit neutralem Vermerk) |
 | `submissions.*` | Core | bearbeitbar | bearbeitbar | bearbeitbar |
 | `display.*` | Core | bearbeitbar | bearbeitbar | bearbeitbar |
 | `privacy.*` | Core | bearbeitbar | bearbeitbar | bearbeitbar |
