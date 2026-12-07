@@ -177,66 +177,87 @@ Zeigt einen Button „Bewerte uns auf {Plattform}“ mit dem Link des Profils (`
 | `v` | `1` | `1` | wie oben |
 | `context_type` | wie beim Review-Widget (`WidgetDefinition::CONTEXT_TYPES`) | `""` (kein Kontext) | unbekannt → kein Kontext |
 | `context_id` | String ≤ 64, `[A-Za-z0-9_.:-]` | `""` | nur mit `context_type`; bei `post`/`product`: muss existierender, veröffentlichter Beitrag des passenden Typs sein (`product` nur wenn WooCommerce aktiv), sonst kein Kontext. Andere Typen: nur Formatprüfung (keine fremden Tabellen) |
+| `context_ids` | kommagetrennte Liste, je `[A-Za-z0-9_.:-]{1,64}` | `""` | nur mit `context_type` und `submissions.multi_product_enabled` (Schema v2, standardmäßig aus): Mehrproduktformular mit Sternen und Text je Kontext (`rc_items`, siehe Felder); ungültige Einträge und Doppelte werden verworfen |
 
 Block `review-captain/form` mit Attributen `v` (Default `"1"`), `contextType`, `contextId` (Default jeweils `""`).
 
-> **Implementierter Stand (maßgeblich, `src/Frontend/FormHandler.php`, `templates/review-form.php`):** Aktion `review_captain_submit` (`FormHandler::ACTION`, Nonce-Aktion ebenso, Nonce-Feld `_rc_nonce`). Felder: `rc_rating` (1–5, keine Vorauswahl), `rc_title` (≤ 150 Zeichen, nur bei `submissions.allow_title`), `rc_body` (Länge `submissions.min_text_length`…`max_text_length`, Default 20…5000), `rc_name` (≤ 100, öffentlich), `rc_email` (Pflicht, nie öffentlich), `rc_consent` (Pflicht bei `submissions.require_consent`), Honeypot `rc_website` (bei `submissions.honeypot`), signierter Zeitstempel `rc_ts` (mind. 3 s, max. 24 h), Kontext `rc_context_type`/`rc_context_id` mit Signatur `rc_context_sig`, Rücksprung `rc_return`, Formularinstanz `rc_form`. Rate-Limit `submissions.rate_limit_per_hour` (Default 5) je IP-Hash (IPv6: /64-Präfix; Transient, IP wird nicht gespeichert); Fehlversuche bis zum Dreifachen. Status neuer Einreichungen nach `general.new_review_status` (Default `pending`). Ergebnis per Redirect (303) mit `rc_submitted=1|2` bzw. `rc_error=<codes>` und optional `rc_draft=<token>` (Entwurf ohne E-Mail, 10 min Transient). Template: `templates/review-form.php`. Die folgende Tabelle beschreibt den ursprünglichen Entwurf; abweichende Feld- und Parameternamen gelten als überholt.
+Die Feldnamen, die Aktion und die Nonce unten sind die des Codes (`src/Frontend/FormHandler.php`, `src/Frontend/Renderer.php`, `templates/review-form.php`) und für eigene Formularvorlagen verbindlich (R7-05, Abgleich 07.12.2026; `tests/Unit/Frontend/FormContractTest.php` hält Tabelle und Code gleich). Ein früherer Entwurf mit `rc_author_name`, `rc_author_email`, `rc_consent_publish`, `rc_ctx` und der Aktion `review_captain_submit_review` wurde nie ausgeliefert.
 
+### Eigene Vorlage
 
-Ergänzungen Schema v2 (M7, standardmäßig aus):
-
-- `context_ids` (nur mit `submissions.multi_product_enabled` und `context_type`): kommagetrennte Liste (≤ 20, je `[A-Za-z0-9_.:-]{1,64}`). Das Formular zeigt je Kontext Sterne + Text (`rc_items[<id>][rating|body]`) statt `rc_rating`/`rc_body`; die Liste wird als `rc_context_ids` mit Signatur `rc_context_ids_sig` übertragen. Je bewertetem Kontext entsteht ein Review; nicht bewertete Positionen werden übersprungen; Kontexte außerhalb der signierten Liste werden ignoriert. Doppelte Bewertung derselben Person (E-Mail, Groß-/Kleinschreibung egal) für denselben Kontext → Fehler `duplicate` (UNIQUE `submission_key`). Fehler: `items_empty`, `item_rating`, `item_body_short`, `item_body_long`.
-- Foto (`submissions.photos_enabled`, nur Einzelformular): Feld `rc_photo` (`enctype="multipart/form-data"`), Fehler `photo_upload`, `photo_size`, `photo_type`, `photo_invalid`, `photo_unsupported`.
-- Nach einem Fehler zeigt der Redirect auf `#rc-form-<n>-errors`; die Fehlerbox hat `role="alert" tabindex="-1" autofocus` (QA F-06).
-
-### Produkt-Q&A `[review_captain_qa]` (Schema v2, `submissions.qa_enabled`)
-
-`[review_captain_qa v="1" context_type="product" context_id="123|current" limit="10"]` – listet freigegebene Fragen mit Antwort des Anbieters und ein Frageformular (admin-post `review_captain_question`, Nonce-Feld `_rc_q_nonce`, Honeypot, signierter Zeitstempel und Kontext, Rate-Limit `submissions.rate_limit_per_hour`). Felder `rc_question` (10–1000), `rc_name` (öffentlich), `rc_email` (optional, nie öffentlich), `rc_consent`. Fragen sind keine Reviews: kein Rating, keine Zählung in Übersichten, **kein Schema-Markup**, keine Review-Events. Template `templates/questions.php`.
+Theme-Vorlage `review-captain/review-form.php` im (Child-)Theme oder Filter `review_captain_template` (`$file`, `$name`). Die Vorlage erhält die Daten in `$rc` (u. a. `hidden`, `nonce_action`, `nonce_name`, `honeypot_name`, `values`, `errors`, `items`, `photos`, `pow`) und muss alle Felder aus `$rc['hidden']` sowie Nonce, Honeypot und `$rc['pow']` unverändert ausgeben; nur dann nimmt `FormHandler` die Einreichung an.
 
 ### Felder
 
 | Feld (`name`) | Typ | Pflicht | Regel |
 |---|---|---|---|
-| `rc_rating` | Radio 1–5 in `<fieldset>` mit `<legend>` | ja | **keine Vorauswahl** |
-| `rc_title` | Text ≤ 255 | nein | |
-| `rc_body` | Textarea | ja | Länge gemäß Einstellung (Vorschlag 10–5000 Zeichen) |
-| `rc_author_name` | Text ≤ 191 | ja | öffentlicher Anzeigename |
-| `rc_author_email` | E-Mail ≤ 191 | Einstellung (Default Pflicht) | nie öffentlich; für Moderation und Privacy-Export/-Löschung |
-| `rc_consent_publish` | Checkbox | ja | nicht vorausgewählt; Text + Link zur Datenschutzerklärung aus Einstellungen |
-| `rc_website` | Honeypot (Text, per CSS ausgeblendet, `tabindex="-1"`, `autocomplete="off"`) | – | gefüllt → `rc.form.spam` |
-| `rc_ctx` | hidden | – | signierter Kontext: `base64url(json{context_type, context_id, post_id, rendered_at})` + `.` + HMAC-SHA256 mit `wp_salt('nonce')`; Manipulation → `rc.form.context_invalid` |
-| `_rc_nonce` | hidden | – | `wp_nonce_field( 'review_captain_submit_review', '_rc_nonce' )` |
-| `action` | hidden | – | `review_captain_submit_review` |
+| `action` | hidden | ja | `review_captain_submit` (`FormHandler::ACTION`) |
+| `_rc_nonce` | hidden | ja | `wp_nonce_field( 'review_captain_submit', '_rc_nonce', false )` (`FormHandler::NONCE_ACTION`, `NONCE_FIELD`); ungültig → `nonce` |
+| `rc_form` | hidden | – | Nummer der Formularinstanz auf der Seite (Ziffern, sonst `1`); bestimmt Anker und Fehlerzuordnung |
+| `rc_ts` | hidden | ja | signierter Zeitstempel `<unix>:<wp_hash('rc_ts\|<unix>','nonce')>`; frühestens nach `submissions.min_seconds` (Default 3 s, Filter `review_captain_form_min_seconds`, 0–120) → sonst `too_fast`; älter als 24 h oder Signatur falsch → `expired` |
+| `rc_context_type` | hidden | – | Kontexttyp aus dem Shortcode (`""` = kein Kontext) |
+| `rc_context_id` | hidden | – | Kontext-ID (`""` im Mehrproduktformular) |
+| `rc_context_sig` | hidden | ja | Signatur über Typ und ID (`FormHandler::sign_context()`); Manipulation → `context` |
+| `rc_return` | hidden | – | Rücksprungadresse (aktuelle Seite); nur Adressen derselben Site (`wp_validate_redirect`), sonst Startseite |
+| `rc_rating` | Radio 1–5 in `<fieldset>` mit `<legend>` | ja (Einzelformular) | **keine Vorauswahl**; sonst `rating` |
+| `rc_title` | Text ≤ 150 | nein | nur bei `submissions.allow_title`; länger → `title_long` |
+| `rc_body` | Textarea | ja (Einzelformular) | Länge `submissions.min_text_length` … `max_text_length` (Default 20 … 5000) → `body_short`/`body_long` |
+| `rc_name` | Text ≤ 100 | ja | öffentlicher Anzeigename; leer oder länger → `name` |
+| `rc_email` | E-Mail ≤ 191 | ja | nie öffentlich, nie vorbelegt; ungültig → `email`, Domain in `submissions.block_email_domains` → `email_blocked` |
+| `rc_consent` | Checkbox (`value="1"`) | bei `submissions.require_consent` (Default ja) | nicht vorausgewählt; Text aus `submissions.consent_text` mit Link zur Datenschutzerklärung; fehlt → `consent` |
+| `rc_website` | Honeypot (Text, per CSS ausgeblendet, `tabindex="-1"`, `autocomplete="off"`) | – | nur bei `submissions.honeypot` (Default an); gefüllt → Antwort wie Erfolg, nichts gespeichert |
+| `_rc_pow` | hidden | bei `submissions.captcha_provider = pow` | Proof-of-Work-Lösung (`PowCaptcha::FIELD`, SET-RC-11); fehlt/falsch → neutrale Meldung, nichts gespeichert |
+| `rc_photo` | Datei (`enctype="multipart/form-data"`, JPG/PNG/WebP) | nein | nur bei `submissions.photos_enabled` und nur im Einzelformular; Größe `submissions.photo_max_kb`; Fehler `photo_upload`, `photo_size`, `photo_type`, `photo_invalid`, `photo_unsupported` |
+| `rc_context_ids` | hidden | – | Mehrproduktformular (Schema v2, `submissions.multi_product_enabled`): kommagetrennte, signierte Liste (≤ 20, Filter `review_captain_form_max_items` bis 50; je `[A-Za-z0-9_.:-]{1,64}`) |
+| `rc_context_ids_sig` | hidden | mit `rc_context_ids` | Signatur der Liste (`FormHandler::sign_context_list()`); Manipulation → `context` |
+| `rc_items[<id>][rating]` | Radio 1–5 je Kontext | – | statt `rc_rating`; nicht bewertete Positionen werden übersprungen; Fehler `item_rating`, keine Position → `items_empty` |
+| `rc_items[<id>][body]` | Textarea je Kontext | – | statt `rc_body`; Länge wie `rc_body` → `item_body_short`/`item_body_long` |
+| `rc_invite` | hidden | – | Einladungs-Token (`PurchaseGate::INVITE_FIELD`, `[A-Za-z0-9_.:-]{1,191}`) aus der Seitenadresse, nur bei `submissions.require_purchase`; geprüft von einer vertrauenswürdigen Quelle (Filter `review_captain_purchase_proof`) |
+| `rc_request` | hidden | – | Token des Einladungslinks (`RequestResponse::FIELD`, `[A-Za-z0-9._~-]{1,200}`, seit Vertrag 1.2.0); der Core prüft nur die Form, Pro die Signatur ([request-lifecycle.md](request-lifecycle.md)) |
 
 ### Verarbeitung
 
-- Ziel: `admin-post.php` (`admin_post_review_captain_submit_review` und `admin_post_nopriv_review_captain_submit_review`). Kein REST-Schreibendpunkt.
-- Prüfreihenfolge: Nonce (`rc.form.invalid_nonce`) → Honeypot (`rc.form.spam`, Antwort wie Erfolg, nichts gespeichert) → Mindestzeit seit `rendered_at` 3 s (`rc.form.spam`) → Rate-Limit (Vorschlag 3 Einreichungen / 10 min je `HMAC(IP)`, Transient; IP wird nicht gespeichert; `rc.form.rate_limited`) → Kontext-Signatur → Feldvalidierung (`rc.form.invalid_input`).
-- Gespeichert: `kind=review`, `origin=local_submission`, `platform=local`, `status=pending` (Einstellung „Einreichungen & Moderation“), `verification=unverified`, `consent_publish=1`, `consent_at=now`, `published_at=now`, `language` aus `determine_locale()`, `author_user_id` wenn eingeloggt, Kontext aus `rc_ctx`.
-- Nach Commit: `review_captain_review_created_v1`.
-- Antwort: `wp_safe_redirect()` auf die Permalink-URL aus `rc_ctx` mit `?rc_form=submitted#rc-form` bzw. `?rc_form=error&rc_code=<code>#rc-form`. Keine Eingabewerte oder PII in der URL; v1 befüllt Felder nach Fehler nicht erneut (HTML5-Validierung `required`/`maxlength` reduziert Fehlversuche).
-- Seiten-Caching: Für nicht eingeloggte Besucher ist die Nonce identisch und ≤ 24 h gültig; Seiten mit Formular sollten nicht länger als 12 h gecacht werden (Hinweis in Doku/Diagnose).
+- Ziel: `admin-post.php` (`admin_post_review_captain_submit` und `admin_post_nopriv_review_captain_submit`). Kein REST-Schreibendpunkt.
+- Prüfreihenfolge (`FormHandler::process()`): Einreichungen aus (`disabled`) → Nonce (`nonce`) → Honeypot (Antwort wie Erfolg, nichts gespeichert) → Zeitstempel (`too_fast`/`expired`) → Kontext-Signatur (`context`) → Rate-Limit `submissions.rate_limit_per_hour` (Default 5) je IP-Hash (IPv6: /64-Präfix; Transient, IP wird nicht gespeichert; Fehlversuche bis zum Dreifachen; `rate_limited`) → Proof-of-Work und Filter `review_captain_spam_checks_v1` (neutrale Meldung) → signierte Kontextliste (`context`) → Kaufnachweis bei `submissions.require_purchase` (`purchase_login`/`purchase_required`/`purchase_too_old`) → Feldvalidierung → Foto.
+- Gespeichert: `kind=review`, `origin=local_submission`, `platform=local`, `status` nach `general.new_review_status` (Default `pending`; Moderationsregeln halten nur zurück), `verification=unverified` (bzw. die Stufe einer vertrauenswürdigen Quelle), `consent_publish`/`consent_at`, `language` aus `determine_locale()`, `author_user_id` wenn eingeloggt, Kontext aus `rc_context_type`/`rc_context_id`. Im Mehrproduktformular entsteht je bewertetem Kontext ein Review; doppelte Bewertung derselben Person (E-Mail, Groß-/Kleinschreibung egal) für denselben Kontext → `duplicate` (UNIQUE `submission_key`).
+- Nach Commit: `review_captain_review_created_v1`; über einen Einladungslink zusätzlich `review_captain_request_responded_v1`.
+- Antwort: Redirect (303) auf `rc_return` mit `rc_submitted=1` (wartet auf Freigabe) bzw. `2` (veröffentlicht) und `rc_form=<n>`, Anker `#rc-form-<n>`; bei Fehlern `rc_error=<code>[,<code>…]`, `rc_form=<n>`, Anker `#rc-form-<n>-errors` und optional `rc_draft=<token>`: Entwurf mit Bewertung, Titel, Text und Name (ohne E-Mail) als Transient für 10 Minuten, mit dem das Formular nach dem Fehler vorbelegt wird. Keine Eingabewerte oder PII in der URL. Die Fehlerbox hat `role="alert" tabindex="-1" autofocus` (QA F-06).
+- Seiten-Caching: Für nicht eingeloggte Besucher ist die Nonce identisch und ≤ 24 h gültig, ebenso der Zeitstempel; Seiten mit Formular sollten nicht länger als 12 h gecacht werden (Hinweis in Doku/Diagnose).
 
 ### Ausgabe (Auszug)
 
 ```html
-<form id="rc-form" class="rc-form" method="post" action="https://example.test/wp-admin/admin-post.php">
-  <fieldset class="rc-form__rating">
-    <legend>Ihre Bewertung</legend>
-    <input type="radio" id="rc-rating-1" name="rc_rating" value="1" required><label for="rc-rating-1">1 Stern</label>
+<div id="rc-form-1" class="rc-form">
+  <form class="rc-form__form" method="post" action="https://example.test/wp-admin/admin-post.php" novalidate>
+    <input type="hidden" id="_rc_nonce" name="_rc_nonce" value="…" />
+    <input type="hidden" name="action" value="review_captain_submit" />
+    <input type="hidden" name="rc_form" value="1" />
+    <input type="hidden" name="rc_ts" value="1765100000:…" />
+    <input type="hidden" name="rc_context_type" value="product" />
+    <input type="hidden" name="rc_context_id" value="123" />
+    <input type="hidden" name="rc_context_sig" value="…" />
+    <input type="hidden" name="rc_return" value="https://example.test/produkt/" />
+    <fieldset class="rc-form__field rc-form__field--rating">
+      <legend>Deine Bewertung <span class="rc-form__required">(Pflichtfeld)</span></legend>
+      <label class="rc-form__radio"><input type="radio" name="rc_rating" value="5" required /> 5 Sterne</label>
+      …
+    </fieldset>
     …
-    <input type="radio" id="rc-rating-5" name="rc_rating" value="5"><label for="rc-rating-5">5 Sterne</label>
-  </fieldset>
-  …
-  <p class="rc-form__hp" aria-hidden="true"><label for="rc-website">Website</label><input type="text" id="rc-website" name="rc_website" tabindex="-1" autocomplete="off"></p>
-  <input type="hidden" name="action" value="review_captain_submit_review">
-  <input type="hidden" name="rc_ctx" value="eyJjb250ZXh0X3R5cGUiOiJwb3N0Ii….c2ln">
-  <input type="hidden" id="_rc_nonce" name="_rc_nonce" value="…">
-  <button type="submit" class="rc-form__submit">Bewertung senden</button>
-</form>
+    <input type="text" id="rc-form-1-name" name="rc_name" required maxlength="100" autocomplete="name" value="" />
+    <input type="email" id="rc-form-1-email" name="rc_email" required maxlength="191" autocomplete="email" value="" />
+    <p class="rc-form__hp" aria-hidden="true"><label for="rc-form-1-hp">…</label><input type="text" id="rc-form-1-hp" name="rc_website" value="" tabindex="-1" autocomplete="off" /></p>
+    <label><input type="checkbox" name="rc_consent" value="1" required /> …</label>
+    <button type="submit" class="rc-form__submit">Bewertung senden</button>
+  </form>
+</div>
 ```
 
 Template: `templates/review-form.php` (Formular, Erfolgs- und Fehlermeldungen).
+
+### Produkt-Q&A `[review_captain_qa]` (Schema v2, `submissions.qa_enabled`)
+
+`[review_captain_qa v="1" context_type="product" context_id="123|current" limit="10"]` – listet freigegebene Fragen mit Antwort des Anbieters und ein Frageformular (admin-post `review_captain_question`, Nonce-Feld `_rc_q_nonce`, Honeypot, signierter Zeitstempel und Kontext, Rate-Limit `submissions.rate_limit_per_hour`). Felder `rc_question` (10–1000), `rc_name` (öffentlich), `rc_email` (optional, nie öffentlich), `rc_consent`. Fragen sind keine Reviews: kein Rating, keine Zählung in Übersichten, **kein Schema-Markup**, keine Review-Events. Template `templates/questions.php`.
+
 
 ## 3. Registry `review_captain_widgets_v1`
 
