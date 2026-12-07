@@ -2059,7 +2059,7 @@ msgid "Accent colour"
 msgstr ""
 
 #: src/Admin/SettingsFields.php:109
-msgid "For buttons, links and focus outlines. Hex colour value; empty = theme colour."
+msgid "For buttons, links and focus outlines. Hex colour value; empty = theme colour. On a light colour the button text switches to dark automatically. Make sure the contrast of links against the background is sufficient."
 msgstr ""
 
 #: src/Admin/SettingsFields.php:110
