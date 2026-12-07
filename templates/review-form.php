@@ -28,13 +28,24 @@ $rc_id      = (string) $rc['id'];
 $rc_errors  = (array) $rc['errors'];
 $rc_values  = (array) $rc['values'];
 $rc_field   = array(
-	'rating'     => 'rating',
-	'title_long' => 'title',
-	'body_short' => 'body',
-	'body_long'  => 'body',
-	'name'       => 'name',
-	'email'      => 'email',
-	'consent'    => 'consent',
+	'rating'            => 'rating',
+	'title_long'        => 'title',
+	'body_short'        => 'body',
+	'body_long'         => 'body',
+	'name'              => 'name',
+	'email'             => 'email',
+	'consent'           => 'consent',
+	// R7-22: every code that belongs to a field is shown there, too.
+	'email_blocked'     => 'email',
+	'photo_upload'      => 'photo',
+	'photo_size'        => 'photo',
+	'photo_type'        => 'photo',
+	'photo_invalid'     => 'photo',
+	'photo_unsupported' => 'photo',
+	'items_empty'       => 'items',
+	'item_rating'       => 'items',
+	'item_body_short'   => 'items',
+	'item_body_long'    => 'items',
 );
 $rc_err_for = static function ( string $field ) use ( $rc_errors, $rc_field ): string {
 	foreach ( $rc_errors as $code => $message ) {
@@ -94,10 +105,10 @@ $rc_described = static function ( string $field, string $extra = '' ) use ( $rc_
 				<?php $rc_item_key = 'rc_items[' . $rc_item['id'] . ']'; ?>
 				<fieldset class="rc-form__field rc-form__field--item">
 					<legend><?php echo esc_html( $rc_item['label'] ); ?></legend>
-					<div class="rc-form__field--rating" role="radiogroup" aria-label="<?php echo esc_attr( sprintf( /* translators: %s: product name */ __( 'Review for %s', 'review-captain' ), $rc_item['label'] ) ); ?>">
+					<div class="rc-form__field--rating" role="radiogroup" aria-label="<?php echo esc_attr( sprintf( /* translators: %s: product name */ __( 'Review for %s', 'review-captain' ), $rc_item['label'] ) ); ?>"<?php echo isset( $rc_item['errors']['rating'] ) ? ' aria-invalid="true" aria-describedby="' . esc_attr( $rc_id . '-item-' . $rc_item['id'] . '-rating-error' ) . '"' : ''; ?>>
 						<?php for ( $rc_i = 5; $rc_i >= 1; $rc_i-- ) : ?>
 							<label class="rc-form__radio">
-								<input type="radio" name="<?php echo esc_attr( $rc_item_key . '[rating]' ); ?>" value="<?php echo esc_attr( (string) $rc_i ); ?>" />
+								<input type="radio" name="<?php echo esc_attr( $rc_item_key . '[rating]' ); ?>" value="<?php echo esc_attr( (string) $rc_i ); ?>"<?php checked( (string) ( $rc_item['rating'] ?? '' ), (string) $rc_i ); ?> />
 								<?php
 								/* translators: %d: number of stars */
 								echo esc_html( sprintf( _n( '%d star', '%d stars', $rc_i, 'review-captain' ), $rc_i ) );
@@ -105,11 +116,20 @@ $rc_described = static function ( string $field, string $extra = '' ) use ( $rc_
 							</label>
 						<?php endfor; ?>
 					</div>
+					<?php if ( isset( $rc_item['errors']['rating'] ) ) : ?>
+						<p class="rc-form__error" id="<?php echo esc_attr( $rc_id . '-item-' . $rc_item['id'] . '-rating-error' ); ?>"><?php echo esc_html( (string) $rc_item['errors']['rating'] ); ?></p>
+					<?php endif; ?>
 					<label for="<?php echo esc_attr( $rc_id . '-item-' . $rc_item['id'] ); ?>"><?php esc_html_e( 'Your experience with this product', 'review-captain' ); ?></label>
-					<textarea id="<?php echo esc_attr( $rc_id . '-item-' . $rc_item['id'] ); ?>" name="<?php echo esc_attr( $rc_item_key . '[body]' ); ?>" rows="4" maxlength="<?php echo esc_attr( (string) $rc['max_length'] ); ?>"></textarea>
+					<textarea id="<?php echo esc_attr( $rc_id . '-item-' . $rc_item['id'] ); ?>" name="<?php echo esc_attr( $rc_item_key . '[body]' ); ?>" rows="4" maxlength="<?php echo esc_attr( (string) $rc['max_length'] ); ?>"<?php echo isset( $rc_item['errors']['body'] ) ? ' aria-invalid="true" aria-describedby="' . esc_attr( $rc_id . '-item-' . $rc_item['id'] . '-body-error' ) . '"' : ''; ?>><?php echo esc_textarea( (string) ( $rc_item['body'] ?? '' ) ); ?></textarea>
+					<?php if ( isset( $rc_item['errors']['body'] ) ) : ?>
+						<span class="rc-form__error" id="<?php echo esc_attr( $rc_id . '-item-' . $rc_item['id'] . '-body-error' ); ?>"><?php echo esc_html( (string) $rc_item['errors']['body'] ); ?></span>
+					<?php endif; ?>
 				</fieldset>
 			<?php endforeach; ?>
 			<p class="rc-form__hint"><?php esc_html_e( 'You can also review only some of the products. One review is possible per product.', 'review-captain' ); ?></p>
+			<?php if ( empty( $rc['items_marked'] ) && '' !== $rc_err_for( 'items' ) ) : ?>
+				<p class="rc-form__error" id="<?php echo esc_attr( $rc_id . '-items-error' ); ?>"><?php echo esc_html( $rc_err_for( 'items' ) ); ?></p>
+			<?php endif; ?>
 		<?php endif; ?>
 
 		<?php if ( $rc['allow_title'] ) : ?>
@@ -141,13 +161,16 @@ $rc_described = static function ( string $field, string $extra = '' ) use ( $rc_
 		<?php if ( ! empty( $rc['photos'] ) ) : ?>
 			<p class="rc-form__field rc-form__field--photo">
 				<label for="<?php echo esc_attr( $rc_id . '-photo' ); ?>"><?php esc_html_e( 'Photo (optional)', 'review-captain' ); ?></label>
-				<input type="file" id="<?php echo esc_attr( $rc_id . '-photo' ); ?>" name="rc_photo" accept="image/jpeg,image/png,image/webp" aria-describedby="<?php echo esc_attr( $rc_id . '-photo-hint' ); ?>" />
+				<input type="file" id="<?php echo esc_attr( $rc_id . '-photo' ); ?>" name="rc_photo" accept="image/jpeg,image/png,image/webp"<?php echo $rc_described( 'photo', $rc_id . '-photo-hint' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> />
 				<span class="rc-form__hint" id="<?php echo esc_attr( $rc_id . '-photo-hint' ); ?>">
 					<?php
 					/* translators: %d: maximum size in KB */
 					echo esc_html( sprintf( __( 'JPG, PNG, or WebP, max. %d KB. The photo is only displayed after moderation; image metadata (e.g. location) is removed.', 'review-captain' ), (int) $rc['photo_max_kb'] ) );
 					?>
 				</span>
+				<?php if ( '' !== $rc_err_for( 'photo' ) ) : ?>
+					<span class="rc-form__error" id="<?php echo esc_attr( $rc_id . '-photo-error' ); ?>"><?php echo esc_html( $rc_err_for( 'photo' ) ); ?></span>
+				<?php endif; ?>
 			</p>
 		<?php endif; ?>
 

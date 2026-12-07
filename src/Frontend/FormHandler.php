@@ -309,6 +309,8 @@ class FormHandler {
 					'title'  => mb_substr( $title, 0, 150 ),
 					'body'   => mb_substr( $body, 0, $max ),
 					'name'   => mb_substr( $name, 0, 100 ),
+					// R7-17: ratings and texts of a multi-product form (signed IDs only, bounded).
+					'items'  => null === $multi ? array() : self::draft_items( $post['rc_items'] ?? null, $multi, $max ),
 				)
 			);
 		}
@@ -698,7 +700,7 @@ class FormHandler {
 	 * Messages/draft for a rendered form instance (from the redirect query).
 	 *
 	 * @param int $number Form instance number.
-	 * @return array{success: string, errors: list<string>, draft: array<string, string>}
+	 * @return array{success: string, errors: list<string>, draft: array<string, mixed>}
 	 */
 	public static function request_state( int $number ): array {
 		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- display only.
@@ -724,11 +726,47 @@ class FormHandler {
 			$token = preg_replace( '/[^a-z0-9]/', '', (string) wp_unslash( $_GET['rc_draft'] ) );
 			$draft = '' !== $token ? get_transient( 'review_captain_draft_' . $token ) : false;
 			if ( is_array( $draft ) ) {
-				$state['draft'] = array_map( 'strval', array_intersect_key( $draft, array_flip( array( 'rating', 'title', 'body', 'name' ) ) ) );
+				$state['draft'] = array_map( 'strval', array_intersect_key( array_filter( $draft, 'is_scalar' ), array_flip( array( 'rating', 'title', 'body', 'name' ) ) ) );
+				if ( isset( $draft['items'] ) && is_array( $draft['items'] ) ) {
+					$state['draft']['items'] = self::draft_items( $draft['items'], array_slice( array_map( 'strval', array_keys( $draft['items'] ) ), 0, self::max_items() ), self::text_limits( Plugin::instance()->settings() )[1] );
+				}
 			}
 		}
 		// phpcs:enable
 		return $state;
+	}
+
+	/**
+	 * Draft values of a multi-product form (R7-17): per signed context ID the rating (1–5 or '')
+	 * and the text (cut to the maximum length). Unknown IDs and empty positions are dropped.
+	 *
+	 * @param mixed    $raw Posted rc_items (or a stored draft).
+	 * @param string[] $ids Allowed context IDs.
+	 * @param int      $max Maximum text length.
+	 * @return array<string, array{rating: string, body: string}>
+	 */
+	public static function draft_items( $raw, array $ids, int $max ): array {
+		$out = array();
+		if ( ! is_array( $raw ) ) {
+			return $out;
+		}
+		foreach ( $ids as $id ) {
+			$item = isset( $raw[ $id ] ) && is_array( $raw[ $id ] ) ? $raw[ $id ] : array();
+			if ( '' === $id || ! preg_match( '/^[A-Za-z0-9_.:-]{1,64}$/', $id ) ) {
+				continue;
+			}
+			$rating = is_scalar( $item['rating'] ?? null ) ? (string) $item['rating'] : '';
+			$body   = is_scalar( $item['body'] ?? null ) ? sanitize_textarea_field( (string) $item['body'] ) : '';
+			$rating = in_array( $rating, array( '1', '2', '3', '4', '5' ), true ) ? $rating : '';
+			if ( '' === $rating && '' === trim( $body ) ) {
+				continue;
+			}
+			$out[ $id ] = array(
+				'rating' => $rating,
+				'body'   => mb_substr( $body, 0, max( 1, $max ) ),
+			);
+		}
+		return $out;
 	}
 
 	/**

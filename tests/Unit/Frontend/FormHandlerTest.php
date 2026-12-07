@@ -248,6 +248,16 @@ final class FormHandlerTest extends FrontendTestCase {
 		$this->assertStringContainsString( 'value="3" required checked="checked"', $out );
 	}
 
+	public function test_blocked_email_error_is_shown_at_the_email_field(): void {
+		$_GET = array(
+			'rc_form'  => '1',
+			'rc_error' => 'email_blocked',
+		);
+		$out = $this->module->shortcode_form( array() );
+		$this->assertStringContainsString( 'aria-describedby="rc-form-1-email-hint rc-form-1-email-error" aria-invalid="true"', $out );
+		$this->assertStringContainsString( 'id="rc-form-1-email-error">A review cannot be submitted with this email address.', $out );
+	}
+
 	public function test_success_message_shown(): void {
 		$_GET = array( 'rc_submitted' => '1', 'rc_form' => '1' );
 		$this->assertStringContainsString( 'Thank you! Your review will be published after moderation.', $this->module->shortcode_form( array() ) );
