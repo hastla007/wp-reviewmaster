@@ -72,7 +72,7 @@ for plug in seo-by-rank-math all-in-one-seo-pack wp-seopress; do
 		wp plugin deactivate "$plug" >/dev/null 2>&1
 	fi
 done
-if wp plugin activate woocommerce >/dev/null 2>&1 && wp eval 'exit(defined("WC_VERSION")?0:1);' >/dev/null 2>&1; then
+if wp plugin activate woocommerce >/dev/null 2>&1 && { wp transient delete _wc_activation_redirect >/dev/null 2>&1 || true; } && wp eval 'exit(defined("WC_VERSION")?0:1);' >/dev/null 2>&1; then
 	WOO="$(wp eval-file "$(dirname "$0")/php/seo-woo.php" 2>/dev/null | tail -1)"
 	echo "== WooCommerce $(wp plugin get woocommerce --field=version 2>/dev/null)"
 	check "S5 Woo-Produkt: genau ein Product (Woo), kein Review-Captain-Markup" "$WOO" 'rc_script==0 and types.count("Product")==1 and "S05 lokale Produktbewertung" in html'
