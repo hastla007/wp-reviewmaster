@@ -327,9 +327,12 @@ class FormHandler {
 		$saved      = array();
 		$duplicates = 0;
 		$consent_v  = $consent ? PublicTexts::consent_version( $settings ) : '';
+		// Request reference of an invitation link, resolved once: set on the review before the
+		// incentive filter runs and reused when the response is recorded.
+		$request_ref = RequestResponse::resolve( (string) ( $post[ RequestResponse::FIELD ] ?? '' ) );
 		foreach ( $targets as $target_id => $item ) {
 			$target_id = (string) $target_id;
-			$review    = $this->build_review( $settings, $item['rating'], $title, $item['body'], $name, $email, $consent, $type, $target_id );
+			$review    = $this->build_review( $settings, $item['rating'], $title, $item['body'], $name, $email, $consent, $type, $target_id, $request_ref );
 			$proof_key = null;
 			if ( isset( $proofs[ $target_id ] ) && null !== $proofs[ $target_id ]['level'] ) {
 				// Level confirmed by a trusted source (SET-RC-32, RC-041) – never by the visitor's input.
@@ -392,7 +395,7 @@ class FormHandler {
 		if ( $settings->get( 'submissions', 'notify_admin', true ) ) {
 			$this->notify_admin( $first );
 		}
-		RequestResponse::record( $this->plugin, $saved, $post ); // P2-10: review over an invitation link.
+		RequestResponse::record_ref( $this->plugin, $saved, $request_ref ); // P2-10: review over an invitation link.
 		$out            = $success( $first, ReviewStatus::APPROVED === $first->status );
 		$out['reviews'] = $saved;
 		return $out;
@@ -410,8 +413,9 @@ class FormHandler {
 	 * @param bool                            $consent  Consent.
 	 * @param string                          $type     Context type.
 	 * @param string                          $cid      Context ID.
+	 * @param string|null                     $ref      Request reference of an invitation link, or null.
 	 */
-	private function build_review( $settings, string $rating, string $title, string $body, string $name, string $email, bool $consent, string $type, string $cid ): Review {
+	private function build_review( $settings, string $rating, string $title, string $body, string $name, string $email, bool $consent, string $type, string $cid, ?string $ref = null ): Review {
 		$now                     = gmdate( 'Y-m-d H:i:s' );
 		$review                  = new Review();
 		$review->kind            = Kind::REVIEW;
@@ -430,14 +434,22 @@ class FormHandler {
 		$review->author_user_id  = is_user_logged_in() ? (int) get_current_user_id() : null;
 		$review->context_type    = '' !== $type ? $type : null;
 		$review->context_id      = '' !== $type && '' !== $cid ? $cid : null;
+		if ( null !== $ref ) {
+			$review->meta[ RequestResponse::META_KEY ] = $ref; // Readable by the incentive filter.
+		}
 		/**
 		 * Whether this submission was received in exchange for a benefit (SET-RC-12), e.g. when an
 		 * invitation campaign of an add-on promised a voucher. Only strict `true` sets the flag.
 		 *
-		 * @param bool   $incentivised Default false.
-		 * @param Review $review       Review (not yet stored).
+		 * The review meta `request_uuid` is already set for a submission over an invitation
+		 * link, and the reference is passed as third argument (additive; older callbacks with two
+		 * parameters keep working).
+		 *
+		 * @param bool        $incentivised Default false.
+		 * @param Review      $review       Review (not yet stored).
+		 * @param string|null $request_ref  Request reference (request UUID) of the invitation link, or null.
 		 */
-		$review->incentivised    = true === apply_filters( 'review_captain_submission_incentivised', false, $review );
+		$review->incentivised = true === apply_filters( 'review_captain_submission_incentivised', false, $review, $ref );
 		return $review;
 	}
 

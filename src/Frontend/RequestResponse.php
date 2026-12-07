@@ -95,7 +95,18 @@ final class RequestResponse {
 	 * @return string|null Request reference, or null.
 	 */
 	public static function record( Plugin $plugin, array $reviews, array $post ): ?string {
-		$ref = self::resolve( (string) ( $post[ self::FIELD ] ?? '' ) );
+		return self::record_ref( $plugin, $reviews, self::resolve( (string) ( $post[ self::FIELD ] ?? '' ) ) );
+	}
+
+	/**
+	 * Like record(), with a request reference already resolved by resolve().
+	 *
+	 * @param Plugin       $plugin  Plugin.
+	 * @param list<Review> $reviews Reviews stored by this submission.
+	 * @param string|null  $ref     Request reference, or null (nothing happens).
+	 * @return string|null Request reference, or null.
+	 */
+	public static function record_ref( Plugin $plugin, array $reviews, ?string $ref ): ?string {
 		if ( null === $ref || ! $reviews ) {
 			return null;
 		}

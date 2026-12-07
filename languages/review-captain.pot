@@ -3814,104 +3814,104 @@ msgstr ""
 msgid "QR code for feedback: %s"
 msgstr ""
 
-#: src/Frontend/FormHandler.php:718
+#: src/Frontend/FormHandler.php:730
 msgid "Thank you! Your review is now visible."
 msgstr ""
 
-#: src/Frontend/FormHandler.php:719
+#: src/Frontend/FormHandler.php:731
 msgid "Thank you! Your review will be published after moderation."
 msgstr ""
 
-#: src/Frontend/FormHandler.php:780 src/Frontend/Renderer.php:586
+#: src/Frontend/FormHandler.php:792 src/Frontend/Renderer.php:586
 msgid "Reviews cannot be submitted at this time."
 msgstr ""
 
-#: src/Frontend/FormHandler.php:781
+#: src/Frontend/FormHandler.php:793
 msgid "Your session has expired. Please reload the page and submit the form again."
 msgstr ""
 
-#: src/Frontend/FormHandler.php:782 src/Questions/QuestionHandler.php:213
+#: src/Frontend/FormHandler.php:794 src/Questions/QuestionHandler.php:213
 msgid "The form was submitted too quickly. Please try again."
 msgstr ""
 
-#: src/Frontend/FormHandler.php:783 src/Questions/QuestionHandler.php:214
+#: src/Frontend/FormHandler.php:795 src/Questions/QuestionHandler.php:214
 msgid "The form has expired. Please reload the page."
 msgstr ""
 
-#: src/Frontend/FormHandler.php:784 src/Questions/QuestionHandler.php:215
+#: src/Frontend/FormHandler.php:796 src/Questions/QuestionHandler.php:215
 msgid "The form is invalid. Please reload the page."
 msgstr ""
 
-#: src/Frontend/FormHandler.php:785
+#: src/Frontend/FormHandler.php:797
 msgid "You have already submitted several reviews. Please try again later."
 msgstr ""
 
-#: src/Frontend/FormHandler.php:786
+#: src/Frontend/FormHandler.php:798
 msgid "Please select a rating from 1 to 5 stars."
 msgstr ""
 
-#: src/Frontend/FormHandler.php:787
+#: src/Frontend/FormHandler.php:799
 msgid "The title is too long (maximum 150 characters)."
 msgstr ""
 
-#: src/Frontend/FormHandler.php:788
+#: src/Frontend/FormHandler.php:800
 msgid "The review text is too short."
 msgstr ""
 
-#: src/Frontend/FormHandler.php:789
+#: src/Frontend/FormHandler.php:801
 msgid "The review text is too long."
 msgstr ""
 
-#: src/Frontend/FormHandler.php:790 src/Questions/QuestionHandler.php:219
+#: src/Frontend/FormHandler.php:802 src/Questions/QuestionHandler.php:219
 msgid "Please enter your name (maximum 100 characters)."
 msgstr ""
 
-#: src/Frontend/FormHandler.php:791
+#: src/Frontend/FormHandler.php:803
 msgid "Please enter a valid email address."
 msgstr ""
 
-#: src/Frontend/FormHandler.php:792
+#: src/Frontend/FormHandler.php:804
 msgid "A review cannot be submitted with this email address. Please use a different address."
 msgstr ""
 
-#: src/Frontend/FormHandler.php:793 src/Questions/QuestionHandler.php:221
+#: src/Frontend/FormHandler.php:805 src/Questions/QuestionHandler.php:221
 msgid "Please confirm your consent to publication."
 msgstr ""
 
-#: src/Frontend/FormHandler.php:794
+#: src/Frontend/FormHandler.php:806
 msgid "Your review could not be saved. Please try again later."
 msgstr ""
 
-#: src/Frontend/FormHandler.php:795
+#: src/Frontend/FormHandler.php:807
 msgid "You have already reviewed this product."
 msgstr ""
 
-#: src/Frontend/FormHandler.php:796
+#: src/Frontend/FormHandler.php:808
 msgid "Please review at least one product."
 msgstr ""
 
-#: src/Frontend/FormHandler.php:797
+#: src/Frontend/FormHandler.php:809
 msgid "Please select 1 to 5 stars for each reviewed product."
 msgstr ""
 
-#: src/Frontend/FormHandler.php:798
+#: src/Frontend/FormHandler.php:810
 msgid "The text for a reviewed product is too short."
 msgstr ""
 
-#: src/Frontend/FormHandler.php:799
+#: src/Frontend/FormHandler.php:811
 msgid "The text for a reviewed product is too long."
 msgstr ""
 
-#: src/Frontend/FormHandler.php:800
+#: src/Frontend/FormHandler.php:812
 msgid "Only customers with a confirmed purchase can leave a review here. Please log in with your customer account or open the link from your review invitation."
 msgstr ""
 
-#: src/Frontend/FormHandler.php:801
+#: src/Frontend/FormHandler.php:813
 msgid "There is no confirmed purchase for this review. Reviews are only possible here after a confirmed purchase or through the link from a review invitation."
 msgstr ""
 
 #. translators: %s: number of days
-#: src/Frontend/FormHandler.php:804
+#: src/Frontend/FormHandler.php:816
 msgid "Reviews are only possible here up to %s day after the purchase. Your purchase was longer ago."
 msgid_plural "Reviews are only possible here up to %s days after the purchase. Your purchase was longer ago."
 msgstr[0] ""
