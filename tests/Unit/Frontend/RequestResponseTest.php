@@ -152,4 +152,50 @@ final class RequestResponseTest extends FrontendTestCase {
 		$this->assertNull( RequestResponse::resolve( '' ) );
 		$this->assertSame( '', RequestResponse::clean( str_repeat( 'a', 201 ) ) );
 	}
+
+	public function test_incentive_filter_sees_the_request_reference_before_storage(): void {
+		$calls = 0;
+		add_filter(
+			'review_captain_request_token_v1',
+			static function ( $ref, $token ) use ( &$calls ) {
+				++$calls;
+				return 'good-token' === $token ? self::UUID : $ref;
+			},
+			10,
+			2
+		);
+		$seen = array();
+		add_filter(
+			'review_captain_submission_incentivised',
+			static function ( $flag, $review, $ref = 'missing' ) use ( &$seen ) {
+				$seen[] = array( $review->meta[ RequestResponse::META_KEY ] ?? null, $ref );
+				return self::UUID === $ref ? true : $flag;
+			},
+			10,
+			3
+		);
+		// Callbacks written for the two-argument filter keep working.
+		add_filter(
+			'review_captain_submission_incentivised',
+			static function ( $flag ) {
+				return $flag;
+			},
+			20
+		);
+
+		$result = $this->handler()->process( $this->post( array( 'rc_request' => 'good-token' ) ) );
+		$this->assertTrue( $result['ok'], implode( ',', $result['errors'] ) );
+		$this->assertSame( array( array( self::UUID, self::UUID ) ), $seen );
+		$this->assertSame( 1, $calls, 'The token is resolved once per submission.' );
+		$review = Plugin::instance()->reviews()->find( (int) $result['review']->id );
+		$this->assertTrue( $review->incentivised );
+		$this->assertSame( self::UUID, $review->meta[ RequestResponse::META_KEY ] ?? null );
+		$this->assertCount( 1, $this->events );
+
+		$seen  = array();
+		$plain = $this->handler()->process( $this->post( array( 'rc_body' => 'Ohne Einladungslink, aber ebenfalls lang genug für das Formular.' ) ) );
+		$this->assertTrue( $plain['ok'] );
+		$this->assertSame( array( array( null, null ) ), $seen );
+		$this->assertFalse( Plugin::instance()->reviews()->find( (int) $plain['review']->id )->incentivised );
+	}
 }
