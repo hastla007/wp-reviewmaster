@@ -29,8 +29,12 @@ namespace {
 		/**
 		 * @param list<RC_Test_WC_Item> $items Items.
 		 * @param int                   $paid  Paid timestamp.
+		 * @param int                   $id    Order ID.
 		 */
-		public function __construct( private array $items, private int $paid ) {}
+		public function __construct( private array $items, private int $paid, private int $id = 0 ) {}
+		public function get_id(): int {
+			return $this->id;
+		}
 		public function get_items(): array {
 			return $this->items;
 		}
@@ -43,7 +47,10 @@ namespace {
 	 * Test stand-in for WC_Order_Item_Product.
 	 */
 	final class RC_Test_WC_Item {
-		public function __construct( private int $product, private int $variation = 0 ) {}
+		public function __construct( private int $product, private int $variation = 0, private int $id = 0 ) {}
+		public function get_id(): int {
+			return $this->id;
+		}
 		public function get_product_id(): int {
 			return $this->product;
 		}
@@ -295,6 +302,73 @@ namespace ReviewCaptain\Tests\Unit\Frontend {
 			$nodate = $this->form()->process( $this->form_post( array( 'rc_invite' => 'tok-nodate', 'rc_email' => 'c@example.test' ), 'event', 'e1' ) );
 			$this->assertSame( array( 'purchase_required' ), $nodate['errors'], 'an age limit needs a purchase date' );
 			$this->assertSame( '', PurchaseGate::invite_token( array( 'rc_invite' => '<script>' ) ) );
+		}
+
+		public function test_purchase_proof_counts_once_per_order_line_item(): void {
+			$this->enable( array( 'submissions' => array( 'require_purchase' => true ) ) );
+			\RC_Test_State::$user_id = 7;
+			$GLOBALS['rc_test_wc_orders'][7][] = new \RC_Test_WC_Order( array( new \RC_Test_WC_Item( 42, 0, 9001 ), new \RC_Test_WC_Item( 43, 0, 9002 ) ), time() - DAY_IN_SECONDS, 501 );
+
+			$proof = PurchaseGate::woocommerce_proof( 7, 42 );
+			$this->assertSame( 'wc-order:501:9001', $proof['reference'] );
+
+			$post  = $this->form_post( array(), 'product', '42' );
+			$first = $this->form()->process( $post );
+			$this->assertTrue( $first['ok'] );
+			$stored = Plugin::instance()->reviews()->find( (int) $first['review']->id );
+			$check  = ( new PurchaseGate( Plugin::instance() ) )->check( 'product', '42' );
+			$this->assertSame( FormHandler::proof_key( $check, 'product', '42' ), $stored->submission_key );
+			$rows = $this->rows( 'reviews' );
+
+			$second = $this->form()->process(
+				$this->form_post(
+					array(
+						'rc_name'  => 'Jemand anders',
+						'rc_email' => 'anders@example.test',
+						'rc_body'  => 'Noch eine Bewertung für denselben Kauf, diesmal mit anderem Namen.',
+					),
+					'product',
+					'42'
+				)
+			);
+			$this->assertFalse( $second['ok'] );
+			$this->assertSame( array( 'duplicate' ), $second['errors'], 'the same order line item counts once' );
+			$this->assertSame( $rows, $this->rows( 'reviews' ) );
+
+			$resent = $this->form()->process( $post );
+			$this->assertTrue( $resent['ok'], 'a resent identical form is answered like the first request' );
+			$this->assertSame( $first['review']->id, $resent['review']->id );
+			$this->assertSame( $rows, $this->rows( 'reviews' ) );
+
+			$this->assertTrue( $this->form()->process( $this->form_post( array(), 'product', '43' ) )['ok'], 'another line item of the order' );
+
+			array_unshift( $GLOBALS['rc_test_wc_orders'][7], new \RC_Test_WC_Order( array( new \RC_Test_WC_Item( 42, 0, 9100 ) ), time() - 3600, 502 ) );
+			$again = $this->form()->process( $this->form_post( array( 'rc_body' => 'Zweiter Kauf, wieder sehr zufrieden mit dem Produkt.' ), 'product', '42' ) );
+			$this->assertTrue( $again['ok'], 'a new order of the product allows one more review' );
+		}
+
+		public function test_filter_proof_reference_binds_review_once(): void {
+			$this->enable( array( 'submissions' => array( 'require_purchase' => true ) ) );
+			add_filter(
+				'review_captain_purchase_proof',
+				static function ( $proof, array $context ) {
+					$refs = array( 'tok-a' => 'booking-1', 'tok-b' => 'booking-1', 'tok-c' => '' );
+					if ( isset( $refs[ $context['invite'] ] ) ) {
+						return array( 'level' => 'attendance_confirmed', 'source' => 'invitation', 'reference' => $refs[ $context['invite'] ] );
+					}
+					return $proof;
+				},
+				10,
+				2
+			);
+
+			$this->assertTrue( $this->form()->process( $this->form_post( array( 'rc_invite' => 'tok-a' ), 'event', 'e1' ) )['ok'] );
+			$dup = $this->form()->process( $this->form_post( array( 'rc_invite' => 'tok-b', 'rc_email' => 'b@example.test', 'rc_rating' => '5' ), 'event', 'e1' ) );
+			$this->assertSame( array( 'duplicate' ), $dup['errors'], 'same booking, other token' );
+
+			$this->assertTrue( $this->form()->process( $this->form_post( array( 'rc_invite' => 'tok-c' ), 'event', 'e1' ) )['ok'], 'no reference: bound to the invitation' );
+			$dup = $this->form()->process( $this->form_post( array( 'rc_invite' => 'tok-c', 'rc_email' => 'c@example.test', 'rc_rating' => '2' ), 'event', 'e1' ) );
+			$this->assertSame( array( 'duplicate' ), $dup['errors'] );
 		}
 
 		public function test_messages_exist_for_all_codes(): void {

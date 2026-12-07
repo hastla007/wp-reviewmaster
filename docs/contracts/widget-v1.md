@@ -193,6 +193,8 @@ Ergänzungen Schema v2 (M7, standardmäßig aus):
 
 `[review_captain_qa v="1" context_type="product" context_id="123|current" limit="10"]` – listet freigegebene Fragen mit Antwort des Anbieters und ein Frageformular (admin-post `review_captain_question`, Nonce-Feld `_rc_q_nonce`, Honeypot, signierter Zeitstempel und Kontext, Rate-Limit `submissions.rate_limit_per_hour`). Felder `rc_question` (10–1000), `rc_name` (öffentlich), `rc_email` (optional, nie öffentlich), `rc_consent`. Fragen sind keine Reviews: kein Rating, keine Zählung in Übersichten, **kein Schema-Markup**, keine Review-Events. Template `templates/questions.php`.
 
+`limit` (1–50, Standard 10) gilt je Seite; ältere Fragen erreicht der Link „More questions“ (Query-Parameter `rc_qa_page`, unabhängig von `rc_page`). Nach einem Validierungsfehler bleiben Frage und Name per Entwurf (`rc_question_draft`, 10 Minuten, ohne E-Mail) erhalten; die betroffenen Felder tragen `aria-invalid`/`aria-describedby` und eine eigene Meldung (R7-18).
+
 ### Felder
 
 | Feld (`name`) | Typ | Pflicht | Regel |

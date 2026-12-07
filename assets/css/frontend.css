@@ -16,7 +16,7 @@
 	--rc-color-surface: var(--wp--preset--color--base, #fff);
 	--rc-color-border: #dcdcde;
 	--rc-color-accent: var(--wp--preset--color--primary, #2271b1);
-	--rc-color-accent-contrast: #fff;
+	--rc-color-accent-contrast: #fff; /* Dark on a light accent colour: FrontendModule::inline_css() (R7-23). */
 	--rc-color-star: #b8860b;
 	--rc-color-star-empty: #8c8f94;
 	--rc-color-focus: var(--rc-color-accent);

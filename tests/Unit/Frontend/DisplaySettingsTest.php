@@ -74,6 +74,28 @@ final class DisplaySettingsTest extends FrontendTestCase {
 		$this->assertSame( '', FrontendModule::inline_css(), 'stored garbage is never output' );
 	}
 
+	public function test_light_accent_colour_gets_dark_button_text(): void {
+		$this->assertSame( '#fff', FrontendModule::accent_text_color( '#2271b1' ), 'default accent keeps white text' );
+		$this->assertSame( FrontendModule::ACCENT_TEXT_DARK, FrontendModule::accent_text_color( '#ffd700' ) );
+		$this->assertSame( FrontendModule::ACCENT_TEXT_DARK, FrontendModule::accent_text_color( '#FD0' ), 'short form' );
+		$this->assertSame( '#fff', FrontendModule::accent_text_color( 'gold' ), 'no hex value: unchanged' );
+		$this->assertEqualsWithDelta( 21.0, FrontendModule::contrast( 1.0, (float) FrontendModule::luminance( '#000' ) ), 0.01 );
+
+		$this->settings( array( 'display' => array( 'accent_color' => '#ffd700' ) ) );
+		$this->assertSame( '.rc-widget,.rc-form,.rc-cta{--rc-color-accent:#ffd700;--rc-color-accent-contrast:#1d2327}', FrontendModule::inline_css() );
+		$white = FrontendModule::contrast( 1.0, (float) FrontendModule::luminance( '#ffd700' ) );
+		$dark  = FrontendModule::contrast( (float) FrontendModule::luminance( '#1d2327' ), (float) FrontendModule::luminance( '#ffd700' ) );
+		$this->assertLessThan( 4.5, $white );
+		$this->assertGreaterThanOrEqual( 4.5, $dark );
+
+		// Without the setting, the theme's primary colour (theme.json) is checked.
+		$this->settings( array( 'display' => array( 'accent_color' => '' ) ) );
+		\RC_Test_State::$global_settings = array( 'color' => array( 'palette' => array( 'theme' => array( array( 'slug' => 'base', 'color' => '#000000' ), array( 'slug' => 'primary', 'color' => '#F5E642' ) ) ) ) );
+		$this->assertSame( '.rc-widget,.rc-form,.rc-cta{--rc-color-accent-contrast:#1d2327}', FrontendModule::inline_css() );
+		\RC_Test_State::$global_settings['color']['palette']['theme'][1]['color'] = '#0b3d91';
+		$this->assertSame( '', FrontendModule::inline_css(), 'dark primary keeps white text' );
+	}
+
 	public function test_colour_values_are_validated_on_save(): void {
 		$field = SettingsSchema::fields()['display']['star_color'];
 		$this->assertSame( '#abcdef', SettingsSchema::sanitize_value( $field, ' #ABCDEF ' ) );

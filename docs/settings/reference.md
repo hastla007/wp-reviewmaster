@@ -217,6 +217,7 @@ Diese Werte sind die **Voreinstellung für neue Widgets**. Einzelne Widgets kön
 ### Sternfarbe und Akzentfarbe (`star_color`, `accent_color`)
 - **Standard:** leer = Farbe aus Theme bzw. Plugin-CSS. Erlaubt sind Hex-Werte (`#rgb` oder `#rrggbb`); ungültige Eingaben werden abgewiesen.
 - **Folgen:** Die Werte werden als CSS-Variablen `--rc-color-star` und `--rc-color-accent` an das Plugin-CSS angehängt (nur wenn „Plugin-CSS laden“ an ist). Achten Sie auf ausreichenden Kontrast (Barrierefreiheit).
+- **Kontrast (R7-23):** Die Schrift auf Schaltflächen (`--rc-color-accent-contrast`) ist weiß; erreicht Weiß auf der Akzentfarbe (Einstellung, sonst die Theme-Palettenfarbe `primary` aus theme.json) keine 4,5:1, schaltet das Plugin sie auf dunkel (`#1d2327`). Den Kontrast der Links zum Seitenhintergrund prüft das Plugin nicht.
 
 ### Widget-Vorgaben (`widget_limit`, `widget_layout`, `widget_columns`, `widget_heading_level`, `widget_new_tab`)
 - **Zweck:** Vorgaben für Widgets, Blöcke, Shortcodes und Elementor-Widgets, die keinen eigenen Wert haben. **Standard:** 6 Bewertungen (1–50), Raster, 3 Spalten (1–4), Überschriftenebene h2 (h2–h6), Links zum Original im selben Tab.

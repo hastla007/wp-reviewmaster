@@ -32,6 +32,11 @@ final class FrontendModule implements Module {
 	public const SHORTCODE_CTA     = 'review_captain_cta';
 
 	/**
+	 * Dark text colour on a light accent colour (R7-23).
+	 */
+	public const ACCENT_TEXT_DARK = '#1d2327';
+
+	/**
 	 * Plugin.
 	 */
 	private Plugin $plugin;
@@ -251,6 +256,10 @@ final class FrontendModule implements Module {
 	/**
 	 * Colour settings as CSS custom properties (SET-RC-22). Empty settings add nothing, so the
 	 * theme or plugin CSS defaults apply. Values are validated hex colours (SettingsSchema 'color').
+	 *
+	 * Button text on the accent colour is white by default; for a light accent colour (the setting,
+	 * otherwise the theme's "primary" palette colour) it switches to dark when white would fall
+	 * below 4.5:1 (WCAG AA, R7-23).
 	 */
 	public static function inline_css(): string {
 		$settings = Plugin::instance()->settings();
@@ -264,7 +273,75 @@ final class FrontendModule implements Module {
 				$vars[] = $property . ':' . strtolower( $value );
 			}
 		}
+		$accent = (string) $settings->get( 'display', 'accent_color', '' );
+		if ( ! preg_match( '/^#(?:[0-9a-f]{3}){1,2}$/i', $accent ) ) {
+			$accent = self::theme_primary_color();
+		}
+		if ( '' !== $accent && self::ACCENT_TEXT_DARK === self::accent_text_color( $accent ) ) {
+			$vars[] = '--rc-color-accent-contrast:' . self::ACCENT_TEXT_DARK;
+		}
 		return $vars ? '.rc-widget,.rc-form,.rc-cta{' . implode( ';', $vars ) . '}' : '';
+	}
+
+	/**
+	 * Text colour for buttons on an accent colour: white while it reaches 4.5:1, otherwise the dark
+	 * colour when that contrasts better (R7-23).
+	 *
+	 * @param string $hex Accent colour (#rgb or #rrggbb).
+	 */
+	public static function accent_text_color( string $hex ): string {
+		$accent = self::luminance( $hex );
+		if ( null === $accent ) {
+			return '#fff';
+		}
+		$white = self::contrast( 1.0, $accent );
+		$dark  = self::contrast( (float) self::luminance( self::ACCENT_TEXT_DARK ), $accent );
+		return $white < 4.5 && $dark > $white ? self::ACCENT_TEXT_DARK : '#fff';
+	}
+
+	/**
+	 * Contrast ratio of two relative luminances (WCAG 2).
+	 *
+	 * @param float $a Luminance.
+	 * @param float $b Luminance.
+	 */
+	public static function contrast( float $a, float $b ): float {
+		return ( max( $a, $b ) + 0.05 ) / ( min( $a, $b ) + 0.05 );
+	}
+
+	/**
+	 * Relative luminance of a hex colour (WCAG 2), null when it is not one.
+	 *
+	 * @param string $hex Colour (#rgb or #rrggbb).
+	 */
+	public static function luminance( string $hex ): ?float {
+		if ( ! preg_match( '/^#([0-9a-f]{3}|[0-9a-f]{6})$/i', $hex, $m ) ) {
+			return null;
+		}
+		$h = 3 === strlen( $m[1] ) ? $m[1][0] . $m[1][0] . $m[1][1] . $m[1][1] . $m[1][2] . $m[1][2] : $m[1];
+		$l = array();
+		foreach ( array( 0, 2, 4 ) as $offset ) {
+			$c   = hexdec( substr( $h, $offset, 2 ) ) / 255;
+			$l[] = $c <= 0.04045 ? $c / 12.92 : ( ( $c + 0.055 ) / 1.055 ) ** 2.4;
+		}
+		return 0.2126 * $l[0] + 0.7152 * $l[1] + 0.0722 * $l[2];
+	}
+
+	/**
+	 * The theme's "primary" palette colour as hex (theme.json), '' when unknown. The CSS uses it as
+	 * the default accent colour (--wp--preset--color--primary).
+	 */
+	private static function theme_primary_color(): string {
+		if ( ! function_exists( 'wp_get_global_settings' ) ) {
+			return '';
+		}
+		$palette = wp_get_global_settings( array( 'color', 'palette', 'theme' ) );
+		foreach ( is_array( $palette ) ? $palette : array() as $entry ) {
+			if ( is_array( $entry ) && 'primary' === ( $entry['slug'] ?? '' ) && is_string( $entry['color'] ?? null ) && preg_match( '/^#(?:[0-9a-f]{3}){1,2}$/i', $entry['color'] ) ) {
+				return strtolower( $entry['color'] );
+			}
+		}
+		return '';
 	}
 
 	/**

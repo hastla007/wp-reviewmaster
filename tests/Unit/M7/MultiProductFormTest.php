@@ -106,4 +106,58 @@ final class MultiProductFormTest extends M7TestCase {
 		( new \ReviewCaptain\Privacy\PersonalData( Plugin::instance()->reviews(), Plugin::instance()->settings() ) )->erase( 'carla@example.test' );
 		$this->assertNull( Plugin::instance()->reviews()->find( (int) $res['reviews'][0]->id )->submission_key );
 	}
+
+	public function test_draft_keeps_item_ratings_and_texts_and_marks_failed_items(): void {
+		$res = $this->multi(
+			array(
+				'11' => $this->item( '5' ),
+				'12' => array( 'rating' => '', 'body' => 'Ohne Sterne, aber mit genug Text für die Prüfung.' ),
+				'13' => array( 'rating' => '2', 'body' => 'kurz' ),
+				'99' => $this->item( '4' ),
+			),
+			array( '11', '12', '13' ),
+			array( 'rc_consent' => '' )
+		);
+		$this->assertFalse( $res['ok'] );
+		$this->assertSame( array( 'item_rating', 'item_body_short', 'consent' ), $res['errors'] );
+		parse_str( (string) parse_url( strtok( $res['redirect'], '#' ), PHP_URL_QUERY ), $query );
+		$draft = get_transient( 'review_captain_draft_' . $query['rc_draft'] );
+		$this->assertSame( array( '11', '12', '13' ), array_map( 'strval', array_keys( $draft['items'] ) ), 'only signed contexts are kept' );
+
+		$_GET = $query;
+		$html = $this->module->shortcode_form( array( 'v' => '1', 'context_type' => 'product', 'context_ids' => '11,12,13' ) );
+		$this->assertMatchesRegularExpression( '/name="rc_items\[11\]\[rating\]" value="5" checked=/', $html, 'stars kept (R7-17)' );
+		$this->assertMatchesRegularExpression( '/name="rc_items\[13\]\[rating\]" value="2" checked=/', $html );
+		$this->assertStringContainsString( '>Produkt entspricht der Beschreibung, gute Qualität.</textarea>', $html );
+		$this->assertStringContainsString( '>kurz</textarea>', $html );
+
+		// R7-22: the error codes are shown at the positions they refer to.
+		$this->assertStringContainsString( 'aria-invalid="true" aria-describedby="rc-form-1-item-12-rating-error"', $html );
+		$this->assertStringContainsString( 'id="rc-form-1-item-12-rating-error"', $html );
+		$this->assertStringContainsString( 'aria-invalid="true" aria-describedby="rc-form-1-item-13-body-error"', $html );
+		$this->assertStringNotContainsString( 'rc-form-1-item-11-body-error', $html );
+		$this->assertStringNotContainsString( 'rc-form-1-items-error', $html, 'marked per item, no extra group message' );
+
+		$_GET = array(
+			'rc_form'  => '2', // Second form on this page.
+			'rc_error' => 'items_empty',
+		);
+		$html = $this->module->shortcode_form( array( 'v' => '1', 'context_type' => 'product', 'context_ids' => '11,12' ) );
+		$this->assertStringContainsString( 'id="rc-form-2-items-error"', $html );
+		$this->assertStringContainsString( 'Please review at least one product.</p>', $html );
+	}
+
+	public function test_draft_items_are_bounded_and_sanitised(): void {
+		$items = FormHandler::draft_items(
+			array(
+				'11' => array( 'rating' => '9', 'body' => '<b>Text</b> ' . str_repeat( 'x', 50 ) ),
+				'12' => array( 'rating' => '', 'body' => '  ' ),
+				'13' => 'kein Array',
+			),
+			array( '11', '12', '13', 'bad id' ),
+			20
+		);
+		$this->assertSame( array( '11' => array( 'rating' => '', 'body' => 'Text xxxxxxxxxxxxxxx' ) ), $items );
+		$this->assertSame( array(), FormHandler::draft_items( 'nichts', array( '11' ), 20 ) );
+	}
 }
