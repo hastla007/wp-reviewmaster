@@ -52,7 +52,7 @@ Offizielle API-Synchronisierung, automatische Bewertungsanfragen und erweiterte 
 
 Der kostenlose Core stellt keine Verbindung zu externen Diensten her: Er führt keine serverseitigen HTTP-Anfragen aus, lädt im Frontend keine Schriften, Skripte, Bilder oder Avatare von Drittanbietern und sendet keine Nutzungs- oder Telemetriedaten. Bewertungen externer Plattformen pflegst du im Core manuell; die Links zu Profilen und Originalbewertungen sind normale Links, die erst beim Anklicken durch den Besucher aufgerufen werden.
 
-Für Erweiterungen enthält der Core eine Klick-zum-Laden-Richtlinie (feste Host-Liste: youtube-nocookie.com, player.vimeo.com, widget.trustpilot.com, widgets.trustedshops.com). Der Core selbst bettet darüber nichts ein. Nutzt ein Add-on sie, lädt erst der Klick des Besuchers den Inhalt vom jeweiligen Anbieter; vorher wird nichts übertragen.
+Für Erweiterungen enthält der Core eine Klick-zum-Laden-Richtlinie (feste Host-Liste: youtube-nocookie.com, www.youtube-nocookie.com, player.vimeo.com, widget.trustpilot.com, widgets.trustedshops.com, integrations.etrusted.com). Der Core selbst bettet darüber nichts ein. Nutzt ein Add-on sie, lädt erst der Klick des Besuchers den Inhalt vom jeweiligen Anbieter; vorher wird nichts übertragen.
 
 Das separat lizenzierte Add-on Review Captain Pro verbindet sich mit dem Lizenzserver seines Anbieters und – nur nach Einrichtung durch dich – mit Plattform-APIs (Google, Trustpilot, Trusted Shops, Apple, Google Play). Diese Dienste beschreibt die readme.txt von Review Captain Pro.
 

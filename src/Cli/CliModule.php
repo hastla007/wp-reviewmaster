@@ -69,7 +69,7 @@ final class CliModule implements Module {
 			'options'  => array( 'table', 'json', 'csv', 'yaml' ),
 		);
 		return array(
-			'jobs run'           => array(
+			'jobs run'               => array(
 				'method'    => 'jobs_run',
 				'shortdesc' => __( 'Process due background jobs (for system cron).', 'review-captain' ),
 				'synopsis'  => array(
@@ -81,7 +81,7 @@ final class CliModule implements Module {
 					),
 				),
 			),
-			'jobs list'          => array(
+			'jobs list'              => array(
 				'method'    => 'jobs_list',
 				'shortdesc' => __( 'List jobs.', 'review-captain' ),
 				'synopsis'  => array(
@@ -99,7 +99,7 @@ final class CliModule implements Module {
 					$format,
 				),
 			),
-			'jobs retry'         => array(
+			'jobs retry'             => array(
 				'method'    => 'jobs_retry',
 				'shortdesc' => __( 'Requeue job.', 'review-captain' ),
 				'synopsis'  => array(
@@ -109,12 +109,12 @@ final class CliModule implements Module {
 					),
 				),
 			),
-			'jobs stats'         => array(
+			'jobs stats'             => array(
 				'method'    => 'jobs_stats',
 				'shortdesc' => __( 'Show job counts.', 'review-captain' ),
 				'synopsis'  => array( $format ),
 			),
-			'maintenance run'    => array(
+			'maintenance run'        => array(
 				'method'    => 'maintenance_run',
 				'shortdesc' => __( 'Run retention and cleanup.', 'review-captain' ),
 				'synopsis'  => array(
@@ -125,7 +125,7 @@ final class CliModule implements Module {
 					),
 				),
 			),
-			'reconcile'          => array(
+			'reconcile'              => array(
 				'method'    => 'reconcile',
 				'shortdesc' => __( 'Consistency check after upgrade/restore.', 'review-captain' ),
 				'synopsis'  => array(
@@ -144,12 +144,12 @@ final class CliModule implements Module {
 					$format,
 				),
 			),
-			'doctor'             => array(
+			'doctor'                 => array(
 				'method'    => 'doctor',
 				'shortdesc' => __( 'Check schema, cron, and keys.', 'review-captain' ),
 				'synopsis'  => array( $format ),
 			),
-			'dev seed'           => array(
+			'dev seed'               => array(
 				'method'    => 'dev_seed',
 				'shortdesc' => __( 'Generate test data (development only).', 'review-captain' ),
 				'synopsis'  => array(
@@ -172,13 +172,25 @@ final class CliModule implements Module {
 					),
 				),
 			),
-			'schema upgrade'     => array(
+			'cleanup-cron'           => array(
+				'method'    => 'cleanup_cron',
+				'shortdesc' => __( 'Remove leftover scheduled events of Review Captain on sites where the plugin is not active.', 'review-captain' ),
+				'synopsis'  => array(
+					array(
+						'type'        => 'flag',
+						'name'        => 'network',
+						'optional'    => true,
+						'description' => __( 'All sites of the network (multisite).', 'review-captain' ),
+					),
+				),
+			),
+			'schema upgrade'         => array(
 				'method'    => 'schema_upgrade',
 				'shortdesc' => __( 'Install/update database schema.', 'review-captain' ),
 				'synopsis'  => array(),
 			),
 			// SET-RC-18: settings with the same checks and rights as the settings page.
-			'settings list'      => array(
+			'settings list'          => array(
 				'method'    => 'settings_list',
 				'shortdesc' => __( 'List settings with current value and default.', 'review-captain' ),
 				'synopsis'  => array(
@@ -191,7 +203,7 @@ final class CliModule implements Module {
 					$format,
 				),
 			),
-			'settings get'       => array(
+			'settings get'           => array(
 				'method'    => 'settings_get',
 				'shortdesc' => __( 'Print the value of a setting (section.key).', 'review-captain' ),
 				'synopsis'  => array(
@@ -209,7 +221,7 @@ final class CliModule implements Module {
 					),
 				),
 			),
-			'settings set'       => array(
+			'settings set'           => array(
 				'method'    => 'settings_set',
 				'shortdesc' => __( 'Change a setting (validated and logged as on the settings page; needs --user).', 'review-captain' ),
 				'synopsis'  => array(
@@ -236,7 +248,7 @@ final class CliModule implements Module {
 					),
 				),
 			),
-			'settings reset'     => array(
+			'settings reset'         => array(
 				'method'    => 'settings_reset',
 				'shortdesc' => __( 'Reset sections or all settings to the defaults (a backup is created; needs --user).', 'review-captain' ),
 				'synopsis'  => array(
@@ -258,7 +270,7 @@ final class CliModule implements Module {
 					),
 				),
 			),
-			'settings export'    => array(
+			'settings export'        => array(
 				'method'    => 'settings_export',
 				'shortdesc' => __( 'Print the configuration as JSON or write it to a file (without credentials; contact details only with --with-contacts).', 'review-captain' ),
 				'synopsis'  => array(
@@ -275,7 +287,7 @@ final class CliModule implements Module {
 					),
 				),
 			),
-			'settings import'    => array(
+			'settings import'        => array(
 				'method'    => 'settings_import',
 				'shortdesc' => __( 'Import the configuration from a JSON file; --dry-run only shows the preview (needs --user).', 'review-captain' ),
 				'synopsis'  => array(

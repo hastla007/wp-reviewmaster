@@ -709,7 +709,7 @@ msgstr ""
 msgid "The file could not be imported: not a valid Review Captain configuration export or unsupported version."
 msgstr ""
 
-#: src/Admin/Notices.php:57 src/Cli/Commands.php:674
+#: src/Admin/Notices.php:57 src/Cli/Commands.php:721
 msgid "The import contains no changes compared to the current settings."
 msgstr ""
 
@@ -1101,6 +1101,7 @@ msgstr ""
 msgid "Any rating"
 msgstr ""
 
+#. translators: %d: stars on a 5-point scale
 #: src/Admin/ReviewsPage.php:115
 msgid "%d out of 5 or higher (converted)"
 msgstr ""
@@ -1169,6 +1170,7 @@ msgstr ""
 msgid "– no profile –"
 msgstr ""
 
+#. translators: %d: rating value
 #: src/Admin/ReviewsPage.php:260 src/Admin/ReviewsPage.php:359
 msgid "%d out of 5"
 msgstr ""
@@ -1237,6 +1239,7 @@ msgstr ""
 msgid "Site testimonial (text testimonial) – not output as a platform review."
 msgstr ""
 
+#. translators: %s: platform name
 #: src/Admin/ReviewsPage.php:325
 msgid "Content comes from %s and cannot be changed here. You can change the visibility (status), the profile, and the reference."
 msgstr ""
@@ -2583,6 +2586,7 @@ msgstr ""
 msgid "Carousel, platform bar and floating badge. Available with Review Captain Pro."
 msgstr ""
 
+#. translators: %s: title of the hint line
 #: src/Admin/SettingsHints.php:177
 msgid "Learn more: %s"
 msgstr ""
@@ -2591,6 +2595,7 @@ msgstr ""
 msgid "Pro"
 msgstr ""
 
+#. translators: %s: title of the hint line
 #: src/Admin/SettingsHints.php:177
 msgid "Learn more"
 msgstr ""
@@ -2611,7 +2616,9 @@ msgstr ""
 msgid "More options"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1018 src/Cli/Commands.php:496
+#. translators: 1: role, 2: capability
+#. translators: 1: field, 2: message
+#: src/Admin/SettingsPage.php:1018 src/Cli/Commands.php:543
 msgid "%1$s: %2$s"
 msgstr ""
 
@@ -2647,22 +2654,27 @@ msgstr ""
 msgid "Managed by an extension; cannot be changed right now."
 msgstr ""
 
+#. translators: %s: date and time
 #: src/Admin/SettingsPage.php:1255
 msgid "Confirmed on %s. Deleting the plugin removes all Review Captain data of this site."
 msgstr ""
 
+#. translators: 1: country profile, 2: key, 3: date and time
 #: src/Admin/SettingsPage.php:1300
 msgid "Last applied: %1$s (%2$s) on %3$s. Values may have been changed since."
 msgstr ""
 
+#. translators: %s: country profile
 #: src/Admin/SettingsPage.php:1328
 msgid "Proposal: %s"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1349 src/Cli/Commands.php:711
+#. translators: %s: date
+#: src/Admin/SettingsPage.php:1349 src/Cli/Commands.php:758
 msgid "released on %s"
 msgstr ""
 
+#. translators: %s: default wording of the language file
 #: src/Admin/SettingsPage.php:1388
 msgid "(default: %s)"
 msgstr ""
@@ -2675,10 +2687,12 @@ msgstr ""
 msgid "Data older than the new period is deleted at the next daily clean-up and cannot be restored."
 msgstr ""
 
+#. translators: 1: number of reviews, 2: number of product questions
 #: src/Admin/SettingsPage.php:1406
 msgid "Affected now: email addresses of %1$s reviews and %2$s product questions."
 msgstr ""
 
+#. translators: %s: number of reviews
 #: src/Admin/SettingsPage.php:1410
 msgid "Affected now: %s approved reviews."
 msgstr ""
@@ -2699,10 +2713,13 @@ msgstr ""
 msgid "Would tell visitors less about how reviews are checked than now, so it is not ticked by default."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1464 src/Cli/Commands.php:662
+#. translators: 1: fields, 2: reason
+#. translators: 1: settings keys, 2: reason
+#: src/Admin/SettingsPage.php:1464 src/Cli/Commands.php:709
 msgid "Not applied, previous values are kept: %1$s. %2$s"
 msgstr ""
 
+#. translators: %s: date
 #: src/Admin/SettingsPage.php:1492
 msgid "Backup from %s. Restoring backs up the current state first."
 msgstr ""
@@ -2827,15 +2844,16 @@ msgstr ""
 msgid "Note"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1344 src/Cli/Commands.php:763
+#: src/Admin/SettingsPage.php:1344 src/Cli/Commands.php:810
 msgid "unchanged"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1346 src/Cli/Commands.php:708
+#: src/Admin/SettingsPage.php:1346 src/Cli/Commands.php:755
 msgid "not legally reviewed"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1351 src/Cli/Commands.php:711
+#. translators: %s: date
+#: src/Admin/SettingsPage.php:1351 src/Cli/Commands.php:758
 msgid "not needed"
 msgstr ""
 
@@ -2936,24 +2954,28 @@ msgctxt "confirmation word; must be DELETE, LÖSCHEN or LOESCHEN"
 msgid "DELETE"
 msgstr ""
 
+#. translators: %s: number of reviews
 #: src/Admin/SettingsPage.php:1069
 msgid "Contact address: the next clean-up removes the email address from %s review. The review stays."
 msgid_plural "Contact address: the next clean-up removes the email address from %s reviews. The reviews stay."
 msgstr[0] ""
 msgstr[1] ""
 
+#. translators: %s: number of product questions
 #: src/Admin/SettingsPage.php:1072
 msgid "Contact address: the next clean-up also removes the email address from %s product question. The question stays."
 msgid_plural "Contact address: the next clean-up also removes the email address from %s product questions. The questions stay."
 msgstr[0] ""
 msgstr[1] ""
 
+#. translators: %s: number of reviews
 #: src/Admin/SettingsPage.php:1080
 msgid "Approved reviews: the next clean-up deletes %s review for good."
 msgid_plural "Approved reviews: the next clean-up deletes %s reviews for good."
 msgstr[0] ""
 msgstr[1] ""
 
+#. translators: %s: number of settings
 #: src/Admin/SettingsPage.php:1500
 msgid "Restoring changes %s setting – show"
 msgid_plural "Restoring changes %s settings – show"
@@ -3012,6 +3034,7 @@ msgstr ""
 msgid "Privacy & retention"
 msgstr ""
 
+#. translators: 1: completed steps, 2: total steps
 #: src/Admin/SetupChecklist.php:198
 msgid "%1$d of %2$d steps completed or skipped. Every step is optional; skipping does not change any settings."
 msgstr ""
@@ -3088,6 +3111,7 @@ msgstr ""
 msgid "Delete profile"
 msgstr ""
 
+#. translators: 1: profile label, 2: number of reviews
 #: src/Admin/SourcesPage.php:156
 msgid "Delete the profile “%1$s”? %2$s assigned reviews are kept and will not be deleted."
 msgstr ""
@@ -3152,6 +3176,7 @@ msgstr ""
 msgid "No minimum rating"
 msgstr ""
 
+#. translators: %d: stars
 #: src/Admin/WidgetsPage.php:178
 msgid "%d out of 5 and up"
 msgstr ""
@@ -3261,78 +3286,86 @@ msgid "Generate test data (development only)."
 msgstr ""
 
 #: src/Cli/CliModule.php:177
-msgid "Install/update database schema."
+msgid "Remove leftover scheduled events of Review Captain on sites where the plugin is not active."
 msgstr ""
 
 #: src/Cli/CliModule.php:183
-msgid "List settings with current value and default."
+msgid "All sites of the network (multisite)."
 msgstr ""
 
 #: src/Cli/CliModule.php:189
-msgid "Only show this section, e.g. privacy."
+msgid "Install/update database schema."
 msgstr ""
 
-#: src/Cli/CliModule.php:196
-msgid "Print the value of a setting (section.key)."
+#: src/Cli/CliModule.php:195
+msgid "List settings with current value and default."
 msgstr ""
 
 #: src/Cli/CliModule.php:201
+msgid "Only show this section, e.g. privacy."
+msgstr ""
+
+#: src/Cli/CliModule.php:208
+msgid "Print the value of a setting (section.key)."
+msgstr ""
+
+#: src/Cli/CliModule.php:213
 msgid "section.key, e.g. submissions.min_text_length."
 msgstr ""
 
-#: src/Cli/CliModule.php:214
+#: src/Cli/CliModule.php:226
 msgid "Change a setting (validated and logged as on the settings page; needs --user)."
 msgstr ""
 
-#: src/Cli/CliModule.php:223
+#: src/Cli/CliModule.php:235
 msgid "New value. Yes/no: 1/0, true/false, on/off. Lists (roles): separated by commas."
 msgstr ""
 
-#: src/Cli/CliModule.php:229
+#: src/Cli/CliModule.php:241
 msgid "Confirmation word (DELETE), needed when switching on privacy.delete_data_on_uninstall."
 msgstr ""
 
-#: src/Cli/CliModule.php:235
+#: src/Cli/CliModule.php:247
 msgid "Alias for --confirm."
 msgstr ""
 
-#: src/Cli/CliModule.php:241
+#: src/Cli/CliModule.php:253
 msgid "Reset sections or all settings to the defaults (a backup is created; needs --user)."
 msgstr ""
 
-#: src/Cli/CliModule.php:263
+#: src/Cli/CliModule.php:275
 msgid "Print the configuration as JSON or write it to a file (without credentials; contact details only with --with-contacts)."
 msgstr ""
 
-#: src/Cli/CliModule.php:274
+#: src/Cli/CliModule.php:286
 msgid "Export with contact details (recipient addresses, brand name, sender details)."
 msgstr ""
 
-#: src/Cli/CliModule.php:280
+#: src/Cli/CliModule.php:292
 msgid "Import the configuration from a JSON file; --dry-run only shows the preview (needs --user)."
 msgstr ""
 
-#: src/Cli/CliModule.php:308
+#: src/Cli/CliModule.php:320
 msgid "List the country profiles (DE, AT, CH, EU, OTHER)."
 msgstr ""
 
-#: src/Cli/CliModule.php:313
+#: src/Cli/CliModule.php:325
 msgid "Show the values a country profile proposes, with current value and legal review status."
 msgstr ""
 
-#: src/Cli/CliModule.php:318 src/Cli/CliModule.php:330
+#: src/Cli/CliModule.php:330 src/Cli/CliModule.php:342
 msgid "Profile key: DE, AT, CH, EU or OTHER."
 msgstr ""
 
-#: src/Cli/CliModule.php:325
+#: src/Cli/CliModule.php:337
 msgid "Apply a country profile: --dry-run shows the changes, --yes applies them (needs --user)."
 msgstr ""
 
-#: src/Cli/CliModule.php:336
+#: src/Cli/CliModule.php:348
 msgid "Only these settings, separated by commas (section.key). Default: the values ticked by default in the preview."
 msgstr ""
 
-#: src/Cli/CliModule.php:347
+#: src/Cli/CliModule.php:359
 msgid "Apply, including values that are not legally reviewed."
 msgstr ""
 
@@ -3426,133 +3459,169 @@ msgstr ""
 msgid "Schema is at version %d."
 msgstr ""
 
-#: src/Cli/Commands.php:337
+#: src/Cli/Commands.php:322
+msgid "The --network option needs a multisite installation."
+msgstr ""
+
+#. translators: %s: setting key
+#: src/Cli/Commands.php:384
 msgid "Unknown setting “%s”. Format: section.key, see “wp review-captain settings list”."
 msgstr ""
 
-#: src/Cli/Commands.php:350
+#: src/Cli/Commands.php:397
 msgid "Please name a user with --user=<ID|login> who may change the settings (capability review_captain_manage_settings)."
 msgstr ""
 
-#: src/Cli/Commands.php:356
+#. translators: %s: tab
+#: src/Cli/Commands.php:403
 msgid "The user lacks the permission for section “%s” (privacy: review_captain_manage_privacy, access: promote_users)."
 msgstr ""
 
-#: src/Cli/Commands.php:387
+#: src/Cli/Commands.php:434
 msgid "Unknown section."
 msgstr ""
 
-#: src/Cli/Commands.php:450
+#: src/Cli/Commands.php:497
 msgid "This value is set by the plugin and cannot be changed directly."
 msgstr ""
 
-#: src/Cli/Commands.php:454
+#: src/Cli/Commands.php:501
 msgid "This setting belongs to an extension and cannot be changed right now."
 msgstr ""
 
-#: src/Cli/Commands.php:464
+#: src/Cli/Commands.php:511
 msgid "Please give 1 or 0 (true/false, on/off, yes/no)."
 msgstr ""
 
-#: src/Cli/Commands.php:501
+#. translators: 1: setting key, 2: message
+#: src/Cli/Commands.php:548
 msgid "%1$s was not saved: %2$s"
 msgstr ""
 
-#: src/Cli/Commands.php:506
+#. translators: %s: setting key
+#: src/Cli/Commands.php:553
 msgid "%s is unchanged."
 msgstr ""
 
-#: src/Cli/Commands.php:510
+#. translators: 1: setting key, 2: value
+#: src/Cli/Commands.php:557
 msgid "%1$s saved: %2$s"
 msgstr ""
 
-#: src/Cli/Commands.php:544
+#: src/Cli/Commands.php:591
 msgid "Give one or more sections or --all."
 msgstr ""
 
-#: src/Cli/Commands.php:550
+#. translators: %s: tabs
+#: src/Cli/Commands.php:597
 msgid "Unknown section: %s"
 msgstr ""
 
-#: src/Cli/Commands.php:555
+#: src/Cli/Commands.php:602
 msgid "Reset only with --yes. Reviews, profiles and history stay unchanged; the previous state is backed up."
 msgstr ""
 
-#: src/Cli/Commands.php:566
+#. translators: %s: tabs
+#: src/Cli/Commands.php:613
 msgid "Add-on settings only, which are kept on reset: %s"
 msgstr ""
 
-#: src/Cli/Commands.php:571
+#. translators: %s: tabs
+#: src/Cli/Commands.php:618
 msgid "Skipped without permission: %s"
 msgstr ""
 
-#: src/Cli/Commands.php:574
+#: src/Cli/Commands.php:621
 msgid "Nothing was reset."
 msgstr ""
 
-#: src/Cli/Commands.php:578
+#. translators: %s: tabs
+#: src/Cli/Commands.php:625
 msgid "Reset: %s. The previous state was backed up."
 msgstr ""
 
-#: src/Cli/Commands.php:609
+#. translators: %s: file
+#: src/Cli/Commands.php:656
 msgid "File %s could not be written."
 msgstr ""
 
-#: src/Cli/Commands.php:613
+#. translators: %s: file
+#: src/Cli/Commands.php:660
 msgid "Configuration exported to %s (without credentials)."
 msgstr ""
 
-#: src/Cli/Commands.php:632
+#: src/Cli/Commands.php:679
 msgid "Import file not found or not readable."
 msgstr ""
 
-#: src/Cli/Commands.php:639
+#: src/Cli/Commands.php:686
 msgid "The file is empty or larger than 200 KB."
 msgstr ""
 
-#: src/Cli/Commands.php:643
+#: src/Cli/Commands.php:690
 msgid "Apply the import only with --yes, or show a preview with --dry-run."
 msgstr ""
 
-#: src/Cli/Commands.php:653
+#: src/Cli/Commands.php:700
 msgid "Not a valid Review Captain configuration export, or unsupported version."
 msgstr ""
 
-#: src/Cli/Commands.php:681
+#. translators: %s: tabs
+#: src/Cli/Commands.php:728
 msgid "Ignored without permission: %s"
 msgstr ""
 
-#: src/Cli/Commands.php:685 src/Cli/Commands.php:851
+#. translators: %d: number of changes
+#: src/Cli/Commands.php:732 src/Cli/Commands.php:898
 msgid "Dry run: %d changes, nothing saved."
 msgstr ""
 
-#: src/Cli/Commands.php:694
+#. translators: %d: number of changes
+#: src/Cli/Commands.php:741
 msgid "%d settings imported. The previous state was backed up."
 msgstr ""
 
-#: src/Cli/Commands.php:747
+#. translators: %s: profile key
+#: src/Cli/Commands.php:794
 msgid "Unknown country profile “%s”. Known: DE, AT, CH, EU, OTHER."
 msgstr ""
 
-#: src/Cli/Commands.php:814
+#: src/Cli/Commands.php:861
 msgid "Apply the profile only with --yes, or show the changes with --dry-run."
 msgstr ""
 
-#: src/Cli/Commands.php:835
+#. translators: %s: settings keys
+#: src/Cli/Commands.php:882
 msgid "Skipped (not in the profile, unchanged or without permission): %s"
 msgstr ""
 
-#: src/Cli/Commands.php:840
+#: src/Cli/Commands.php:887
 msgid "The profile contains no changes compared to the current settings."
 msgstr ""
 
-#: src/Cli/Commands.php:847
+#. translators: %s: settings keys
+#: src/Cli/Commands.php:894
 msgid "Not legally reviewed: %s"
 msgstr ""
 
-#: src/Cli/Commands.php:861
+#. translators: 1: number of settings, 2: profile key
+#: src/Cli/Commands.php:908
 msgid "%1$d settings changed by the country profile %2$s. The previous state was backed up."
 msgstr ""
+
+#. translators: %d: number of sites
+#: src/Cli/Commands.php:343
+msgid "Skipped %d site where Review Captain is active (its events are needed there)."
+msgid_plural "Skipped %d sites where Review Captain is active (their events are needed there)."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of sites
+#: src/Cli/Commands.php:351
+msgid "Removed the scheduled events on %d site."
+msgid_plural "Removed the scheduled events on %d sites."
+msgstr[0] ""
+msgstr[1] ""
 
 #: src/Connectors/ConnectorsModule.php:60
 msgid "Connectors"
@@ -3884,18 +3953,22 @@ msgstr ""
 msgid "A benefit was granted for this review"
 msgstr ""
 
+#. translators: {brand} is a placeholder for the brand or site name and must stay as is.
 #: src/Frontend/PublicTexts.php:55
 msgid "Reply from {brand}"
 msgstr ""
 
+#. translators: %s: label of the level in quotes
 #: src/Frontend/PublicTexts.php:215
 msgid "%s: the purchase was confirmed by a system connected to this site (for example the order system)."
 msgstr ""
 
+#. translators: %s: label of the level in quotes
 #: src/Frontend/PublicTexts.php:219
 msgid "%s: attendance was confirmed by a system connected to this site (for example the ticketing system)."
 msgstr ""
 
+#. translators: %s: label of the level in quotes
 #: src/Frontend/PublicTexts.php:224
 msgid "%s: no purchase or use has been verified for this review."
 msgstr ""
@@ -3904,10 +3977,12 @@ msgstr ""
 msgid "Reviews without a verification label: no purchase or use has been verified."
 msgstr ""
 
+#. translators: %s: label of the level in quotes
 #: src/Frontend/PublicTexts.php:229
 msgid "%s: the review comes from an external platform and is labelled with its source and a link to the original. Whether and how it was checked there depends on the platform’s rules."
 msgstr ""
 
+#. translators: %s: label of the level in quotes
 #: src/Frontend/PublicTexts.php:233
 msgid "%s: testimonial selected and published by this site itself."
 msgstr ""
@@ -3932,6 +4007,7 @@ msgstr ""
 msgid "There are no reviews yet."
 msgstr ""
 
+#. translators: %s: platform name, e.g. Google
 #: src/Frontend/Renderer.php:343
 msgid "via %s"
 msgstr ""
@@ -3940,10 +4016,12 @@ msgstr ""
 msgid "Review on this website"
 msgstr ""
 
+#. translators: %s: platform name
 #: src/Frontend/Renderer.php:347
 msgid "View original on %s"
 msgstr ""
 
+#. translators: %s: author name
 #: src/Frontend/Renderer.php:380
 msgid "Photo for review by %s"
 msgstr ""
@@ -3952,14 +4030,17 @@ msgstr ""
 msgid "Photo for review"
 msgstr ""
 
+#. translators: %s: date
 #: src/Frontend/Renderer.php:392
 msgid "edited on %s"
 msgstr ""
 
+#. translators: 1: rating value, 2: scale maximum
 #: src/Frontend/Renderer.php:463
 msgid "%1$s out of %2$s stars"
 msgstr ""
 
+#. translators: 1: rating value, 2: scale maximum
 #: src/Frontend/Renderer.php:473
 msgid "%1$s out of %2$s points"
 msgstr ""
@@ -3980,6 +4061,7 @@ msgstr ""
 msgid "all platforms"
 msgstr ""
 
+#. translators: %s: context ID
 #: src/Frontend/Renderer.php:763
 msgid "Product %s"
 msgstr ""
@@ -3988,10 +4070,12 @@ msgstr ""
 msgid "The report could not be submitted. Please try again later."
 msgstr ""
 
+#. translators: %s: platform name, e.g. Google
 #: src/Frontend/Renderer.php:805
 msgid "Rate us on %s"
 msgstr ""
 
+#. translators: %s: human readable time difference
 #: src/Frontend/Renderer.php:871
 msgid "%s ago"
 msgstr ""
@@ -4128,22 +4212,27 @@ msgstr ""
 msgid "Permanently delete all entries from this import?"
 msgstr ""
 
+#. translators: %d: number
 #: src/ImportExport/ImportExportModule.php:344
 msgid "Data rows: %d"
 msgstr ""
 
+#. translators: %d: number
 #: src/ImportExport/ImportExportModule.php:346
 msgid "Importable: %d"
 msgstr ""
 
+#. translators: %d: number
 #: src/ImportExport/ImportExportModule.php:348
 msgid "Invalid rows: %d"
 msgstr ""
 
+#. translators: %d: number
 #: src/ImportExport/ImportExportModule.php:350
 msgid "Duplicates (will be skipped): %d"
 msgstr ""
 
+#. translators: 1: imported, 2: skipped
 #: src/ImportExport/ImportExportModule.php:392
 msgid "%1$d entries imported, %2$d skipped."
 msgstr ""
@@ -4164,10 +4253,12 @@ msgstr ""
 msgid "Import canceled, file deleted."
 msgstr ""
 
+#. translators: %d: number
 #: src/ImportExport/ImportExportModule.php:398
 msgid "%d imported entries were deleted."
 msgstr ""
 
+#. translators: %d: number
 #: src/ImportExport/ImportExportModule.php:400
 msgid "%d entries from this import have since been moderated or edited. Please confirm to delete them."
 msgstr ""
@@ -4518,14 +4609,17 @@ msgstr ""
 msgid "That did not work. Please check your entries."
 msgstr ""
 
+#. translators: %s: number of hours
 #: src/Moderation/CorrectionHandler.php:181
 msgid "one hour"
 msgstr ""
 
+#. translators: %s: site name
 #: src/Moderation/CorrectionHandler.php:194
 msgid "Edit your review on %s"
 msgstr ""
 
+#. translators: 1: site name, 2: link, 3: validity, e.g. "one hour" or "24 hours"
 #: src/Moderation/CorrectionHandler.php:196
 msgid "Hello,\n\nwith this link you can correct or withdraw your review at %1$s. The link is valid for %3$s and works once:\n\n%2$s\n\nIf you did not request this, please ignore this email."
 msgstr ""
@@ -4554,28 +4648,34 @@ msgstr ""
 msgid "Withdraw review"
 msgstr ""
 
+#. translators: %s: number of hours
 #: src/Moderation/CorrectionHandler.php:181
 msgid "%s hour"
 msgid_plural "%s hours"
 msgstr[0] ""
 msgstr[1] ""
 
+#. translators: %s: site name
 #: src/Moderation/Notifier.php:135
 msgid "[%s] Review reported"
 msgstr ""
 
+#. translators: 1: report reason, 2: moderation URL
 #: src/Moderation/Notifier.php:138
 msgid "A review on your site was reported (reason: %1$s). It is hidden until it has been checked.\n\nCheck now: %2$s"
 msgstr ""
 
+#. translators: 1: report reason, 2: moderation URL
 #: src/Moderation/Notifier.php:140
 msgid "A review on your site was reported (reason: %1$s).\n\nCheck now: %2$s"
 msgstr ""
 
+#. translators: %s: site name
 #: src/Moderation/Notifier.php:146
 msgid "[%s] New product question received"
 msgstr ""
 
+#. translators: %s: moderation URL
 #: src/Moderation/Notifier.php:148
 msgid "A new question was asked on your site. It is waiting for moderation.\n\nCheck now: %s"
 msgstr ""
@@ -4588,14 +4688,17 @@ msgstr ""
 msgid "waiting for moderation"
 msgstr ""
 
+#. translators: %s: site name
 #: src/Moderation/Notifier.php:164
 msgid "[%s] New review received"
 msgstr ""
 
+#. translators: %s: moderation URL
 #: src/Moderation/Notifier.php:169
 msgid "A new review was submitted on your website and approved automatically.\n\nView overview: %s"
 msgstr ""
 
+#. translators: %s: moderation URL
 #: src/Moderation/Notifier.php:171
 msgid "A new review was submitted on your website. It is awaiting moderation.\n\nReview now: %s"
 msgstr ""
@@ -4684,6 +4787,7 @@ msgstr ""
 msgid "Privacy"
 msgstr ""
 
+#. translators: %s: number of days
 #: src/Privacy/PrivacyModule.php:69
 msgid "Review Captain removes the email address of a review or product question %s days after receipt. The review and the question stay."
 msgstr ""
@@ -4732,10 +4836,12 @@ msgstr ""
 msgid "Rejected submissions, reviews you withdrew and technical logs are deleted automatically after the configured retention periods."
 msgstr ""
 
+#. translators: %s: number of days
 #: src/Privacy/PrivacyModule.php:164
 msgid "We delete the email address of a review or product question %s days after it was received; the review and the question themselves are kept."
 msgstr ""
 
+#. translators: %s: number of days
 #: src/Privacy/PrivacyModule.php:170
 msgid "We completely delete reviews you have submitted on this website %s days after they were received."
 msgstr ""
@@ -4756,6 +4862,7 @@ msgstr ""
 msgid "Unknown cursor."
 msgstr ""
 
+#. translators: %d: HTTP status code
 #: src/Providers/ProviderException.php:65
 msgid "Provider responded with HTTP %d."
 msgstr ""
@@ -4817,6 +4924,7 @@ msgstr ""
 msgid "You have already submitted several questions. Please try again later."
 msgstr ""
 
+#. translators: 1: minimum length, 2: maximum length
 #: src/Questions/QuestionHandler.php:218
 msgid "Please write your question using %1$d to %2$d characters."
 msgstr ""
@@ -4947,10 +5055,12 @@ msgstr ""
 msgid "Yoast SEO"
 msgstr ""
 
+#. translators: 1: Yoast version, 2: edition
 #: src/Seo/SeoStatus.php:37
 msgid "Detected: version %1$s%2$s – compatible."
 msgstr ""
 
+#. translators: 1: Yoast version, 2: minimum version
 #: src/Seo/SeoStatus.php:39
 msgid "Detected: version %1$s – not compatible (minimum %2$s). Reviews remain visible, markup is blocked."
 msgstr ""
@@ -4975,6 +5085,7 @@ msgstr ""
 msgid "Conflict"
 msgstr ""
 
+#. translators: %s: plugin name
 #: src/Seo/SeoStatus.php:56
 msgid "%s is responsible for structured data. Review Captain therefore does not output review markup; other plugins are not modified."
 msgstr ""
@@ -5003,6 +5114,7 @@ msgstr ""
 msgid "Markup is switched on for no content type – no structured data is output."
 msgstr ""
 
+#. translators: %s: list of content types
 #: src/Seo/SeoStatus.php:88
 msgid "Markup only for: %s. Reviews of other content get no markup."
 msgstr ""
@@ -5051,6 +5163,7 @@ msgstr ""
 msgid "Structured data enables rich results but does not guarantee them."
 msgstr ""
 
+#. translators: %d: minimum number of reviews
 #: src/Seo/SeoStatus.php:97
 msgid "Markup only from %d eligible review on the page."
 msgid_plural "Markup only from %d eligible reviews on the page; below that nothing is output."
@@ -5201,22 +5314,27 @@ msgstr ""
 msgid "Please enter a hex colour value like #e0a800 or leave the field empty."
 msgstr ""
 
+#. translators: %s: maximum number of addresses
 #: src/Settings/SettingsSchema.php:608
 msgid "Please enter only valid email addresses, at most %s."
 msgstr ""
 
+#. translators: 1: maximum number of characters, 2: number of characters given
 #: src/Settings/SettingsSchema.php:621
 msgid "Please shorten the text to at most %1$s characters (currently %2$s)."
 msgstr ""
 
+#. translators: 1: minimum, 2: maximum
 #: src/Settings/SettingsSchema.php:637
 msgid "Allowed values are %1$s to %2$s."
 msgstr ""
 
+#. translators: %s: minimum
 #: src/Settings/SettingsSchema.php:641
 msgid "The value must be at least %s."
 msgstr ""
 
+#. translators: %s: maximum
 #: src/Settings/SettingsSchema.php:644
 msgid "The value may be at most %s."
 msgstr ""
@@ -5334,10 +5452,12 @@ msgstr ""
 msgid "Review for %s"
 msgstr ""
 
+#. translators: 1: minimum length, 2: maximum length
 #: templates/review-form.php:152
 msgid "Between %1$d and %2$d characters."
 msgstr ""
 
+#. translators: %d: maximum size in KB
 #: templates/review-form.php:168
 msgid "JPG, PNG, or WebP, max. %d KB. The photo is only displayed after moderation; image metadata (e.g. location) is removed."
 msgstr ""
@@ -5370,6 +5490,7 @@ msgstr ""
 msgid "Photo (optional)"
 msgstr ""
 
+#. translators: %d: number of stars
 #: templates/review-form.php:95 templates/review-form.php:114
 msgid "%d star"
 msgid_plural "%d stars"

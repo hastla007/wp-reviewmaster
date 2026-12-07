@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://review-captain.invalid/schema/review.v1.json",
   "title": "Review Captain – normalisierter Review-Datensatz v1",
-  "description": "Datensatz der Tabelle {prefix}review_captain_reviews sowie Ausgabe von normalize(). Feldnamen = Spaltennamen aus docs/architecture/conventions.md. Semantische Regeln, die JSON Schema nicht ausdrücken kann (rating_value innerhalb der Skala, Sichtbarkeit), siehe review-schema-v1.md.",
+  "description": "Datensatz der Tabelle {prefix}review_captain_reviews sowie Ausgabe von normalize(). Feldnamen = Spaltennamen aus docs/architecture/conventions.md. Semantische Regeln, die JSON Schema nicht ausdrücken kann (rating_value innerhalb der Skala, Sichtbarkeit), siehe review-schema-v1.md. Eigenschaften mit x-internal = true setzt nur der Core (Sortierung, Duplikatschutz, Nebenläufigkeit); sie sind Teil gespeicherter Zeilen, aber nicht von normalize(), Import oder Connectoren zu liefern.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -30,16 +30,22 @@
     "author_user_id": { "type": ["integer", "null"], "minimum": 1 },
     "verification": { "enum": ["unverified", "purchase_verified", "attendance_confirmed", "external_platform"] },
     "status": { "enum": ["pending", "approved", "rejected", "archived", "flagged", "removed"] },
-    "context_type": { "enum": ["post", "product", "event", "voucher", "app", "form", null] },
+    "context_type": { "enum": ["post", "product", "event", "voucher", "app", "form", "course", "organization", null] },
     "context_id": { "type": ["string", "null"], "minLength": 1, "maxLength": 64 },
     "source_url": { "type": ["string", "null"], "pattern": "^https://" },
     "published_at": { "$ref": "#/$defs/datetime_or_null" },
+    "sorted_at": { "type": ["string", "null"], "format": "date-time", "readOnly": true, "x-internal": true, "description": "COALESCE(published_at, created_at), vom Repository gepflegt (Sortierindex, Schema v3)" },
     "fetched_at": { "$ref": "#/$defs/datetime_or_null" },
     "refresh_due_at": { "$ref": "#/$defs/datetime_or_null" },
     "consent_publish": { "enum": [0, 1] },
     "consent_at": { "$ref": "#/$defs/datetime_or_null" },
     "import_batch_id": { "type": ["integer", "null"], "minimum": 1 },
     "experience_id": { "type": ["string", "null"], "minLength": 1, "maxLength": 191 },
+    "submission_key": { "type": ["string", "null"], "pattern": "^[0-9a-f]{40}$", "readOnly": true, "x-internal": true, "description": "UNIQUE-Schlüssel gegen Doppel-Einreichungen (Schema v2); beim Anonymisieren geleert" },
+    "revision": { "type": "integer", "minimum": 0, "default": 0, "readOnly": true, "x-internal": true, "description": "Inhaltsrevision für optimistische Sperre (TEC-005 R-12)" },
+    "incentivised": { "enum": [0, 1], "default": 0, "description": "1 = gegen einen Vorteil erhalten (SET-RC-12, Schema v5)" },
+    "reply_body": { "type": ["string", "null"], "maxLength": 5000, "description": "öffentliche Antwort des Händlers auf eine eigene Bewertung (SET-RC-13, Schema v5)" },
+    "reply_at": { "$ref": "#/$defs/datetime_or_null" },
     "meta": { "$ref": "#/$defs/meta" },
     "created_at": { "$ref": "#/$defs/datetime" },
     "updated_at": { "$ref": "#/$defs/datetime" },
@@ -146,7 +152,14 @@
           }
         },
         "testimonial": { "type": "object", "description": "siehe testimonial-schema-v1.md" },
-        "moderation_note": { "type": "string", "maxLength": 2000 }
+        "moderation_note": { "type": "string", "maxLength": 2000 },
+        "request_uuid": { "type": "string", "maxLength": 36, "description": "Anfrage von Review Captain Pro (Einladungslink, Vertrag 1.2.0); personenbezogen" },
+        "verification_source": { "type": "string", "maxLength": 64, "description": "vertrauenswürdige Quelle des Kauf-/Teilnahmenachweises (SET-RC-32), z. B. woocommerce, invitation" },
+        "source_note": { "type": "string", "maxLength": 300, "description": "Herkunftsnotiz manuell erfasster Plattform-Reviews (Pflicht bei platform ≠ local)" },
+        "website_testimonial": { "type": "boolean", "description": "eigenes Testimonial der Website (Editor)" },
+        "edited_at": { "type": "string", "description": "Zeitpunkt der letzten Korrektur durch die verfassende Person (UTC, Y-m-d H:i:s)" },
+        "edited_count": { "type": "integer", "minimum": 0 },
+        "anonymized_at": { "type": "string", "description": "Zeitpunkt der Anonymisierung (ISO 8601)" }
       }
     }
   }

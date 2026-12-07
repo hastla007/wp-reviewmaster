@@ -1,6 +1,6 @@
 # Datenbank- und Migrationsplan (RC-028)
 
-Status: an den implementierten Stand angeglichen (Schema v1, `src/Install/Schema.php`), Stand 2026-11-16. Grundlage: [`conventions.md`](conventions.md) Abschnitt Datenbank, [ADR-0001](../adr/0001-custom-tables-statt-cpt.md).
+Status: an den implementierten Stand angeglichen (Schema v5, `src/Install/Schema.php`), Stand 2026-12-07 (R7-11). Grundlage: [`conventions.md`](conventions.md) Abschnitt Datenbank, [ADR-0001](../adr/0001-custom-tables-statt-cpt.md).
 Wo dieses Dokument und der Code abweichen, gilt `src/Install/Schema.php`. Nicht umgesetzte Teile früherer Fassungen sind als „Ausblick (nicht in Schema v1)“ markiert; Änderungen am Schema nur per neuem Migrationsschritt und ADR.
 
 ## 1. Grundregeln
@@ -14,9 +14,9 @@ Wo dieses Dokument und der Code abweichen, gilt `src/Install/Schema.php`. Nicht 
 
 ## 2. Tabellen
 
-Maßgeblich ist `src/Install/Schema.php` (`Schema::VERSION = 3`, Option `review_captain_db_version`; Änderungen von v2 siehe 2.8, v3: Spalte `reviews.sorted_at` + Index `status_sorted`, ADR-0010). Die Tabellen unten geben das dbDelta-SQL von Schema v1 **exakt** wieder (Typen in der Schreibweise des Codes). Spalten, die frühere Fassungen dieses Dokuments vorgesehen hatten, die aber nicht in Schema v1 enthalten sind, stehen jeweils unter „Ausblick (nicht in Schema v1)“; sie dürfen nur über einen neuen Migrationsschritt (`Schema::VERSION` erhöhen, Schritt in `Migrator::steps()`) eingeführt werden.
+Maßgeblich ist `src/Install/Schema.php` (`Schema::VERSION = 5`, Option `review_captain_db_version`; Änderungen von v2 siehe 2.8, v3: Spalte `reviews.sorted_at` + Index `status_sorted`, ADR-0010; v4: Tabelle `review_revisions` siehe 2.10; v5: `reviews.incentivised`, `reply_body`, `reply_at` siehe 2.9). Die Tabellen unten geben das dbDelta-SQL von Schema v1 **exakt** wieder (Typen in der Schreibweise des Codes). Spalten, die frühere Fassungen dieses Dokuments vorgesehen hatten, die aber nicht in Schema v1 enthalten sind, stehen jeweils unter „Ausblick (nicht in Schema v1)“; sie dürfen nur über einen neuen Migrationsschritt (`Schema::VERSION` erhöhen, Schritt in `Migrator::steps()`) eingeführt werden.
 
-Logische Tabellenschlüssel (`Schema::TABLES`): `reviews`, `review_events`, `profiles`, `jobs`, `import_batches`, `audit_log`, ab v2 zusätzlich `review_tags`, `review_reports`, `review_media`, `questions` (2.8). Der volle Name ergibt sich aus `Schema::table( $key )` = `$wpdb->prefix . 'review_captain_' . $key`.
+Logische Tabellenschlüssel (`Schema::TABLES`): `reviews`, `review_events`, `profiles`, `jobs`, `import_batches`, `audit_log`, ab v2 zusätzlich `review_tags`, `review_reports`, `review_media`, `questions` (2.8), ab v4 `review_revisions` (2.10). Der volle Name ergibt sich aus `Schema::table( $key )` = `$wpdb->prefix . 'review_captain_' . $key`.
 
 ### 2.1 `reviews`
 
@@ -209,6 +209,29 @@ Strukturänderungen per dbDelta, Datenschritt `Migrator::steps()[2]` (idempotent
 **`questions`** (RC-122, Produkt-Q&A – bewusst **nicht** `reviews`): `id` PK, `uuid` CHAR(36) UNIQUE, `context_type` VARCHAR(40), `context_id` VARCHAR(64), `question` TEXT, `answer` TEXT NULL, `author_name`, `author_email` NULL (optional), `status` (`pending`\|`approved`\|`rejected`), `answered_by`, `answered_at`, `created_at`, `updated_at`; Indizes `context_status (context_type,context_id,status)`, `author_email`, `status`. Abgelehnte Fragen löscht die Retention nach `privacy.retention_rejected_days`.
 
 Referentielle Integrität: `ReviewRepository::delete()`/`delete_if_status()` löschen über `purge_related()` Verlauf, Tags, Meldungen und Fotos (inkl. Datei). Verwaiste Zeilen (z. B. ein Moderationsschreibvorgang, der nach einem Löschen ankommt) meldet und entfernt die Reconciliation (`orphan_rows`, `fixed.orphans_removed`).
+
+### 2.10 Schema v4 (Migrationsschritt 4, Stand 2026-11-16)
+
+Korrektur durch die verfassende Person (RC-125A, [author-correction.md](../decisions/author-correction.md)). Strukturänderung per dbDelta (neue Tabelle), Datenschritt `Migrator::steps()[4]` ohne Daten. Die Funktion ist standardmäßig aus (`submissions.corrections_enabled`); ohne sie bleibt die Tabelle leer.
+
+**`review_revisions`** – Fassungen einer Bewertung (Vorschläge und frühere Texte):
+
+| Spalte | Typ | Anmerkung |
+|---|---|---|
+| `id` | `bigint(20) unsigned NOT NULL AUTO_INCREMENT` | PK |
+| `review_id` | `bigint(20) unsigned NOT NULL` | → `reviews.id` |
+| `base_revision` | `int(10) unsigned NOT NULL DEFAULT 0` | `reviews.revision` beim Vorschlag; Freigabe nur, wenn er noch passt (Revisions-CAS) |
+| `status` | `varchar(20) NOT NULL DEFAULT 'proposed'` | `proposed` \| `approved` \| `rejected` \| `superseded` (frühere veröffentlichte Fassung oder ersetzter/zurückgenommener Vorschlag) |
+| `rating_value` | `decimal(4,2) NULL` | |
+| `title` | `varchar(191) NOT NULL DEFAULT ''` | |
+| `body` | `text NOT NULL` | |
+| `channel` | `varchar(10) NOT NULL DEFAULT 'link'` | `link` (Einmal-Link an die gespeicherte E-Mail) \| `user` (angemeldete verfassende Person) |
+| `decided_by` | `bigint(20) unsigned NULL` | WP-User der Entscheidung |
+| `decided_at` | `datetime NULL` | |
+| `reason` | `varchar(40) NOT NULL DEFAULT ''` | z. B. `replaced`, `new_proposal`, `withdrawn`, `author_withdrawn` |
+| `created_at` | `datetime NOT NULL` | |
+
+Indizes: `KEY review_status (review_id,status)`, `KEY status_created (status,created_at)`. Aufbewahrung: entschiedene Fassungen werden nach `privacy.retention_corrections_days` (Standard 90) gelöscht (`CorrectionService::purge_old()`); Löschen der Bewertung entfernt sie über `purge_related()`. Inhalte sind personenbezogen (Datenauskunft „frühere Fassungen“, Eraser).
 
 ### 2.9 Schema v5 (Migrationsschritt 5, Stand 2026-11-24)
 

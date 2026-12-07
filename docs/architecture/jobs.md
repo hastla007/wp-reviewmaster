@@ -61,6 +61,7 @@ Ohne System-Cron läuft WP-Cron nur bei Seitenaufrufen; Ausführungszeiten sind 
 | `wp review-captain reconcile [--fix] [--mode=…] [--format=…]` | [reconciliation.md](reconciliation.md) |
 | `wp review-captain doctor [--format=…]` | Schema, Cron und Schlüssel prüfen |
 | `wp review-captain schema upgrade` | Schema installieren/aktualisieren |
+| `wp review-captain cleanup-cron [--network]` | Cron-Events und Action-Scheduler-Aktionen des Plugins auf der aktuellen bzw. allen Sites entfernen, auf denen das Plugin nicht aktiv ist ([multisite.md](multisite.md) §3) |
 | `wp review-captain dev seed` | Testdaten (nur Entwicklung) |
 | `wp review-captain settings list\|get\|set\|reset\|export\|import` | Einstellungen (SET-RC-18), siehe [settings/reference.md](../settings/reference.md#wp-cli) |
 

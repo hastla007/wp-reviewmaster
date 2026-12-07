@@ -54,6 +54,30 @@ final class TranslationsTest extends TestCase {
 		$this->assertFileDoesNotExist( self::LANG . 'review-captain-en_US.po', 'English is the source language' );
 	}
 
+	/**
+	 * R7-24: bin/make-pot.php takes the last `translators:` comment of the statement (also before
+	 * `esc_html( sprintf( __(` …), and the committed POT is up to date.
+	 */
+	public function test_pot_is_current_and_keeps_translator_comments_within_the_statement(): void {
+		$tmp = tempnam( sys_get_temp_dir(), 'rc-pot' );
+		$out = array();
+		exec( escapeshellarg( PHP_BINARY ) . ' ' . escapeshellarg( dirname( __DIR__, 3 ) . '/bin/make-pot.php' ) . ' ' . escapeshellarg( (string) $tmp ), $out, $code );
+		$pot = (string) file_get_contents( (string) $tmp );
+		unlink( (string) $tmp );
+		$this->assertSame( 0, $code );
+		$this->assertSame( (string) file_get_contents( self::LANG . 'review-captain.pot' ), $pot, 'run php bin/make-pot.php' );
+		$this->assertStringContainsString( "#. translators: 1: country profile, 2: key, 3: date and time\n#: src/Admin/SettingsPage.php", $pot );
+		$this->assertStringContainsString( "#. translators: %d: stars on a 5-point scale\n#: src/Admin/ReviewsPage.php", $pot );
+		// Every string with a placeholder has a translator comment.
+		$missing = array();
+		foreach ( explode( "\n\n", $pot ) as $block ) {
+			if ( preg_match( '/^msgid "(.*%[0-9$]*[sd].*)"$/m', $block, $m ) && ! str_contains( $block, '#. translators:' ) ) {
+				$missing[] = $m[1];
+			}
+		}
+		$this->assertSame( array(), $missing );
+	}
+
 	public function test_heuristics_find_the_typical_cases(): void {
 		$this->assertNotNull( rc_i18n_german_source( 'Bitte gib eine ganze Zahl ein.' ) );
 		$this->assertNotNull( rc_i18n_german_source( 'Einstellungen gespeichert.' ) );

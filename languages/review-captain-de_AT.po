@@ -5423,6 +5423,25 @@ msgid_plural "Restoring changes %s settings – show"
 msgstr[0] "Wiederherstellen ändert %s Einstellung – anzeigen"
 msgstr[1] "Wiederherstellen ändert %s Einstellungen – anzeigen"
 
+msgid "Remove leftover scheduled events of Review Captain on sites where the plugin is not active."
+msgstr "Verbliebene geplante Ereignisse von Review Captain auf Sites entfernen, auf denen das Plugin nicht aktiv ist."
+
+msgid "All sites of the network (multisite)."
+msgstr "Alle Sites des Netzwerks (Multisite)."
+
+msgid "The --network option needs a multisite installation."
+msgstr "Die Option --network setzt eine Multisite-Installation voraus."
+
+msgid "Skipped %d site where Review Captain is active (its events are needed there)."
+msgid_plural "Skipped %d sites where Review Captain is active (their events are needed there)."
+msgstr[0] "%d Site übersprungen, auf der Review Captain aktiv ist (dort werden die Ereignisse gebraucht)."
+msgstr[1] "%d Sites übersprungen, auf denen Review Captain aktiv ist (dort werden die Ereignisse gebraucht)."
+
+msgid "Removed the scheduled events on %d site."
+msgid_plural "Removed the scheduled events on %d sites."
+msgstr[0] "Geplante Ereignisse auf %d Site entfernt."
+msgstr[1] "Geplante Ereignisse auf %d Sites entfernt."
+
 msgid "More questions"
 msgstr "Weitere Fragen"
 
