@@ -35,6 +35,7 @@ Legende
 | `requests.reminders_enabled` | Dürfen Kampagnen Erinnerungen senden? | Einstellungen › Anfragen & Zustellung | global (Kampagne nur, wenn global an) | Pro | `false` | manage_settings + manage_requests | S |
 | `requests.max_reminders` | Wie viele Erinnerungen höchstens je Einladung? | Einstellungen › Anfragen & Zustellung | global | Pro | `1` (1–2) | manage_settings + manage_requests | S |
 | `requests.mail_footer` | Welche Fußzeile (z. B. Impressum) steht unter Einladungen? | Einstellungen › Anfragen & Zustellung | global | Pro | `''` | manage_settings + manage_requests | S |
+| `requests.mail_html` | Sollen Einladungen zusätzlich als HTML mit Logo verschickt werden? | Einstellungen › Anfragen & Zustellung | global | Pro | `false` | manage_settings + manage_requests | S |
 | `requests.retention_days` | Wie lange bleiben Anfrage-Datensätze gespeichert? | Einstellungen › Anfragen & Zustellung | global | Pro | `0` → Frist der Protokolle | manage_settings + manage_requests | S |
 | `submissions.enabled` | Dürfen Besucher selbst Reviews einreichen? | Einstellungen › Einreichungen & Moderation | global | Core | `true` | manage_settings | S |
 | `submissions.require_consent` | Muss eine Veröffentlichungs-Einwilligung abgefragt werden? | Einstellungen › Einreichungen & Moderation | global (Formular darf nicht lockern) | Core | `true` | manage_settings | S |

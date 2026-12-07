@@ -96,6 +96,7 @@ Der Core definiert in diesem Tab **keine Felder** (SET-RC-06). Ohne Add-on stehe
 | `reminders_enabled` | bool | `false` | bool | site | P2 | `requests.reminders` |
 | `max_reminders` | int | `1` | 1–2 (wirkt nur mit `reminders_enabled`) | site | P2 | `requests.reminders` |
 | `mail_footer` | textarea | `''` (keine Fußzeile) | `sanitize_textarea_field`, höchstens 1000 Zeichen; wird nach `-- ` unter Einladung, Erinnerung und Vorschau gesetzt | site | P0 | `requests.sender` |
+| `mail_html` | bool | `false` | bool; an: zusätzlich HTML-Fassung (multipart/alternative) mit Website-Logo, Textfassung bleibt | site | P0 | `requests.sender` |
 | `retention_days` | int | `0` (= `privacy.retention_logs_days`) | 0–3650 | site | P2 | `requests.limits` |
 
 Capability zum Ändern: `review_captain_manage_settings` **und** `review_captain_manage_requests`.
