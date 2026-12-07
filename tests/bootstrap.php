@@ -63,6 +63,10 @@ final class RC_Test_State {
 	public static int $blog_id = 1;
 	public static array $blog_stack = array();
 	public static array $blog_options = array();
+	/** Multisite stand-in: is_multisite(), the site IDs get_sites() returns, scheduled events per site. */
+	public static bool $multisite = false;
+	public static array $sites = array( 1 );
+	public static array $blog_scheduled = array();
 	/**
 	 * Loaded translations (SET-RC-14): gettext key ("context\x04msgid" or msgid) => list of forms.
 	 * Empty = the English source strings, as on an en_US site. See rc_test_load_translations().
@@ -76,6 +80,9 @@ final class RC_Test_State {
 		self::$blog_id      = 1;
 		self::$blog_stack   = array();
 		self::$blog_options = array();
+		self::$multisite    = false;
+		self::$sites        = array( 1 );
+		self::$blog_scheduled = array();
 		self::$options      = array();
 		self::$site_options = array();
 		self::$hooks        = array();
@@ -226,9 +233,10 @@ function wp_roles() { $o = new stdClass(); $o->role_objects = array(); $o->role_
 
 // ---------------------------------------------------------------------------
 // Environment / URLs.
-function is_multisite() { return false; }
+function is_multisite() { return RC_Test_State::$multisite; }
+function get_sites( $args = array() ) { $ids = RC_Test_State::$sites; sort( $ids ); $ids = array_slice( $ids, (int) ( $args['offset'] ?? 0 ), empty( $args['number'] ) ? null : (int) $args['number'] ); return 'ids' === ( $args['fields'] ?? '' ) ? $ids : array_map( static fn( $id ) => (object) array( 'blog_id' => $id ), $ids ); }
 function get_current_blog_id() { return RC_Test_State::$blog_id; }
-function rc_test_use_blog( int $id ): void { RC_Test_State::$blog_options[ RC_Test_State::$blog_id ] = RC_Test_State::$options; RC_Test_State::$blog_id = $id; RC_Test_State::$options = RC_Test_State::$blog_options[ $id ] ?? array(); }
+function rc_test_use_blog( int $id ): void { RC_Test_State::$blog_options[ RC_Test_State::$blog_id ] = RC_Test_State::$options; RC_Test_State::$blog_scheduled[ RC_Test_State::$blog_id ] = RC_Test_State::$scheduled; RC_Test_State::$blog_id = $id; RC_Test_State::$options = RC_Test_State::$blog_options[ $id ] ?? array(); RC_Test_State::$scheduled = RC_Test_State::$blog_scheduled[ $id ] ?? array(); }
 function switch_to_blog( $id ) { RC_Test_State::$blog_stack[] = RC_Test_State::$blog_id; rc_test_use_blog( (int) $id ); return true; }
 function restore_current_blog() { if ( ! RC_Test_State::$blog_stack ) { return false; } rc_test_use_blog( (int) array_pop( RC_Test_State::$blog_stack ) ); return true; }
 function is_admin() { return RC_Test_State::$is_admin; }

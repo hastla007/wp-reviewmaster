@@ -46,29 +46,99 @@ $fns = array(
 );
 $unq = static fn( $m1, $m2 ) => stripcslashes( '' !== $m1 ? $m1 : $m2 );
 
+/**
+ * Translator comment for each call (R7-24, like `wp i18n make-pot`): the last `translators:` comment
+ * in the same statement before the call, but after the previous gettext call of that statement unless
+ * that call is on the same line (so a comment never carries over to a later line). PHP is tokenized;
+ * JS uses the comment right before.
+ *
+ * @param string    $code    File contents.
+ * @param bool      $is_php  PHP file.
+ * @param list<int> $offsets Offsets of the gettext calls, ascending.
+ * @return array<int, ?string> Offset => comment.
+ */
+$translators = static function ( string $code, bool $is_php, array $offsets ): array {
+	$clean = static function ( string $comment ): ?string {
+		if ( ! preg_match( '/translators:\s*(.*?)\s*(?:\*\/)?\s*$/s', $comment, $m ) ) {
+			return null;
+		}
+		$text = trim( (string) preg_replace( '/\s*\n\s*\*?\s*/', ' ', $m[1] ) );
+		return '' !== $text ? $text : null;
+	};
+	$out = array();
+	if ( ! $is_php ) {
+		foreach ( $offsets as $offset ) {
+			$before         = substr( $code, max( 0, $offset - 300 ), min( 300, $offset ) );
+			$out[ $offset ] = preg_match( '/translators:\s*([^\n*]+?)\s*(?:\*\/)?\s*$/s', $before, $m ) ? trim( $m[1] ) : null;
+		}
+		return $out;
+	}
+	$bounds   = array( 0 );
+	$comments = array();
+	$pos      = 0;
+	foreach ( token_get_all( $code ) as $token ) {
+		$text = is_array( $token ) ? $token[1] : $token;
+		if ( is_array( $token ) && in_array( $token[0], array( T_COMMENT, T_DOC_COMMENT ), true ) ) {
+			if ( false !== strpos( $text, 'translators:' ) ) {
+				$comments[] = array( $pos, $text );
+			}
+		} elseif ( is_array( $token ) ? in_array( $token[0], array( T_OPEN_TAG, T_CLOSE_TAG, T_OPEN_TAG_WITH_ECHO ), true ) : in_array( $text, array( ';', '{', '}' ), true ) ) {
+			$bounds[] = $pos + strlen( $text );
+		}
+		$pos += strlen( $text );
+	}
+	$previous = -1;
+	$line_of  = static fn( int $o ): int => substr_count( $code, "\n", 0, max( 0, $o ) );
+	foreach ( $offsets as $offset ) {
+		$start = 0;
+		foreach ( $bounds as $b ) {
+			if ( $b > $offset ) {
+				break;
+			}
+			$start = $b;
+		}
+		$from    = $previous >= 0 && $line_of( $previous ) === $line_of( $offset ) ? $start : max( $start, $previous );
+		$comment = null;
+		foreach ( $comments as $c ) {
+			if ( $c[0] >= $offset ) {
+				break;
+			}
+			if ( $c[0] >= $from ) {
+				$comment = $clean( $c[1] ) ?? $comment;
+			}
+		}
+		$out[ $offset ] = $comment;
+		$previous       = $offset;
+	}
+	return $out;
+};
+
 foreach ( $files as $file ) {
 	$code = file_get_contents( $file );
 	$rel  = ltrim( substr( $file, strlen( $root ) ), '/' );
 	$line_of = static fn( int $offset ) => substr_count( $code, "\n", 0, $offset ) + 1;
-	$translator = static function ( int $offset ) use ( $code ): ?string {
-		$before = substr( $code, max( 0, $offset - 300 ), min( 300, $offset ) );
-		return preg_match( '/translators:\s*([^\n*]+?)\s*(?:\*\/)?\s*$/s', $before, $m ) ? trim( $m[1] ) : null;
-	};
+	$hits    = array(); // [offset, msgid, plural, ctx], in scan order (keeps the POT order stable).
 	foreach ( $fns['single'] as $fn ) {
 		preg_match_all( '/(?<![\w>$])' . preg_quote( $fn, '/' ) . '\(\s*(?:' . $str . ')\s*,\s*[\'"]review-captain[\'"]\s*\)/', $code, $m, PREG_SET_ORDER | PREG_OFFSET_CAPTURE );
 		foreach ( $m as $hit ) {
-			$add( $unq( $hit[1][0] ?? '', $hit[2][0] ?? '' ), null, null, $rel . ':' . $line_of( $hit[0][1] ), $translator( $hit[0][1] ) );
+			$hits[] = array( $hit[0][1], $unq( $hit[1][0] ?? '', $hit[2][0] ?? '' ), null, null );
 		}
 	}
 	foreach ( $fns['ctx'] as $fn ) {
 		preg_match_all( '/(?<![\w>$])' . preg_quote( $fn, '/' ) . '\(\s*(?:' . $str . ')\s*,\s*(?:' . $str . ')\s*,\s*[\'"]review-captain[\'"]\s*\)/', $code, $m, PREG_SET_ORDER | PREG_OFFSET_CAPTURE );
 		foreach ( $m as $hit ) {
-			$add( $unq( $hit[1][0] ?? '', $hit[2][0] ?? '' ), null, $unq( $hit[3][0] ?? '', $hit[4][0] ?? '' ), $rel . ':' . $line_of( $hit[0][1] ), $translator( $hit[0][1] ) );
+			$hits[] = array( $hit[0][1], $unq( $hit[1][0] ?? '', $hit[2][0] ?? '' ), null, $unq( $hit[3][0] ?? '', $hit[4][0] ?? '' ) );
 		}
 	}
 	preg_match_all( '/(?<![\w>$])_n\(\s*(?:' . $str . ')\s*,\s*(?:' . $str . ')\s*,[^,]+,\s*[\'"]review-captain[\'"]\s*\)/', $code, $m, PREG_SET_ORDER | PREG_OFFSET_CAPTURE );
 	foreach ( $m as $hit ) {
-		$add( $unq( $hit[1][0] ?? '', $hit[2][0] ?? '' ), $unq( $hit[3][0] ?? '', $hit[4][0] ?? '' ), null, $rel . ':' . $line_of( $hit[0][1] ), $translator( $hit[0][1] ) );
+		$hits[] = array( $hit[0][1], $unq( $hit[1][0] ?? '', $hit[2][0] ?? '' ), $unq( $hit[3][0] ?? '', $hit[4][0] ?? '' ), null );
+	}
+	$offsets = array_column( $hits, 0 );
+	sort( $offsets );
+	$notes = $translators( $code, str_ends_with( $file, '.php' ), $offsets );
+	foreach ( $hits as $h ) {
+		$add( $h[1], $h[2], $h[3], $rel . ':' . $line_of( $h[0] ), $notes[ $h[0] ] );
 	}
 }
 
