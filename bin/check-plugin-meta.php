@@ -65,6 +65,20 @@ foreach ( $platform as $what => $values ) {
 if ( $meta( '/^Stable tag:\s*(\S+)/m', $readme ) !== ( $hv[1] ?? '' ) ) {
 	$errors[] = 'readme.txt Stable tag differs from the plugin version';
 }
+// External services (R7-09): the fixed host list of the click-to-load policy in readme.txt names
+// exactly the hosts of Security\EmbedPolicy::HOSTS (privacy text for WordPress.org).
+$embed = (string) file_get_contents( $root . '/src/Security/EmbedPolicy.php' );
+if ( preg_match( '/const HOSTS = array\((.*?)\);/s', $embed, $hm ) && preg_match_all( "/'([a-z0-9.-]+)'/", $hm[1], $hosts ) ) {
+	$listed = preg_match( '/feste Host-Liste:\s*([^)]+)\)/', $readme, $rm ) ? array_map( 'trim', explode( ',', $rm[1] ) ) : array();
+	$code   = $hosts[1];
+	sort( $code );
+	sort( $listed );
+	if ( $code !== $listed ) {
+		$errors[] = 'readme.txt "External services": host list (' . implode( ', ', $listed ) . ') differs from EmbedPolicy::HOSTS (' . implode( ', ', $code ) . ')';
+	}
+} else {
+	$errors[] = 'EmbedPolicy::HOSTS not found';
+}
 // Every translation call in src/ and templates/ must use the review-captain domain.
 $it = new RecursiveIteratorIterator( new RecursiveDirectoryIterator( $root . '/src' ) );
 $files = iterator_to_array( $it );
