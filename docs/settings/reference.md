@@ -37,6 +37,11 @@ Eine eigene Standardsprache gibt es nicht (mehr): Plugin-Texte folgen der Sprach
 - **Standard:** an. **Folgen:** aus = keine Pro-Hinweise mehr. Am Funktionsumfang des kostenlosen Plugins ändert das nichts; Einstellungen, die Review Captain Pro selbst mitbringt, erscheinen weiterhin, sobald das Add-on sie anmeldet.
 - **Voraussetzung:** keine.
 
+### Pro: Auswertungen (`analytics_default_days`, `analytics_min_cell_count`) – SET-RC-34
+- **Nur mit Review Captain Pro** und aktiver Funktion „Auswertungen“; ersetzt die graue Zeile „Auswertungen“. Schreibrecht: `review_captain_view_reports`.
+- **Zeitraum (`analytics_default_days`):** Standard 365 Tage, erlaubt 7–3650; gilt, wenn auf der Auswertungsseite kein Zeitraum gewählt ist.
+- **Mindestanzahl je Zelle (`analytics_min_cell_count`):** Standard 5, erlaubt 5–1000; kleinere Zahlen werden ausgeblendet, Durchschnitte brauchen mindestens so viele Werte – damit keine Zahl auf eine einzelne Person schließen lässt. **Datenschutz:** nie unter 5.
+
 ### Länderprofil (SET-RC-15)
 - **Zweck:** Ein Profil `DE` (Deutschland), `AT` (Österreich), `CH` (Schweiz), `EU` (EU allgemein) oder `OTHER` (andere Länder) **schlägt** Werte für Datumsformat, Aufbewahrungsfristen, Formular- und Hinweistexte und Darstellung vor (Entscheidung S8). Es ist immer nur ein Vorschlag und überschreibt nie still – auch nicht bei einem Update oder einem Wechsel der WordPress-Sprache.
 - **Ablauf:** Reiter Allgemein › „Länderprofil“: Profil wählen › „Vorschlag anzeigen“ (ändert nichts) › Tabelle *Einstellung / Bisher / Vorschlag / Rechtsprüfung / Hinweis* › gewünschte Zeilen anhaken › „Ausgewählte Werte übernehmen“. Zeilen mit „rechtlich nicht geprüft“ verlangen zusätzlich das Kästchen „Ich habe zur Kenntnis genommen …“; sonst wird nichts übernommen.
@@ -47,7 +52,7 @@ Eine eigene Standardsprache gibt es nicht (mehr): Plugin-Texte folgen der Sprach
 - **Vorgeschlagene Werte (alle Profile gleich, außer Datumsformat):** Datumsformat `d.m.Y` (DE/AT/CH) bzw. leer = WordPress (EU/OTHER); neue Bewertungen „Prüfung ausstehend“; Einwilligung an; Einwilligungstext, E-Mail-Hinweis, Namensbeschriftung, Hinweis „So prüfen wir Bewertungen“ (Titel, Text), Prüfstufen-Texte, „gegen Vorteil“-Text, Filterhinweis jeweils leer = Standardtext der Sprachdatei (kein fester Wortlaut vor der Rechtsfreigabe); Hinweis anzeigen, unter der Liste; kein „ungeprüft“ an jeder Karte; Sternefilter erlaubt (mit Hinweis); kein Profilbild; Datum absolut; Fristen: Kontaktadresse 365 Tage (Vorschlag 12 Monate, S9), freigegebene Bewertungen 0 = unbegrenzt, abgelehnte 90, Korrekturfassungen 90, Protokolle 90, Änderungsprotokoll 365, Hintergrundaufgaben 30, nicht mehr bestätigte Plattform-Bewertungen 30; Löschanfrage „Anonymisieren“; Spam-Schutz „Rechenprüfung“ (nicht vorausgewählt). „Nur Käufer dürfen bewerten“ (SET-RC-32) ist eine Geschäftsentscheidung und gehört zu keinem Profil.
 - **Rechtsstand:** **Kein Wert mit rechtlichem Gewicht ist geprüft.** Jede solche Zeile trägt „rechtlich nicht geprüft“, bis die Inhaberin nach der Rechts- und Steuerprüfung je Land das Freigabedatum einträgt (Merkmal `reviewed` im Profil). Rein technische Werte (Datumsformat, Datumsstil, Namensbeschriftung, Frist für Hintergrundaufgaben) brauchen keine Freigabe („nicht nötig“). Offene Fragen: [country-profiles-draft.md](country-profiles-draft.md#fragen-an-die-rechtsprüfung-gesammelt).
 - **Merker:** `general.country_profile` (zuletzt angewendetes Profil, `''` = keins) und `general.country_profile_applied_at` (UTC) sind **intern** (`internal`, `export = false`): nur Anzeige („Zuletzt angewendet: …“), wirken auf nichts, werden nie exportiert, importiert oder über Eingaben gesetzt. Ein Zurücksetzen des Reiters Allgemein oder das Wiederherstellen einer Sicherung setzt sie mit zurück. Bestehende Installationen bleiben unverändert (S9): ohne Klick auf „Übernehmen“ ändert sich nichts.
-- **Erweiterung:** Filter `review_captain_country_presets_v1` (versionierter Vertrag; Filter gewinnt, S2). Add-ons ergänzen Zeilen ihrer eigenen Felder (Review Captain Pro: `requests.reminders_enabled`, `cooldown_days`, `daily_limit`, `send_window_*`); Kernzeilen behalten ihr Rechtsgewicht, der Filter gibt nur über `reviewed` frei; nur die Schlüssel DE, AT, CH, EU, OTHER; Verbotenes, unbekannte Felder und ungültige Werte werden verworfen. Zeilenformat: `'tab.key' => array( 'value' => …, 'legal' => true, 'reviewed' => '' | 'Y-m-d', 'hint' => '…', 'preselect' => true )`.
+- **Erweiterung:** Filter `review_captain_country_presets_v1` (versionierter Vertrag; Filter gewinnt, S2). Add-ons ergänzen Zeilen ihrer eigenen Felder (Review Captain Pro: `requests.reminders_enabled` aus, `cooldown_days` 90, `daily_limit` 200, `send_window_*` 09:00–18:00, `retention_days` 90 – rechtlich nicht geprüft); Kernzeilen behalten ihr Rechtsgewicht, der Filter gibt nur über `reviewed` frei; nur die Schlüssel DE, AT, CH, EU, OTHER; Verbotenes, unbekannte Felder und ungültige Werte werden verworfen. Zeilenformat: `'tab.key' => array( 'value' => …, 'legal' => true, 'reviewed' => '' | 'Y-m-d', 'hint' => '…', 'preselect' => true )`.
 - **WP-CLI:** `wp review-captain settings profile list`, `… profile show <KEY>` (ändert nichts), `… profile apply <KEY> [--rows=<tab.key,…>] [--dry-run] [--yes] --user=<ID>` – ohne `--rows` die Vorauswahl der Seite; `--yes` ist die ausdrückliche Bestätigung, auch für rechtlich nicht geprüfte Werte (die Ausgabe listet sie als Warnung).
 
 ## Quellen & Synchronisierung
@@ -75,6 +80,11 @@ Diese Einstellungen wirken erst, wenn eine Quelle automatisch abgeglichen wird (
 - **Alternative:** „Nur ausblenden, Inhalt bis Fristablauf speichern“: Review wird nicht mehr angezeigt, der Inhalt bleibt bis zum Ablauf von `retention_external_days` gespeichert.
 - **Folgen:** Platzhalter und ausgeblendete Reviews werden nach `retention_external_days` endgültig gelöscht. Anbieter-Adapter dürfen „Inhalt entfernen“ erzwingen (Filter `review_captain_removed_review_behavior`, kann nur verschärfen), nie lockern.
 - **Datenschutz:** betrifft Speicherung fremder Texte und Namen; der Standard speichert nach der Löschung bei der Quelle nichts Inhaltliches mehr.
+
+### Pro: Abgleich-Rhythmus je Plattform (`sync_interval_hours_<plattform>`, `full_sync_days_<plattform>`) – SET-RC-25
+- **Nur mit Review Captain Pro** und aktivem Plattform-Abgleich; ersetzt die graue Zeile „Automatischer Abgleich“. Je Plattform Google, Trusted Shops, App Store und Google Play (nicht Trustpilot: dort legt die maximale Inhaltsdauer von 24 Stunden die Läufe fest). Schreibrecht: `review_captain_manage_sources`.
+- **Stunden zwischen Abgleichen:** Standard 0 = ein Lauf je Synchronisierungsfenster (ohne Fenster höchstens stündlich), erlaubt 0–720; Mindestabstand nach dem letzten erfolgreichen Abgleich.
+- **Vollabgleich alle … Tage:** Standard 7, erlaubt 1–90. Ein Vollabgleich liest alle Seiten und findet auf der Plattform gelöschte Bewertungen; dazwischen werden nur neue gelesen.
 
 ## Anfragen & Zustellung (Review Captain Pro)
 
@@ -104,6 +114,16 @@ Immer gilt, unabhängig von Einstellungen: höchstens eine Einladung je tatsäch
 - **Zweck:** Ob Kampagnen eine einzelne Erinnerung senden dürfen. **Standard:** aus.
 - **Folgen:** auch eingeschaltet sendet nur eine Kampagne Erinnerungen, die sie selbst aktiviert. Abmeldung stoppt jede Erinnerung.
 
+### Erinnerungen je Einladung (`max_reminders`)
+- **Zweck:** höchstens so viele Erinnerungen je Einladung, jeweils nach der Wartezeit der Kampagne. **Standard:** 1, erlaubt 1–2. Wirkt nur mit „Erinnerungen erlauben“.
+
+### Fußzeile der Einladungen (`mail_footer`) und HTML-Fassung (`mail_html`)
+- **Fußzeile:** Klartext unter jeder Einladung und Erinnerung (und in der Vorschau), z. B. Firma, Anschrift, Registereintrag. **Standard:** leer = keine Fußzeile; höchstens 1000 Zeichen. Welche Angaben Pflicht sind, hängt vom Land ab – lassen Sie den Text prüfen.
+- **HTML-Fassung:** **Standard:** aus. An = zusätzlich eine HTML-Fassung mit Website-Logo (multipart/alternative); die Textfassung bleibt.
+
+### Aufbewahrung der Einladungsdatensätze (`retention_days`)
+- **Zweck:** Abgeschlossene Einladungsdatensätze werden nach dieser Frist gelöscht. **Standard:** 0 = dieselbe Frist wie die Protokolle (Tab Datenschutz), erlaubt 0–3650. Länderprofile schlagen 90 Tage vor (rechtlich nicht geprüft).
+
 ## Einreichungen & Moderation
 
 ### Einreichungen aktiv (`enabled`)
@@ -127,7 +147,7 @@ Immer gilt, unabhängig von Einstellungen: höchstens eine Einladung je tatsäch
 
 ### Nur Käufer dürfen bewerten (`require_purchase`, `purchase_max_age_days`) – SET-RC-32
 - **Zweck:** Das Bewertungsformular nimmt nur Bewertungen an, deren Kauf oder Teilnahme eine vertrauenswürdige Quelle bestätigt. **Standard:** aus; Frist 0 = keine Frist (erlaubt 0–3650 Tage). Kostenlos (Entscheidung der Inhaberin E6, 24.11.2026).
-- **Quellen:** WooCommerce – angemeldete Kundinnen und Kunden mit bezahlter Bestellung des Produkts (Formular mit `context_type="product"`); ein Einladungslink (Review Captain Pro) oder andere angebundene Systeme über den Filter `review_captain_purchase_proof`. Formulare ohne Produkt funktionieren dann nur über einen Einladungslink.
+- **Quellen:** WooCommerce – angemeldete Kundinnen und Kunden mit bezahlter Bestellung des Produkts (Formular mit `context_type="product"`); andere angebundene Systeme über den Filter `review_captain_purchase_proof`. **Geplant, noch nicht verfügbar (Stand 07.12.2026):** Einladungslinks von Review Captain Pro als Nachweis – Pro beantwortet den Filter noch nicht. Formulare ohne Produkt nehmen bis dahin nur Bewertungen an, wenn eine eigene Quelle den Filter beantwortet; sonst zeigen sie den Hinweis „kein bestätigter Kauf“.
 - **Folgen:** Wer nicht bestätigt ist, sieht statt des Formulars einen klaren Hinweis (anmelden bzw. Einladungslink nutzen; kein bestätigter Kauf; Kauf zu lange her). Auch ein direkt abgeschicktes Formular wird mit diesem Hinweis abgelehnt; nichts wird still verworfen oder gespeichert. Angenommene Bewertungen tragen die Stufe „Verifizierter Kauf“ bzw. „Teilnahme bestätigt“. Die Sternskala bleibt fest 1–5.
 - **Nicht enthalten:** automatische Freigaberegeln (z. B. „verifizierte Käufer sofort freigeben“) – Pro, SET-RC-35.
 
@@ -257,6 +277,11 @@ Diese Werte sind die **Voreinstellung für neue Widgets**. Einzelne Widgets kön
 - **Standard:** an; Überschrift leer = „Antwort von {brand}“ (`{brand}` = Marken- bzw. Firmenname, sonst Titel der Website), höchstens 80 Zeichen.
 - **Folgen:** Die Antwort ändert weder die Bewertung noch Durchschnitte und wird nicht ausgezeichnet. Sie steht in der Datenauskunft und im CSV-Export; anonymisiert der Eraser die Bewertung, wird die Antwort mit gelöscht. Aus = Antworten bleiben gespeichert, werden aber nicht angezeigt.
 - **Pro:** Antworten auf Plattformbewertungen (Google, Trustpilot …) über deren Schnittstellen sind eine Pro-Funktion (Recht `review.platform_replies`), noch nicht gebaut.
+
+### Pro: Testimonial-Medien (`media_max_mb_image`, `media_max_mb_video`, `media_max_mb_audio`, `media_video_enabled`) – SET-RC-33
+- **Nur mit Review Captain Pro** und aktiven erweiterten Widgets; ersetzt die graue Zeile „Weitere Widgets“. Schreibrecht: `review_captain_moderate`.
+- **Größte Datei:** Bild Standard 5 MB (1–50; jpg, png, webp), Video 100 MB (1–1000; mp4, webm), Audio 25 MB (1–200; mp3, m4a, ogg) – Dateien aus der Mediathek.
+- **Video-Testimonials erlauben:** Standard an. Aus = Video-Testimonials (Dateien und YouTube/Vimeo) können nicht mehr veröffentlicht werden und sind auf der Website ausgeblendet; sie bleiben gespeichert.
 
 ### Fotos anzeigen (`show_photos`)
 - **Standard:** aus. An = Fotos freigegebener Bewertungen erscheinen in den Karten. **Datenschutz:** Fotos können Personen zeigen.

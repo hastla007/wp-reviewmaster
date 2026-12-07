@@ -212,7 +212,7 @@ Theme-Vorlage `review-captain/review-form.php` im (Child-)Theme oder Filter `rev
 | `rc_context_ids_sig` | hidden | mit `rc_context_ids` | Signatur der Liste (`FormHandler::sign_context_list()`); Manipulation → `context` |
 | `rc_items[<id>][rating]` | Radio 1–5 je Kontext | – | statt `rc_rating`; nicht bewertete Positionen werden übersprungen; Fehler `item_rating`, keine Position → `items_empty` |
 | `rc_items[<id>][body]` | Textarea je Kontext | – | statt `rc_body`; Länge wie `rc_body` → `item_body_short`/`item_body_long` |
-| `rc_invite` | hidden | – | Einladungs-Token (`PurchaseGate::INVITE_FIELD`, `[A-Za-z0-9_.:-]{1,191}`) aus der Seitenadresse, nur bei `submissions.require_purchase`; geprüft von einer vertrauenswürdigen Quelle (Filter `review_captain_purchase_proof`) |
+| `rc_invite` | hidden | – | Einladungs-Token (`PurchaseGate::INVITE_FIELD`, `[A-Za-z0-9_.:-]{1,191}`) aus der Seitenadresse, nur bei `submissions.require_purchase`; geprüft von einer vertrauenswürdigen Quelle (Filter `review_captain_purchase_proof`; Review Captain Pro als Quelle ist geplant, noch nicht verfügbar) |
 | `rc_request` | hidden | – | Token des Einladungslinks (`RequestResponse::FIELD`, `[A-Za-z0-9._~-]{1,200}`, seit Vertrag 1.2.0); der Core prüft nur die Form, Pro die Signatur ([request-lifecycle.md](request-lifecycle.md)) |
 
 ### Verarbeitung
