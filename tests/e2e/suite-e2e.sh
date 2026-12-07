@@ -66,6 +66,7 @@ setup() {
 	cp tests/e2e/mu-plugins/e2e-trace.php tests/e2e/mu-plugins/e2e-license-fake.php tests/e2e/mu-plugins/e2e-mail-capture.php "$E2E_WP/wp-content/mu-plugins/"
 	printf "<?php\n// Offline-Sandbox: keine externen HTTP-Aufrufe (WordPress.org gesperrt).\ndefine( 'WP_HTTP_BLOCK_EXTERNAL', true );\n" >"$E2E_WP/wp-config-e2e-extra.php"
 	wp plugin activate woocommerce review-captain review-captain-pro >/dev/null
+	wp transient delete _wc_activation_redirect >/dev/null 2>&1 || true # WP-CLI 3: sonst beendet Woos Einrichtungs-Umleitung den nächsten wp-Befehl still
 	wp eval '\ReviewCaptainPro\addon()->license()->activate("E2E-TEST-KEY-0001","production");'
 	wp plugin activate voucher-captain pass-captain form-captain affiliate-captain >/dev/null
 	if is_mysql; then
@@ -106,6 +107,7 @@ scenario_missing() {
 	wp plugin deactivate voucher-captain pass-captain form-captain affiliate-captain woocommerce >/dev/null 2>&1
 	E2E_PHASE=check E2E_LABEL=deaktiviert step missing check-deaktiviert
 	wp plugin activate woocommerce voucher-captain pass-captain form-captain affiliate-captain >/dev/null 2>&1
+	wp transient delete _wc_activation_redirect >/dev/null 2>&1 || true # WP-CLI 3: sonst beendet Woos Einrichtungs-Umleitung den nächsten wp-Befehl still
 	mkdir -p "$E2E_DIR/parked"; for p in voucher-captain pass-captain form-captain affiliate-captain; do mv "$PL/$p" "$E2E_DIR/parked/"; done
 	E2E_PHASE=check E2E_LABEL=fehlt step missing check-fehlt
 	curl -s -o /dev/null -w "Startseite ohne Suite-Ordner: HTTP %{http_code}\n" "$E2E_URL/" | tee -a "$OUT"
