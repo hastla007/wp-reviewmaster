@@ -635,7 +635,7 @@ class Commands {
 	 */
 	public function settings_export( array $args, array $assoc ): array {
 		$with_contacts = ! empty( $assoc['with-contacts'] );
-		$doc           = ( new ConfigTransfer( $this->plugin->settings() ) )->export( $with_contacts );
+		$doc           = ( new ConfigTransfer( $this->plugin->settings() ) )->export( $with_contacts, true );
 		$json          = (string) wp_json_encode( $doc, JSON_PRETTY_PRINT );
 		$this->plugin->audit()->record(
 			'settings.exported',

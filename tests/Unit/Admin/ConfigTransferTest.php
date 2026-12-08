@@ -92,7 +92,8 @@ final class ConfigTransferTest extends AdminTestCase {
 			'reminders_enabled' => true,
 		);
 		update_option( Settings::OPTION, array( 'requests' => $requests ) );
-		$this->login_with( Capabilities::MANAGE_SETTINGS );
+		// Add-on fields without own capability need manage_options to be read (K-CAP).
+		$this->login_with( Capabilities::MANAGE_SETTINGS, 'manage_options' );
 		$page = new SettingsPage( $this->plugin() );
 
 		// Without the add-on: nothing of the tab is exported, an import never touches it.
@@ -309,6 +310,7 @@ final class ConfigTransferTest extends AdminTestCase {
 		// P1-8: notification recipients, brand name and add-on contact fields (privacy 'config').
 		$this->add_sensitive_fields();
 		ProRequestsFields::register();
+		$this->login_with( 'manage_options' );
 		update_option(
 			Settings::OPTION,
 			array(
