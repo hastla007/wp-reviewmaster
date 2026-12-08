@@ -112,6 +112,7 @@ Jede schreibende Aktion: Capability-Prüfung **und** Nonce (`review_captain_{act
 | `review_captain_notify_recipients` | filter | S | Empfänger der Benachrichtigungen je Ereignis |
 | `review_captain_report_reasons` | filter | S | angebotene Meldegründe (nur Werte aus `ReportStore::REASONS`) |
 | `review_captain_submission_hold_reasons` | filter | S | Gründe, eine Einreichung zur Moderation zurückzuhalten (Codes, kein Inhalt) |
+| `review_captain_submission_auto_approve` | filter | S | Neue Einreichung einer bestätigten Käuferin/Teilnehmerin sofort freigeben (SET-RC-35, Pro-Einstellung; Entscheidung der Inhaberin 08.12.2026). Nur gefragt bei `verification` `purchase_verified`/`attendance_confirmed` und Status „ausstehend“; nur strikt `true` gibt frei; Moderationsregeln (`hold_words`, `hold_links`, `review_captain_submission_hold_reasons`) halten danach trotzdem. Darf nie von der Sternzahl abhängen |
 | `review_captain_submission_incentivised` | filter | S | Einreichung „gegen einen Vorteil erhalten“ markieren (SET-RC-12; nur strikt `true` setzt das Merkmal, z. B. Einladungs-Kampagne mit Gutschein). Bei einer Einreichung über einen Einladungslink ist `meta.request_uuid` schon gesetzt; drittes Argument `?string $request_ref` (additiv, Callbacks mit zwei Parametern laufen weiter) |
 | `review_captain_blocked_email_domains` | filter | S | gesperrte E-Mail-Domains des Formulars |
 | `review_captain_widget_defaults` | filter | S | globale Widget-Vorgaben (`limit`, `layout`, `columns`, `heading_level`, `new_tab`) |

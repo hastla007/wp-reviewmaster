@@ -352,6 +352,9 @@ class FormHandler {
 				$photo_sum              = null !== $photo && is_string( $file['tmp_name'] ?? null ) && is_readable( $file['tmp_name'] ) ? (string) sha1_file( $file['tmp_name'] ) : '';
 				$review->submission_key = self::replay_key( (string) ( $post['rc_ts'] ?? '' ), $email, $type, $target_id, $item['rating'] . '|' . $title . '|' . $item['body'] . '|' . $photo_sum );
 			}
+			if ( ReviewStatus::PENDING === $review->status && self::auto_approve( $review ) ) {
+				$review->status = ReviewStatus::APPROVED; // SET-RC-35: moderation rules below still hold it.
+			}
 			$hold = self::hold_reasons( $review, $settings );
 			if ( $hold ) {
 				$review->status = ReviewStatus::PENDING; // Moderation rules only hold, never drop (SET-RC-10).
@@ -451,6 +454,30 @@ class FormHandler {
 		 */
 		$review->incentivised = true === apply_filters( 'review_captain_submission_incentivised', false, $review, $ref );
 		return $review;
+	}
+
+	/**
+	 * Whether a review that would wait for moderation is published at once (SET-RC-35, owner
+	 * decision 08.12.2026: only "approve confirmed buyers immediately", Review Captain Pro). Asked
+	 * only for reviews whose purchase or attendance a trusted source confirmed; moderation rules
+	 * (hold_reasons()) still hold the review afterwards. Rules by star rating are not offered: a
+	 * callback must never decide by the rating (no suppression of negative reviews).
+	 *
+	 * @param Review $review Review (not yet stored, status pending).
+	 */
+	public static function auto_approve( Review $review ): bool {
+		if ( ! $review->verification->requires_source_contract() ) {
+			return false;
+		}
+		/**
+		 * Publish a new submission of a confirmed buyer or participant without moderation
+		 * (SET-RC-35). Only strict `true` approves; moderation rules still hold the review. Must
+		 * not depend on the star rating.
+		 *
+		 * @param bool   $approve Default false.
+		 * @param Review $review  Review (not yet stored; verification purchase_verified or attendance_confirmed).
+		 */
+		return true === apply_filters( 'review_captain_submission_auto_approve', false, $review );
 	}
 
 	/**

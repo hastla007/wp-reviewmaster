@@ -9,7 +9,7 @@ Es stand **kein echtes Konto** einer Plattform zur Verfügung. In der [Provider-
 | Bereich | Was ungeprüft ist | Quelle |
 |---|---|---|
 | Google Business Profile | API-Freigabe durch Google, wessen OAuth-Client (Betreiber vs. Captain-App, RC-026), Endpunktversionen und Pfade, Seitengröße/Sortierung, `hasVoiceOfMerchant`, Format übersetzter Kommentare, kein Lösch-Feed, Kontingente, Kosten | matrix.md, Pro `docs/PLATFORMS.md` |
-| Google Places (Fallback) | nicht gebaut; Entscheidung bauen oder streichen offen (RC-069) | matrix.md |
+| Google Places (Fallback) | gestrichen, nicht geplant (RC-069, Entscheidung der Inhaberin 08.12.2026): höchstens 5 Bewertungen, Kosten je Abruf, enge Speicherregeln; Google läuft über Business Profile | matrix.md |
 | Google Play | `reviews.list` nur ca. 7 Tage, keine App-Liste per Service-Account, minimale Play-Console-Rechte, `maxResults` | Pro `docs/PLATFORMS.md` |
 | Trustpilot | Tarif-/Modulabhängigkeit der API, `business-units/find`, private Endpunkte, Client-Credentials-Grant, Paging, Feldnamen, Review-URL, Invitation-API (RC-072), 24-h-Aktualisierungsregel | matrix.md, PLATFORMS.md |
 | Trusted Shops / eTrusted | Token-Endpunkt/Audience, `/channels`, `/reviews`-Paging, Feldnamen, keine öffentliche URL je Review, Events-/Invite-API (RC-076), Speicher-/Löschregeln | matrix.md, PLATFORMS.md |

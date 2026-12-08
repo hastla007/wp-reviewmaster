@@ -19,7 +19,7 @@ Grundsatz für alle: kein Scraping; nur eigene/verwaltete Profile/Apps; Attribut
 | Apple App Store | API-Sync read-only eigener Apps (Pro 1.0) | `review.platform_sync` | App-Store-Link, manuelle Auszüge |
 | Google Play | API-Sync read-only eigener Apps (Pro 1.0) | `review.platform_sync` | Play-Store-Link, manuelle Auszüge |
 
-## Google Business Profile (+ Places als getrennter Fallback)
+## Google Business Profile (Places-Fallback gestrichen, RC-069)
 
 Doku: [Review Data](https://developers.google.com/my-business/content/review-data), [Policies](https://developers.google.com/my-business/content/policies), [Place Details](https://developers.google.com/maps/documentation/places/web-service/place-details)
 
@@ -34,7 +34,7 @@ Doku: [Review Data](https://developers.google.com/my-business/content/review-dat
 | Rate Limits | Kontingent je Projekt in der Cloud Console; konkrete Werte nicht dokumentiert in konzept.md | offen |
 | Kosten | GBP-API laut Konzept ohne eigene Gebühr; Places-Fallback kostenpflichtig je SKU | Annahme, ungeprüft |
 | Speicher/Löschung | Richtlinien zu Attribution/Darstellung in den API Policies; Lösch-/Aktualisierungspflichten zu prüfen | Doku, Prüfung offen |
-| Places-Fallback | Place Details liefert höchstens 5 Reviews; Review-Felder in teurerer SKU; API-Key, nicht mit GBP-OAuth vermischen (RC-069: implementieren oder streichen) | Doku, Prüfung offen |
+| Places-Fallback | Place Details liefert höchstens 5 Reviews; Review-Felder in teurerer SKU; API-Key, nicht mit GBP-OAuth vermischen (RC-069: **gestrichen**, Entscheidung der Inhaberin 08.12.2026) | Doku; nicht geplant |
 | Fallback | Profil-Link „Auf Google bewerten“, manuell kuratierte Auszüge | – |
 
 ## Trustpilot
