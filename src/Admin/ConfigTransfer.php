@@ -19,6 +19,8 @@ use ReviewCaptain\Settings\SettingsSchema;
  * Contact data of the operator (privacy 'config', P1: notification recipients, brand name and
  * add-on fields such as the sender address) is only exported on request ("mit Kontaktangaben
  * exportieren", P1-8); an import takes such fields when the file contains them.
+ * Fields the current user may not read (K-CAP, readable()) are left out of the export; writing
+ * them is checked per field by the caller's gate (SettingsPage::pro_field_gate()).
  */
 final class ConfigTransfer {
 
@@ -54,6 +56,32 @@ final class ConfigTransfer {
 	}
 
 	/**
+	 * Capability needed to read a field's value in an export or the diagnostics report (K-CAP).
+	 * An add-on names it per field (`'capability' => 'review_captain_manage_requests'`); add-on
+	 * fields without one need manage_options. Core fields need none beyond the screen's own right.
+	 *
+	 * @param array<string, mixed> $field Field definition.
+	 * @return string Empty when no capability is needed.
+	 */
+	public static function read_capability( array $field ): string {
+		$cap = $field['capability'] ?? null;
+		if ( is_string( $cap ) && '' !== $cap ) {
+			return $cap;
+		}
+		return 'pro' === ( $field['owner'] ?? 'core' ) ? 'manage_options' : '';
+	}
+
+	/**
+	 * Whether the current user may read a field's value (K-CAP).
+	 *
+	 * @param array<string, mixed> $field Field definition.
+	 */
+	public static function readable( array $field ): bool {
+		$cap = self::read_capability( $field );
+		return '' === $cap || current_user_can( $cap );
+	}
+
+	/**
 	 * Whether a field holds contact data of the operator (P1, privacy 'config').
 	 *
 	 * @param array<string, mixed> $field Field definition.
@@ -63,12 +91,14 @@ final class ConfigTransfer {
 	}
 
 	/**
-	 * Build the export document. Contact data (privacy 'config') only with $with_contacts (P1-8).
+	 * Build the export document. Contact data (privacy 'config') only with $with_contacts (P1-8);
+	 * fields the current user may not read are left out (K-CAP, also for the diagnostics report).
 	 *
 	 * @param bool $with_contacts Include contact data of the operator.
+	 * @param bool $every_field   Skip the read check (WP-CLI: shell access already reads the whole database).
 	 * @return array<string, mixed>
 	 */
-	public function export( bool $with_contacts = false ): array {
+	public function export( bool $with_contacts = false, bool $every_field = false ): array {
 		$values = $this->settings->all();
 		$out    = array();
 		foreach ( SettingsSchema::fields() as $tab => $fields ) {
@@ -76,7 +106,7 @@ final class ConfigTransfer {
 				continue;
 			}
 			foreach ( $fields as $key => $field ) {
-				if ( ! self::exportable( (string) $key, $field, $with_contacts ) ) {
+				if ( ! self::exportable( (string) $key, $field, $with_contacts ) || ( ! $every_field && ! self::readable( $field ) ) ) {
 					continue;
 				}
 				$out[ $tab ][ $key ] = $values[ $tab ][ $key ] ?? $field['default'];

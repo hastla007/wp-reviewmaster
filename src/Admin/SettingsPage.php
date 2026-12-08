@@ -127,7 +127,20 @@ final class SettingsPage {
 	 */
 	public static function pro_field_gate(): \Closure {
 		$shared = self::pro_writable();
-		return static fn( string $tab, string $key ): bool => self::pro_field_writable( $tab, $key, $shared );
+		$schema = SettingsSchema::fields();
+		return static fn( string $tab, string $key ): bool => self::pro_field_writable( $tab, $key, $shared )
+			&& self::capability_allows( (array) ( $schema[ $tab ][ $key ] ?? array() ) );
+	}
+
+	/**
+	 * Second check for add-on fields that name their own capability (K-CAP): writing needs it as
+	 * well, whatever the add-on's filter answers. Fields without one rely on the filter alone.
+	 *
+	 * @param array<string, mixed> $field Field definition.
+	 */
+	private static function capability_allows( array $field ): bool {
+		$cap = $field['capability'] ?? null;
+		return ! is_string( $cap ) || '' === $cap || ConfigTransfer::readable( $field );
 	}
 
 	/**
