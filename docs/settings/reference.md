@@ -1,6 +1,6 @@
 # Einstellungen – Referenz für Betreiber (SET-023)
 
-Status: an den implementierten Stand angeglichen (Standards und Wertebereiche exakt nach `src/Settings/SettingsSchema.php`), Stand 2026-11-16. Diese Seite ist für Website-Betreiber geschrieben. Alle Einstellungen gelten **nur für die aktuelle Website** (auch in Multisite-Netzwerken). Technische Details: [option-schema.md](option-schema.md).
+Status: an den implementierten Stand angeglichen (Standards und Wertebereiche exakt nach `src/Settings/SettingsSchema.php`), Stand 2026-11-16. Diese Seite ist für Website-Betreiber geschrieben. Alle Einstellungen gelten **nur für die aktuelle Website** (auch in Multisite-Netzwerken; Netzwerk-Vorgaben gibt es nicht – um Einstellungen auf weitere Websites zu übertragen, unter „Erweitert“ exportieren und dort importieren, SET-RC-30). Technische Details: [option-schema.md](option-schema.md).
 
 Jeder Eintrag nennt: **Zweck** · **Gilt für** · **Standard** · **Folgen** · **Datenschutz** · **Voraussetzung**.
 

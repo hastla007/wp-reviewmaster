@@ -371,6 +371,39 @@ namespace ReviewCaptain\Tests\Unit\Frontend {
 			$this->assertSame( array( 'duplicate' ), $dup['errors'] );
 		}
 
+		public function test_auto_approve_filter_only_for_confirmed_buyers_and_holds_still_win(): void {
+			// SET-RC-35 (owner decision 08.12.2026): Pro may publish confirmed buyers at once.
+			$asked = array();
+			add_filter(
+				'review_captain_submission_auto_approve',
+				static function ( $approve, $review ) use ( &$asked ) {
+					$asked[] = $review->verification;
+					return true;
+				},
+				10,
+				2
+			);
+
+			$plain = $this->form()->process( $this->form_post( array(), 'product', '42' ) );
+			$this->assertTrue( $plain['ok'] );
+			$this->assertSame( 'pending', Plugin::instance()->reviews()->find( (int) $plain['review']->id )->status->value, 'unverified reviews are never released' );
+			$this->assertSame( array(), $asked, 'filter is not asked without a confirmed purchase' );
+
+			$this->enable( array( 'submissions' => array( 'require_purchase' => true, 'hold_links' => true ) ) );
+			\RC_Test_State::$user_id = 7;
+			$this->order( 42 );
+			$buyer = $this->form()->process( $this->form_post( array( 'rc_rating' => '1', 'rc_email' => 'k1@example.test' ), 'product', '42' ) );
+			$this->assertTrue( $buyer['ok'] );
+			$this->assertSame( 'approved', Plugin::instance()->reviews()->find( (int) $buyer['review']->id )->status->value, 'any star rating' );
+			$this->assertSame( array( Verification::PURCHASE_VERIFIED ), $asked );
+
+			$GLOBALS['rc_test_wc_orders'] = array();
+			$this->order( 43 );
+			$held = $this->form()->process( $this->form_post( array( 'rc_email' => 'k2@example.test', 'rc_body' => 'Mehr unter https://example.test/x – sehr gut, gerne wieder.' ), 'product', '43' ) );
+			$this->assertTrue( $held['ok'] );
+			$this->assertSame( 'pending', Plugin::instance()->reviews()->find( (int) $held['review']->id )->status->value, 'moderation rules still hold' );
+		}
+
 		public function test_messages_exist_for_all_codes(): void {
 			foreach ( PurchaseGate::CODES as $code ) {
 				$this->assertNotSame( '', FormHandler::error_message( $code ), $code );

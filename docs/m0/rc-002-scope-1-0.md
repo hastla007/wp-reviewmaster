@@ -61,7 +61,7 @@ Alle sechs gebauten Pro-Rechte werden ab Pro 1.0 verkauft. Damit gehören zusät
 | Pro 1.2 | Testimonial-Studio mit Bild/Video/Audio, Trustmarks/Awards, Floating Badge, Testimonial-Wall (RC-107 – RC-111, RC-115 – RC-117) | Medienrechte-Ablauf (RC-015) und Markenregeln (RC-016) freigegeben. |
 | später | M7-Funktionen (Foto-Reviews, Q&A, Tags/Melden, Autorenkorrektur, WhatsApp/QR, Shopping-Feed, weitere Plattformen), Antwortfunktionen, Analytics-Ausbau | Nachfrage, API-Rechte, gesonderte Produktentscheidung. |
 
-Ausdrücklich nicht in 1.0: Places-API-Fallback (RC-069, Entscheidung „streichen“ empfohlen, siehe RC-008), Antworten auf Plattform-Reviews, KI-/Sentiment-Funktionen, plattformübergreifender Gesamtscore (standardmäßig aus, RC-114).
+Ausdrücklich nicht in 1.0: Places-API-Fallback (RC-069, gestrichen – Entscheidung der Inhaberin 08.12.2026, siehe RC-008), Antworten auf Plattform-Reviews, KI-/Sentiment-Funktionen, plattformübergreifender Gesamtscore (standardmäßig aus, RC-114).
 
 ## Offen / Freigabe
 
@@ -71,4 +71,4 @@ Ausdrücklich nicht in 1.0: Places-API-Fallback (RC-069, Entscheidung „streich
 
 ## Präzisierung Google (Inhaberin, 16.11.2026)
 
-Google Business Profile in Pro 1.0 **nativ** (alle eigenen Bewertungen) über das **eigene Google-Cloud-Projekt des Kunden** (Client-ID/Secret des Betreibers, Freischaltung der Business Profile APIs durch Google beim Kunden). Die Places-API ist kein 1.0-Weg (RC-069 offen); eine zentrale Captain-App wird später geprüft (RC-026A).
+Google Business Profile in Pro 1.0 **nativ** (alle eigenen Bewertungen) über das **eigene Google-Cloud-Projekt des Kunden** (Client-ID/Secret des Betreibers, Freischaltung der Business Profile APIs durch Google beim Kunden). Die Places-API ist kein Weg (RC-069 gestrichen, 08.12.2026); eine zentrale Captain-App wird später geprüft (RC-026A).
