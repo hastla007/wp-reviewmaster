@@ -17,6 +17,7 @@ Stand: 2026-11-23. Alle Dokumente sind **Spezifikationen im Entwurf zur Abnahme*
 | [invitation-rule.md](invitation-rule.md) | RC-025 | Einladungsschlüssel, Suite-Sperre, Versand-Ledger, Empfänger-Guard, SQL | Entwurf |
 | [../architecture/error-codes.md](../architecture/error-codes.md) | RC-030 | Fehlercodes, Retry-Klassen, Integrationsstatus | an Implementierung angeglichen; nicht implementierte Codes „geplant“ |
 | [workflow-provider-v1.md](workflow-provider-v1.md) | RC-WF-01, -02, -03, -06 | Trigger, Payload-Allowlists, Services, zulässige Auslöser | **nicht normativ** (F-12, 16.11.2026); maßgeblich ist `docs/SPEC-suite-events.md` in `wp-workflowmaster` |
+| [author-reviews-v1.md](author-reviews-v1.md) | – | Lesefunktion `review_captain_get_reviews_by_author_v1()`: Bewertungen einer Person ohne Text und Kontaktdaten (Vertrag 1.4.0) | **verbindlich**, implementiert |
 | [race-conditions.md](race-conditions.md) | TEC-005 | 12 Szenarien mit erwartetem Verhalten und Testfällen | Entwurf |
 | [cross-site-interfaces.md](cross-site-interfaces.md) | TEC-011 | Voraussetzungen für spätere signierte REST/Webhooks | Entwurf (v1: nicht implementiert) |
 | [widget-v1.md](widget-v1.md) | RC-049–RC-055, RC-039, RC-118 | Shortcode-/Block-/Formularvertrag | **verbindlich**, an Implementierung angeglichen |
@@ -25,13 +26,13 @@ Stand: 2026-11-23. Alle Dokumente sind **Spezifikationen im Entwurf zur Abnahme*
 
 ## Vertragsversion
 
-`REVIEW_CAPTAIN_CONTRACT_VERSION` (Hauptdatei `review-captain.php`, Anforderung RC-2 aus der Suite-Spezifikation, R-3.1) ist die SemVer-Version des öffentlichen Vertrags von Core v1, unabhängig von der Plugin-Version. Sie umfasst die Hooks der Stufe V aus [ADR-0007](../adr/0007-oeffentliche-hooks-v1.md) (u. a. `review_captain_review_created_v1`, `_status_changed_v1`, `_removed_v1` mit dem Payload `review_captain.review.v1`) und den Container-Service `workflow` (`WorkflowService::CONTRACT`).
+`REVIEW_CAPTAIN_CONTRACT_VERSION` (Hauptdatei `review-captain.php`, Anforderung RC-2 aus der Suite-Spezifikation, R-3.1) ist die SemVer-Version des öffentlichen Vertrags von Core v1, unabhängig von der Plugin-Version. Sie umfasst die Hooks der Stufe V aus [ADR-0007](../adr/0007-oeffentliche-hooks-v1.md) (u. a. `review_captain_review_created_v1`, `_status_changed_v1`, `_removed_v1` mit dem Payload `review_captain.review.v1`), den Container-Service `workflow` (`WorkflowService::CONTRACT`) und die öffentlichen Funktionen in `src/functions.php` (seit 1.4.0 `review_captain_get_reviews_by_author_v1()`).
 
 - MAJOR steigt, wenn ein Hook der Stufe V, ein Payload-Feld oder eine öffentliche Methode entfällt oder sich unverträglich ändert; die Hauptversion von `WorkflowService::CONTRACT` ist immer dieselbe.
 - MINOR steigt, wenn Hooks, Felder, Methoden oder optionale Argumente dazukommen.
 - PATCH steigt bei Klarstellungen ohne Änderung des Verhaltens.
 
-Stand: `1.3.0`.
+Stand: `1.4.0`.
 
 | Version | Änderung |
 |---|---|
@@ -39,6 +40,7 @@ Stand: `1.3.0`.
 | 1.1.0 | Payload `review_captain.review.v1` additiv um `rating_value`, `rating_scale_min`, `rating_scale_max` ergänzt (RC-4); `rating_value` ist `null`, wenn die Bewertung keine Sterne hat; außerdem `removal` (`tombstoned` = Status „entfernt“, Zeile bleibt; `deleted` = Zeile gelöscht) bei `review_captain_review_removed_v1`, sonst `null` |
 | 1.2.0 | Antwort über den Einladungslink (P2-10, Entscheidung der Inhaberin 24.11.2026): Filter `review_captain_request_token_v1` (Pro löst ein signiertes Einladungs-Token in die Anfrage-Referenz auf), Aktion `review_captain_request_responded_v1` mit Payload `review_captain.request_response.v1`, Feld `rc_request` des Bewertungsformulars, `meta.request_uuid` an der Bewertung ([request-lifecycle.md](request-lifecycle.md), „Antwort über den Einladungslink“) |
 | 1.3.0 | Filter `review_captain_country_presets_v1` (SET-RC-15, P6-9): Add-ons ergänzen die Länderprofile DE, AT, CH, EU, OTHER um Zeilen für eigene Einstellungen und geben geprüfte Werte über `reviewed` frei; Kernzeilen behalten ihr Rechtsgewicht ([country-profiles-draft.md](../settings/country-profiles-draft.md)) |
+| 1.4.0 | Öffentliche Funktion `review_captain_get_reviews_by_author_v1( int\|string $user_id_or_email, array $args )` (Customer 360 von Support Captain Pro): Bewertungen einer Person mit ID, UUID, Art, Plattform, Status, Sternen mit Skala, Verifizierung, Objekt (Kontext mit Titel und Link), Datum und Admin-Link; ohne Text, Titel, Name, E-Mail und `meta`; höchstens 100 je Aufruf; Rechte prüft der Aufrufer ([author-reviews-v1.md](author-reviews-v1.md)). Schema v6 mit Index `author_user_id` ([ADR-0012](../adr/0012-index-author-user-id.md)) |
 
 Neue Felder in einem Payload sind additiv und optional: Empfänger müssen unbekannte Schlüssel ignorieren (siehe [ADR-0007](../adr/0007-oeffentliche-hooks-v1.md), Ergänzung vom 23.11.2026).
 

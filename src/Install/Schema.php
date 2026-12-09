@@ -17,7 +17,7 @@ final class Schema {
 	/**
 	 * Bump on every schema change and add a migration step in Migrator.
 	 */
-	public const VERSION = 5;
+	public const VERSION = 6;
 
 	public const OPTION_VERSION = 'review_captain_db_version';
 
@@ -108,6 +108,7 @@ final class Schema {
   KEY status_sorted (status,sorted_at),
   KEY context (context_type,context_id),
   KEY author_email (author_email),
+  KEY author_user_id (author_user_id),
   KEY import_batch_id (import_batch_id),
   KEY profile_id (profile_id),
   KEY refresh_due_at (refresh_due_at)

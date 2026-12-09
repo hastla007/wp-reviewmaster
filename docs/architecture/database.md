@@ -1,6 +1,6 @@
 # Datenbank- und Migrationsplan (RC-028)
 
-Status: an den implementierten Stand angeglichen (Schema v5, `src/Install/Schema.php`), Stand 2026-12-07 (R7-11). Grundlage: [`conventions.md`](conventions.md) Abschnitt Datenbank, [ADR-0001](../adr/0001-custom-tables-statt-cpt.md).
+Status: an den implementierten Stand angeglichen (Schema v6, `src/Install/Schema.php`), Stand 2026-12-09. Grundlage: [`conventions.md`](conventions.md) Abschnitt Datenbank, [ADR-0001](../adr/0001-custom-tables-statt-cpt.md).
 Wo dieses Dokument und der Code abweichen, gilt `src/Install/Schema.php`. Nicht umgesetzte Teile früherer Fassungen sind als „Ausblick (nicht in Schema v1)“ markiert; Änderungen am Schema nur per neuem Migrationsschritt und ADR.
 
 ## 1. Grundregeln
@@ -14,7 +14,7 @@ Wo dieses Dokument und der Code abweichen, gilt `src/Install/Schema.php`. Nicht 
 
 ## 2. Tabellen
 
-Maßgeblich ist `src/Install/Schema.php` (`Schema::VERSION = 5`, Option `review_captain_db_version`; Änderungen von v2 siehe 2.8, v3: Spalte `reviews.sorted_at` + Index `status_sorted`, ADR-0010; v4: Tabelle `review_revisions` siehe 2.10; v5: `reviews.incentivised`, `reply_body`, `reply_at` siehe 2.9). Die Tabellen unten geben das dbDelta-SQL von Schema v1 **exakt** wieder (Typen in der Schreibweise des Codes). Spalten, die frühere Fassungen dieses Dokuments vorgesehen hatten, die aber nicht in Schema v1 enthalten sind, stehen jeweils unter „Ausblick (nicht in Schema v1)“; sie dürfen nur über einen neuen Migrationsschritt (`Schema::VERSION` erhöhen, Schritt in `Migrator::steps()`) eingeführt werden.
+Maßgeblich ist `src/Install/Schema.php` (`Schema::VERSION = 6`, Option `review_captain_db_version`; Änderungen von v2 siehe 2.8, v3: Spalte `reviews.sorted_at` + Index `status_sorted`, ADR-0010; v4: Tabelle `review_revisions` siehe 2.10; v5: `reviews.incentivised`, `reply_body`, `reply_at` siehe 2.9; v6: Index `author_user_id` siehe 2.11). Die Tabellen unten geben das dbDelta-SQL von Schema v1 **exakt** wieder (Typen in der Schreibweise des Codes). Spalten, die frühere Fassungen dieses Dokuments vorgesehen hatten, die aber nicht in Schema v1 enthalten sind, stehen jeweils unter „Ausblick (nicht in Schema v1)“; sie dürfen nur über einen neuen Migrationsschritt (`Schema::VERSION` erhöhen, Schritt in `Migrator::steps()`) eingeführt werden.
 
 Logische Tabellenschlüssel (`Schema::TABLES`): `reviews`, `review_events`, `profiles`, `jobs`, `import_batches`, `audit_log`, ab v2 zusätzlich `review_tags`, `review_reports`, `review_media`, `questions` (2.8), ab v4 `review_revisions` (2.10). Der volle Name ergibt sich aus `Schema::table( $key )` = `$wpdb->prefix . 'review_captain_' . $key`.
 
@@ -69,6 +69,7 @@ KEY rating_value (rating_value)
 KEY created_at (created_at)
 KEY context (context_type,context_id)
 KEY author_email (author_email)
+KEY author_user_id (author_user_id)   -- ab v6
 KEY import_batch_id (import_batch_id)
 KEY profile_id (profile_id)
 KEY refresh_due_at (refresh_due_at)
@@ -246,6 +247,10 @@ Entscheidungen der Inhaberin E4 und E7 vom 24.11.2026 (SET-RC-12, SET-RC-13). St
 | `reply_at` | `datetime NULL` | Datum der Antwort (UTC), nur mit `reply_body`. |
 
 Datenschutz und Aufbewahrung: Beide Antwortspalten erscheinen in der Datenauskunft („Antwort des Händlers“, „Antwort am (UTC)“) und im CSV-Export (`reply_body`, `reply_at`). Die Anonymisierung des Erasers leert sie (die Antwort kann die Person ansprechen), ebenso der Tombstone (`scrub_removed()`). Aufbewahrungsfristen (`Maintenance\Retention`) löschen ganze Zeilen; Antwort und Merkmal gehen mit der Bewertung, ohne eigene Frist. Deinstallation mit Datenlöschung droppt die Tabelle (§4.4) – nichts Zusätzliches.
+
+### 2.11 Schema v6 (Migrationsschritt 6, Stand 2026-12-09)
+
+Vertrag 1.4.0, [ADR-0012](../adr/0012-index-author-user-id.md). Neuer Index `KEY author_user_id (author_user_id)` auf `reviews` für die Bewertungen einer Person (`review_captain_get_reviews_by_author_v1()`, Datenschutz-Export und -Löschung mit `author_email = … OR author_user_id = …`). Strukturänderung per dbDelta; `Migrator::steps()[6]` hat keinen Datenteil. Keine neue Spalte, Tabelle oder Option.
 
 ### 2.7 Kandidaten für weitere Indizes (nicht Teil von v1)
 

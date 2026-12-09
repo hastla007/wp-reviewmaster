@@ -45,6 +45,7 @@ Kein ADR nötig: Bugfixes, interne Refactorings ohne Vertragsänderung, Texte, S
 | [0009](0009-connector-lizenzgrenze.md) | Lizenzgrenze für kundenspezifische Connectoren | Angenommen | 2026-11-16 |
 | [0010](0010-sortierspalte-sorted-at.md) | Indizierte Sortierspalte `sorted_at` und Keyset-Export | Vorgeschlagen | 2026-11-16 |
 | [0011](0011-etrusted-widget-host-in-embed-allowlist.md) | `integrations.etrusted.com` in die Core-Embed-Allowlist aufnehmen | Angenommen | 2026-11-23 |
+| [0012](0012-index-author-user-id.md) | Index `author_user_id` für die Bewertungen einer Person (Schema v6) | Angenommen | 2026-12-09 |
 
 Vorgemerkte ADR-Kandidaten (noch nicht angelegt, siehe offene Entscheidungen in `docs/architecture/`):
 

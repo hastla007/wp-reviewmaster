@@ -21,7 +21,7 @@ defined( 'ABSPATH' ) || exit;
 
 define( 'REVIEW_CAPTAIN_VERSION', '0.1.0-dev' );
 // Public contract version (SemVer, independent of the plugin version): docs/contracts/README.md#vertragsversion.
-define( 'REVIEW_CAPTAIN_CONTRACT_VERSION', '1.3.0' );
+define( 'REVIEW_CAPTAIN_CONTRACT_VERSION', '1.4.0' );
 define( 'REVIEW_CAPTAIN_FILE', __FILE__ );
 define( 'REVIEW_CAPTAIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'REVIEW_CAPTAIN_URL', plugin_dir_url( __FILE__ ) );
@@ -64,6 +64,7 @@ if ( ! $review_captain_php_ok || version_compare( get_bloginfo( 'version' ), REV
 
 require_once REVIEW_CAPTAIN_DIR . 'src/Autoloader.php';
 \ReviewCaptain\Autoloader::register( REVIEW_CAPTAIN_DIR . 'src/' );
+require_once REVIEW_CAPTAIN_DIR . 'src/functions.php';
 
 register_activation_hook( __FILE__, array( \ReviewCaptain\Install\Installer::class, 'activate' ) );
 register_deactivation_hook( __FILE__, array( \ReviewCaptain\Install\Installer::class, 'deactivate' ) );

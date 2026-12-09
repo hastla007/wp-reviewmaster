@@ -132,6 +132,14 @@ Interne Cron-Hooks ohne Stabilitätszusage: `review_captain_run_jobs` (5-Minuten
 
 Event-Payloads (`ReviewCaptain\Events\Events::payload()`): `['schema' => 'review_captain.review.v1', 'event_id' => uuid, 'review_uuid', 'kind', 'platform', 'origin', 'status', 'previous_status', 'verification', 'rating_value' (float\|null, seit Vertrag 1.1.0), 'rating_scale_min', 'rating_scale_max', 'context_type', 'context_id', 'experience_id', 'removal' (`tombstoned`\|`deleted` bei `review_removed`, sonst `null`; seit 1.1.0), 'occurred_at' (ISO 8601 UTC)]` – niemals Reviewtext, E-Mail, Tokens.
 
+### Öffentliche Funktionen (Vertrag)
+
+Definiert in `src/functions.php` (geladen von `review-captain.php`), jeweils mit `function_exists()`-Schutz. Aufrufer prüfen vorher `function_exists()` oder `REVIEW_CAPTAIN_CONTRACT_VERSION`.
+
+| Funktion | seit Vertrag | Zweck |
+|---|---|---|
+| `review_captain_get_reviews_by_author_v1( int\|string $user_id_or_email, array $args = array() )` | 1.4.0 | Bewertungen einer Person (Konto oder E-Mail-Adresse), neueste zuerst, höchstens 100; nur IDs, Art, Plattform, Status, Sterne mit Skala, Verifizierung, Objekt, Datum, Admin-Link – nie Text, Titel, Name, E-Mail oder `meta`. Prüft keine Rechte; der Aufrufer prüft z. B. `review_captain_moderate` ([author-reviews-v1.md](../contracts/author-reviews-v1.md)) |
+
 ### Reservierte Namen (spezifiziert, in Core v1 nicht implementiert)
 
 Aus [`docs/contracts/README.md`](../contracts/README.md) („Ergänzungen gegenüber conventions.md“) übernommen, per [ADR-0007](../adr/0007-oeffentliche-hooks-v1.md) reserviert. Sie sind **kein** Vertrag, solange sie nicht implementiert sind; andere Plugins dürfen diese Namen nicht belegen.

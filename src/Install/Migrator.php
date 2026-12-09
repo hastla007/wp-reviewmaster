@@ -77,6 +77,10 @@ final class Migrator {
 				// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.DirectDatabaseQuery
 				$wpdb->query( "UPDATE {$reviews} SET incentivised = 0 WHERE incentivised IS NULL" );
 			},
+			6 => static function (): void {
+				// Schema v6 (contract 1.4.0): dbDelta adds KEY author_user_id for the reviews of a person
+				// (review_captain_get_reviews_by_author_v1(), privacy export/erase). No data to migrate.
+			},
 		);
 	}
 }
